@@ -113,10 +113,6 @@ import { t } from '../../locales';
     background: var(--tint);
   }
 
-  .wrap > ul > li:nth-child(2) {
-    background: #35549c;
-  }
-
   /* The plan chosen in the header menu. */
   .wrap > ul > li:target {
     outline: 3px solid var(--action);
@@ -176,10 +172,26 @@ import { t } from '../../locales';
     text-underline-offset: 4px;
   }
 
-  li:nth-child(2) > a {
+  /* The plan under the pointer or with keyboard focus stands out. Otherwise the middle one does. */
+  .wrap > ul > li:hover,
+  .wrap > ul > li:has(:focus-visible),
+  .wrap > ul:not(:has(> li:hover, :focus-visible)) > li:nth-child(2) {
+    background: #35549c;
+  }
+
+  .wrap > ul > li:hover > a,
+  .wrap > ul > li:has(:focus-visible) > a,
+  .wrap > ul:not(:has(> li:hover, :focus-visible)) > li:nth-child(2) > a {
     border-color: transparent;
     background: var(--action);
     color: var(--on-action);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wrap > ul > li,
+    .wrap > ul > li > a {
+      transition: background-color 0.18s, border-color 0.18s, color 0.18s;
+    }
   }
 
   @media (max-width: 760px) {
