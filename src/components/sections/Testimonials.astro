@@ -1,28 +1,64 @@
 ---
+// Opened by a button in the footer.
 import { t } from '../../locales';
 ---
 
-<section class="blue band">
-  <div class="wrap">
-    <h2>{t.testimonials.title}</h2>
-    <p>{t.testimonials.note}</p>
-    <div class="quotes">
-      {t.testimonials.items.map((item) => (
-        <figure>
-          <blockquote>{item.quote}</blockquote>
-          <figcaption>
-            <svg viewBox="0 0 120 86" width="48" height="34" aria-hidden="true">
-              <path d="M30 82a25 25 0 0 1-5-49.500A33 33 0 0 1 87 29a26.5 26.5 0 0 1 2 53Z"></path>
-            </svg>
-            {item.by}
-          </figcaption>
-        </figure>
-      ))}
+<dialog id="testimonials" aria-labelledby="testimonials-title" data-testid="testimonials">
+  <div class="top">
+    <div>
+      <h2 id="testimonials-title">{t.testimonials.title}</h2>
+      <p>{t.testimonials.note}</p>
     </div>
+    <button type="button" class="button quiet" data-close data-testid="testimonials-close">{t.testimonials.close}</button>
   </div>
-</section>
+  <div class="quotes">
+    {t.testimonials.items.map((item) => (
+      <figure>
+        <blockquote>{item.quote}</blockquote>
+        <figcaption>
+          <svg viewBox="0 0 120 86" width="48" height="34" aria-hidden="true">
+            <path d="M30 82a25 25 0 0 1-5-49.5A33 33 0 0 1 87 29a26.5 26.5 0 0 1 2 53Z"></path>
+          </svg>
+          {item.by}
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</dialog>
+
+<script>
+  import { $, setUpDialog } from '../../lib/ui';
+
+  const dialog = setUpDialog('#testimonials');
+  $('#open-testimonials').addEventListener('click', () => dialog.showModal());
+  // A click on the backdrop closes it too.
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>
 
 <style>
+  dialog {
+    width: min(1120px, 100% - 32px);
+    padding: 0;
+    border: 0;
+    border-radius: 32px;
+    background: var(--blue);
+    color: var(--ink);
+  }
+
+  dialog::backdrop {
+    background: #080e1dcc;
+  }
+
+  .top {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: clamp(24px, 4vw, 44px) clamp(20px, 4vw, 44px) 0;
+  }
+
   h2 + p {
     margin-top: 12px;
   }
@@ -31,7 +67,7 @@ import { t } from '../../locales';
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 36px 20px;
-    margin-top: clamp(32px, 5vw, 56px);
+    padding: clamp(24px, 4vw, 40px) clamp(20px, 4vw, 44px) clamp(28px, 4vw, 44px);
   }
 
   figure {

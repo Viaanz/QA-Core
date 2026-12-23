@@ -34,6 +34,7 @@ export default {
     signIn: 'Sign in',
     signUp: 'Create account',
     panel: 'Open panel',
+    signOut: 'Sign out',
   },
 
   nav: {
@@ -116,6 +117,7 @@ export default {
 
   testimonials: {
     title: 'What customers say',
+    close: 'Close',
     note: 'Sample quotes for a fictional product.',
     items: [
       { quote: 'I created our first server before my coffee got cold.', by: 'Developer at a small shop' },

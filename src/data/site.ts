@@ -8,7 +8,7 @@ const repo = 'https://github.com/Viaanz/QA-Core';
 export const siteName = 'QA-Core';
 
 /** Line drawings on a 24 by 24 grid. */
-const icons = {
+export const icons = {
   servers: 'M4 5h16v6H4ZM4 14h16v6H4ZM7.5 8h.01M7.5 17h.01',
   usage: 'M4 19V5M4 19h16M7.5 15l4-4 3 2.5L20 7.5',
   invoices: 'M6 3h12v18l-3-2-3 2-3-2-3 2ZM9.5 8h5M9.5 12h5',

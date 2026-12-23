@@ -1,16 +1,18 @@
 ---
 import Logo from './Logo.astro';
+import Testimonials from '../sections/Testimonials.astro';
 import { footer, siteName } from '../../data/site';
 import { t } from '../../locales';
 ---
 
 <footer>
   <div class="wrap">
-    {footer.map((group) => (
+    {footer.map((group, i) => (
       <nav aria-label={group.title}>
         <h2>{group.title}</h2>
         <ul>
           {group.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+          {i === 0 && <li><button type="button" id="open-testimonials" aria-haspopup="dialog" data-testid="footer-testimonials">{t.testimonials.title}</button></li>}
         </ul>
       </nav>
     ))}
@@ -21,6 +23,7 @@ import { t } from '../../locales';
     <p class="legal">© {new Date().getFullYear()} {siteName}. {t.site.notice}</p>
   </div>
 </footer>
+<Testimonials />
 
 <style>
   footer {
@@ -54,15 +57,21 @@ import { t } from '../../locales';
     letter-spacing: 0;
   }
 
-  nav a {
+  nav a,
+  nav button {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
     color: var(--ink);
+    text-align: left;
     text-decoration: none;
   }
 
-  nav a:hover {
+  nav a:hover,
+  nav button:hover {
     color: var(--ink);
     text-decoration: underline;
     text-underline-offset: 4px;

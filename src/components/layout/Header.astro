@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { nav } from '../../data/site';
+import { icons, nav } from '../../data/site';
 import { link } from '../../lib/link';
 import { t } from '../../locales';
 ---
@@ -46,8 +46,14 @@ import { t } from '../../locales';
         ) : (
           <li><a class="item" href={item.href} data-testid={`nav-${item.id}`}>{item.label}</a></li>
         ))}
-        <li class="guest"><a class="item" href={link('/login/')} data-testid="nav-login">{t.header.signIn}</a></li>
+        <li class="guest">
+          <a class="button outline" href={link('/login/')} data-testid="nav-login">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d={icons.users}></path></svg>
+            {t.header.signIn}
+          </a>
+        </li>
         <li class="guest"><a class="button primary" href={link('/signup/')} data-testid="nav-signup">{t.header.signUp}</a></li>
+        <li class="member" hidden><button type="button" class="button outline" data-testid="nav-sign-out">{t.header.signOut}</button></li>
         <li class="member" hidden><a class="button primary" href={link('/panel/')} data-testid="nav-panel">{t.header.panel}</a></li>
       </ul>
     </nav>
@@ -55,7 +61,7 @@ import { t } from '../../locales';
 </header>
 
 <script>
-  import { currentAccount } from '../../lib/store';
+  import { currentAccount, signOut } from '../../lib/store';
 
   const header = document.querySelector('header')!;
   const toggle = header.querySelector<HTMLElement>('.toggle')!;
@@ -120,8 +126,13 @@ import { t } from '../../locales';
 
   if (currentAccount()) {
     for (const item of header.querySelectorAll<HTMLElement>('.guest')) item.hidden = true;
-    header.querySelector<HTMLElement>('.member')!.hidden = false;
+    for (const item of header.querySelectorAll<HTMLElement>('.member')) item.hidden = false;
   }
+
+  header.querySelector('.member button')!.addEventListener('click', () => {
+    signOut();
+    location.reload();
+  });
 </script>
 
 <style>
@@ -151,6 +162,29 @@ import { t } from '../../locales';
     display: flex;
     align-items: center;
     gap: 28px;
+  }
+
+  .items .button {
+    gap: 8px;
+  }
+
+  .items .outline {
+    background: none;
+  }
+
+  /* The two account buttons stand closer together than the links. */
+  .guest + .guest,
+  .member + .member {
+    margin-left: -16px;
+  }
+
+  .button svg {
+    margin-left: -4px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .item {
@@ -322,7 +356,12 @@ import { t } from '../../locales';
       min-height: 50px;
     }
 
-    .items > li + li:not(.member) {
+    .guest + .guest,
+    .member + .member {
+      margin-left: 0;
+    }
+
+    .items > li + li:not(.member, .guest) {
       border-top: 1px solid var(--line);
     }
 
