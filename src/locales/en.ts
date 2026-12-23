@@ -41,6 +41,14 @@ export default {
     pricing: 'Pricing',
     questions: 'Questions',
     contact: 'Contact',
+    /** Short descriptions in the dropdown menus. */
+    hints: {
+      servers: 'Create, stop and start servers',
+      usage: 'Processor load and traffic',
+      invoices: 'What you pay for and when',
+      team: 'People and what they can do',
+      plan: (servers: number, price: string) => `Up to ${servers} servers, ${price} per month`,
+    },
   },
 
   footer: {
@@ -59,8 +67,8 @@ export default {
     title: 'Cloud servers without the guesswork',
     text: 'Pick a plan, name your server and start it. One panel shows what is running, how much it uses and what it costs.',
     signUp: 'Create an account',
-    demo: 'Try the demo panel',
-    picture: 'Six server racks in a server room, one server highlighted',
+    signIn: 'Sign in',
+    picture: 'Six server racks standing in a cloud in front of the moon',
   },
 
   services: {
@@ -70,11 +78,11 @@ export default {
       text: 'Choose a region and a size, and the server starts in seconds. Stop it when you do not need it and start it again later with the same name and settings.',
       sample: 'Sample server list',
     },
-    items: [
-      { title: 'Usage', text: 'Processor load and traffic for every server, day by day, for the last week or month.' },
-      { title: 'Invoices', text: 'One invoice per billing period, with what it covers and whether it is paid.' },
-      { title: 'Team access', text: 'Invite people, choose what they can do and remove access when they leave.' },
-    ],
+    items: {
+      usage: { title: 'Usage', text: 'Processor load and traffic for every server, day by day, for the last week or month.' },
+      invoices: { title: 'Invoices', text: 'One invoice per billing period, with what it covers and whether it is paid.' },
+      team: { title: 'Team access', text: 'Invite people, choose what they can do and remove access when they leave.' },
+    },
   },
 
   workflow: {

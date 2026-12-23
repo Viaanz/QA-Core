@@ -78,7 +78,8 @@ const ranges = [7, 30].map((days) => ({ value: String(days), label: t.usage.days
   .chart .figure b {
     color: var(--ink);
     font-size: 2.6rem;
-    font-stretch: 112%;
+    font-family: 'Outfit Variable', Arial, sans-serif;
+    font-weight: 600;
     line-height: 1.2;
   }
 
@@ -130,9 +131,9 @@ const ranges = [7, 30].map((days) => ({ value: String(days), label: t.usage.days
     position: absolute;
     top: 0;
     padding: 6px 12px;
-    border-radius: 6px;
+    border-radius: 99px;
     background: var(--ink);
-    color: var(--bg);
+    color: var(--on-action);
     font-size: 0.875rem;
     white-space: nowrap;
     pointer-events: none;

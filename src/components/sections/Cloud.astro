@@ -1,0 +1,32 @@
+---
+// One cloud, for use inside an SVG. The rim is the side lit by the moon.
+interface Props {
+  x: number;
+  y: number;
+  scale?: number;
+  fill: string;
+  rim: string;
+}
+
+const { x, y, scale = 1, fill, rim } = Astro.props;
+const puffs = [
+  [-150, 0, 62],
+  [-85, -38, 78],
+  [0, -70, 98],
+  [88, -34, 80],
+  [155, 2, 60],
+];
+const layers = [
+  { color: rim, dx: 0, dy: 0 },
+  { color: fill, dx: -5, dy: 8 },
+];
+---
+
+<g transform={`translate(${x} ${y}) scale(${scale})`}>
+  {layers.map(({ color, dx, dy }) => (
+    <g fill={color} transform={`translate(${dx} ${dy})`}>
+      {puffs.map(([cx, cy, r]) => <circle cx={cx} cy={cy} r={r} />)}
+      <rect x="-212" y="-10" width="427" height="72" rx="36" />
+    </g>
+  ))}
+</g>

@@ -54,6 +54,8 @@ const { title } = Astro.props;
     $('#account-name').textContent = account.name;
     $('#main').hidden = false;
     link.addEventListener('click', signOut);
+    // On phones the menu scrolls sideways, so bring the current page into view.
+    $('.panel [aria-current]').scrollIntoView({ block: 'nearest', inline: 'center' });
   } else {
     location.replace(link.href);
   }

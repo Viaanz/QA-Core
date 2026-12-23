@@ -3,10 +3,22 @@
   margin-bottom: 18px;
 }
 
+/* Label, typed text and messages start on the same line. */
+.field label,
+.field .hint,
+.field .error {
+  padding-inline: 18px;
+}
+
 .field label {
   display: block;
   margin-bottom: 6px;
   font-weight: 600;
+}
+
+.field .hint,
+.field .error:not(:empty) {
+  margin-top: 8px;
 }
 
 input:not([type='checkbox'], [type='radio']),
@@ -14,10 +26,10 @@ select,
 textarea {
   width: 100%;
   min-height: 48px;
-  padding: 10px 14px;
+  padding: 10px 18px;
   border: 1px solid var(--field);
-  border-radius: 6px;
-  background: var(--bg);
+  border-radius: 14px;
+  background: var(--night);
   color: var(--ink);
   font: inherit;
 }
@@ -31,9 +43,24 @@ input[type='radio'] {
   accent-color: var(--link);
 }
 
-[aria-invalid='true'] {
-  border-color: var(--red-ink) !important;
-  box-shadow: 0 0 0 1px var(--red-ink);
+input:not([type='checkbox'], [type='radio'])[aria-invalid='true'],
+textarea[aria-invalid='true'],
+select[aria-invalid='true'] {
+  border-color: var(--red-ink);
+}
+
+/* One thin blue line that stays inside the field's own space. */
+input:not([type='checkbox'], [type='radio']):focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  border-color: var(--action);
+  outline: 1px solid var(--action);
+  outline-offset: 0;
+}
+
+input[type='checkbox'][aria-invalid='true'] {
+  outline: 1px solid var(--red-ink);
+  outline-offset: 2px;
 }
 
 .hint {

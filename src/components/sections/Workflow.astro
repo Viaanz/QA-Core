@@ -1,13 +1,26 @@
 ---
 import { t } from '../../locales';
+
+// One line icon per step, drawn on a 24 by 24 grid.
+const icons = [
+  'M5 6h14M5 12h14M5 18h8M17 16l1.5 2 3-4',
+  'M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM5 20a7 7 0 0 1 14 0',
+  'M4 5h16v6H4ZM4 14h16v6H4ZM7.5 8h.01M7.5 17h.01',
+  'M4 19V5M4 19h16M7.5 15l4-4 3 2.5L20 7.5',
+];
 ---
 
 <section class="band">
   <div class="wrap">
     <h2>{t.workflow.title}</h2>
     <ol>
-      {t.workflow.steps.map((step) => (
+      {t.workflow.steps.map((step, i) => (
         <li>
+          <svg class="badge" viewBox="0 0 120 86" width="120" height="86" aria-hidden="true">
+            <path class="rim" d="M30 80a26 26 0 0 1-5-51.500A34 34 0 0 1 90 25a28 28 0 0 1 2 55Z"></path>
+            <path class="cloud" d="M30 82a25 25 0 0 1-5-49.500A33 33 0 0 1 87 29a26.5 26.5 0 0 1 2 53Z"></path>
+            <path class="icon" d={icons[i]} transform="translate(39 33) scale(1.65)"></path>
+          </svg>
           <h3>{step.title}</h3>
           <p>{step.text}</p>
         </li>
@@ -24,38 +37,70 @@ import { t } from '../../locales';
   ol {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-top: clamp(32px, 5vw, 64px);
+    margin-top: clamp(32px, 5vw, 56px);
   }
 
   li {
     position: relative;
-    padding: 36px 28px 0 0;
+    padding-right: 28px;
   }
 
-  /* The line that joins the steps, and the stop on it. */
-  li:not(:last-child)::before {
+  /* Every second cloud floats lower. */
+  li:nth-child(even) {
+    padding-top: 44px;
+  }
+
+  /* Dotted flight path to the next cloud. */
+  li:not(:last-child)::after {
     content: '';
     position: absolute;
-    top: 8px;
-    left: 0;
-    width: 100%;
-    height: 4px;
-    background: var(--link);
+    top: 64px;
+    left: 132px;
+    width: calc(100% - 144px);
+    border-top: 4px dotted var(--field);
+    transform: rotate(8deg);
   }
 
-  li::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: var(--link);
+  li:nth-child(even)::after {
+    transform: rotate(-8deg);
   }
 
-  li:last-child::after {
-    background: var(--red);
+  .badge {
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .rim {
+    fill: #7f98d3;
+  }
+
+  .cloud {
+    fill: #3b59a3;
+  }
+
+  .icon {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* The last cloud is lit by the moon. */
+  li:last-child .rim {
+    fill: #ffe3cc;
+  }
+
+  li:last-child .cloud {
+    fill: #f3bd9a;
+  }
+
+  li:last-child .icon {
+    stroke: var(--on-action);
+  }
+
+  h3 {
+    font-size: 1.375rem;
   }
 
   p {
@@ -68,23 +113,33 @@ import { t } from '../../locales';
       grid-template-columns: minmax(0, 1fr);
     }
 
-    li {
-      padding: 0 0 32px 44px;
+    li,
+    li:nth-child(even) {
+      min-height: 118px;
+      padding: 0 0 36px 116px;
     }
 
     li:last-child {
+      min-height: 0;
       padding-bottom: 0;
     }
 
-    li:not(:last-child)::before {
-      top: 4px;
-      left: 8px;
-      width: 4px;
-      height: 100%;
+    .badge {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 92px;
+      height: 66px;
     }
 
-    li::after {
-      top: 3px;
+    li:not(:last-child)::after {
+      top: 74px;
+      bottom: 6px;
+      left: 44px;
+      width: 0;
+      border-top: 0;
+      border-left: 4px dotted var(--field);
+      transform: none;
     }
   }
 </style>

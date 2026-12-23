@@ -16,7 +16,7 @@ import { t } from '../../locales';
     </div>
     <ul>
       {plans.map((plan) => (
-        <li data-testid={`plan-${plan.id}`}>
+        <li id={`plan-${plan.id}`} data-testid={`plan-${plan.id}`}>
           <h3>{t.plans[plan.id].name}</h3>
           <p>{t.plans[plan.id].text}</p>
           <p class="price">
@@ -101,21 +101,21 @@ import { t } from '../../locales';
   .wrap > ul {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
     margin-top: clamp(28px, 4vw, 48px);
-    border-radius: 12px;
-    background: var(--tint);
-    overflow: clip;
   }
 
   .wrap > ul > li {
     display: flex;
     flex-direction: column;
-    padding: clamp(24px, 3vw, 44px);
+    padding: clamp(24px, 3vw, 40px);
+    border-radius: var(--round);
+    background: var(--tint);
   }
 
-  .wrap > ul > li:nth-child(2) {
-    background: var(--blue);
-    color: #fff;
+  /* The plan chosen in the header menu. */
+  .wrap > ul > li:target {
+    outline: 3px solid var(--action);
   }
 
   h3 {
@@ -136,8 +136,8 @@ import { t } from '../../locales';
 
   .price b {
     font-size: clamp(2.8rem, 4.6vw, 4rem);
-    font-stretch: 112%;
-    font-weight: 750;
+    font-family: 'Outfit Variable', Arial, sans-serif;
+    font-weight: 600;
     letter-spacing: -0.03em;
     line-height: 1;
   }
@@ -147,21 +147,51 @@ import { t } from '../../locales';
     border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
   }
 
+  /* Keeps the prices and buttons of the three plans on one line. */
+  @media (min-width: 761px) {
+    h3 + p {
+      min-height: 3.2em;
+    }
+
+    a.button {
+      margin-top: auto;
+    }
+  }
+
+  li li:last-child {
+    margin-bottom: 28px;
+  }
+
   a {
-    margin-top: 28px;
     border-color: currentColor;
     color: inherit;
   }
 
-  a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  /* The plan under the pointer or with keyboard focus stands out. Otherwise the middle one does. */
+  .wrap > ul > li:hover,
+  .wrap > ul > li:has(:focus-visible),
+  .wrap > ul:not(:has(> li:hover, :focus-visible)) > li:nth-child(2) {
+    background: #35549c;
   }
 
-  li:nth-child(2) > a {
-    border-color: #fff;
-    background: #fff;
-    color: var(--blue);
+  .wrap > ul > li:hover > a,
+  .wrap > ul > li:has(:focus-visible) > a,
+  .wrap > ul:not(:has(> li:hover, :focus-visible)) > li:nth-child(2) > a {
+    border-color: transparent;
+    background: var(--action);
+    color: var(--on-action);
+  }
+
+  /* The button itself turns the colour of the moon. */
+  .wrap > ul > li:hover > a:hover {
+    background: #f6d3b0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wrap > ul > li,
+    .wrap > ul > li > a {
+      transition: background-color 0.18s, border-color 0.18s, color 0.18s;
+    }
   }
 
   @media (max-width: 760px) {

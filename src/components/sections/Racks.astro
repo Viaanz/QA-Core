@@ -1,12 +1,15 @@
 ---
+import Cloud from './Cloud.astro';
 import { t } from '../../locales';
 
-// Isometric drawing of a server room. Every shape is computed from the rack list below.
+// Isometric server racks standing in a cloud. Every shape is computed from the rack list below.
 type Point = [number, number, number];
 
 const W = 92; // rack width, along x
 const D = 104; // rack depth, along y
 const UNIT = 26; // height of one server in a rack
+
+const stars = [[-262, -196], [-205, -60], [-172, -238], [-226, 40], [-120, -150], [262, -232], [300, -96], [316, 24], [-60, -262]];
 
 const racks = [
   { x: 0, y: 0, units: 9 },
@@ -21,7 +24,7 @@ const project = ([x, y, z]: Point) => [(x - y) * 0.866, (x + y) * 0.5 - z];
 const poly = (...points: Point[]) =>
   points.map((p) => project(p).map((n) => n.toFixed(1)).join(',')).join(' ');
 
-/** Flat rectangle on the floor. */
+/** Flat rectangle, for example the top of a rack. */
 const floor = (x: number, y: number, w: number, d: number, z = 0) =>
   poly([x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z]);
 
@@ -29,27 +32,16 @@ const floor = (x: number, y: number, w: number, d: number, z = 0) =>
 const front = (x: number, y: number, z: number, w: number, h: number) =>
   poly([x, y, z], [x + w, y, z], [x + w, y, z + h], [x, y, z + h]);
 
-const P = { x: -56, y: -56, w: 460, d: 392 }; // floor plate
-const grid = [
-  ...[1, 2, 3, 4].map((i) => floor(P.x + (P.w / 5) * i, P.y, 0, P.d)),
-  ...[1, 2, 3].map((i) => floor(P.x, P.y + (P.d / 4) * i, P.w, 0)),
-];
-const cables = racks.map((r) => floor(r.x + W / 2 - 3, r.y + D, 6, P.y + P.d - r.y - D));
 ---
 
-<svg viewBox="-330 -330 720 760" role="img" aria-label={t.hero.picture}>
-  <polygon class="edge-left" points={poly([P.x, P.y + P.d, 0], [P.x + P.w, P.y + P.d, 0], [P.x + P.w, P.y + P.d, -26], [P.x, P.y + P.d, -26])} />
-  <polygon class="edge-right" points={poly([P.x + P.w, P.y, 0], [P.x + P.w, P.y + P.d, 0], [P.x + P.w, P.y + P.d, -26], [P.x + P.w, P.y, -26])} />
-  <polygon class="plate" points={floor(P.x, P.y, P.w, P.d)} />
-  {grid.map((points) => <polygon class="grid" points={points} />)}
-  {cables.map((points) => <polygon class="cable" points={points} />)}
-
+<svg viewBox="-270 -270 600 610" role="img" aria-label={t.hero.picture}>
+  {stars.map(([x, y], i) => <circle class="star" cx={x} cy={y} r={i % 3 ? 2 : 3} />)}
+  <circle class="moon" cx="60" cy="-10" r="225"></circle>
   {racks.map(({ x, y, units, alert }) => {
     const h = units * UNIT + 16;
     const edge = y + D;
     return (
       <g>
-        <polygon class="shadow" points={floor(x + W, y + 10, 34, D - 10)} />
         <polygon class="side" points={poly([x + W, y, 0], [x + W, edge, 0], [x + W, edge, h], [x + W, y, h])} />
         <polygon class="vent" points={poly([x + W, y + 18, 24], [x + W, edge - 18, 24], [x + W, edge - 18, h - 24], [x + W, y + 18, h - 24])} />
         <polygon class="top" points={floor(x, y, W, D, h)} />
@@ -72,6 +64,10 @@ const cables = racks.map((r) => floor(r.x + W / 2 - 3, r.y + D, 6, P.y + P.d - r
       </g>
     );
   })}
+  {/* The cloud the racks stand in. */}
+  <Cloud x={210} y={300} scale={0.95} fill="#4a63a0" rim="#7f98d3" />
+  <Cloud x={-190} y={265} scale={0.75} fill="#4a63a0" rim="#7f98d3" />
+  <Cloud x={20} y={318} scale={1.25} fill="#33497f" rim="#6f89c6" />
 </svg>
 
 <style>
@@ -79,23 +75,20 @@ const cables = racks.map((r) => floor(r.x + W / 2 - 3, r.y + D, 6, P.y + P.d - r
     display: block;
     width: 100%;
     height: auto;
+    overflow: visible;
   }
 
-  .plate { fill: #3644ef; }
-  .edge-left { fill: #0f1780; }
-  .edge-right { fill: #0b1163; }
-  .grid { fill: none; stroke: #5663f7; stroke-width: 1.5; }
-  .cable { fill: #b9c0ff; }
-  .shadow { fill: #1b27b8; }
-  .side { fill: #7f8af5; }
-  .vent { fill: #6470ea; }
-  .top { fill: #ffffff; }
-  .fan { fill: #ccd1ff; }
-  .face { fill: #e6e9ff; }
-  .unit { fill: #141e9e; }
-  .slot { fill: #3c49e6; }
-  .led { fill: #ffffff; }
-  .led.off { fill: #3c49e6; }
+  .star { fill: #dfe8ff; }
+  .moon { fill: #f3d3b4; }
+  .side { fill: #44609f; }
+  .vent { fill: #385391; }
+  .top { fill: #c9d6f2; }
+  .fan { fill: #9fb3de; }
+  .face { fill: #aebfe4; }
+  .unit { fill: #1d2f5c; }
+  .slot { fill: #45629f; }
+  .led { fill: #ffe0a8; }
+  .led.off { fill: #45629f; }
   .unit.on { fill: var(--red); }
-  .slot.on { fill: #a92405; }
+  .slot.on { fill: #a8492b; }
 </style>
