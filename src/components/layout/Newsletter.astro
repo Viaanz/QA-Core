@@ -4,7 +4,7 @@ import Cloud from '../sections/Cloud.astro';
 import { t } from '../../locales';
 ---
 
-<section class="wrap" aria-labelledby="newsletter-title">
+<section class="wrap glass" aria-labelledby="newsletter-title">
   <div>
     <h2 id="newsletter-title">{t.newsletter.title}</h2>
     <p>{t.newsletter.text}</p>
@@ -15,15 +15,15 @@ import { t } from '../../locales';
     </form>
   </div>
   <svg viewBox="0 0 640 320" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-    <circle cx="462" cy="122" r="76" fill="#f3d3b4"></circle>
-    <Cloud x={520} y={225} scale={0.62} fill="#5a70b4" rim="#8fa3dc" />
-    <Cloud x={350} y={322} scale={0.6} fill="#4964ac" rim="#7389cb" />
-    <Cloud x={560} y={336} scale={0.66} fill="#7f92cf" rim="#aebce8" />
+    <circle cx="462" cy="122" r="76" fill="#ffcf9e"></circle>
+    <Cloud x={520} y={225} scale={0.62} fill="#64797d" rim="#9cb1b3" />
+    <Cloud x={350} y={322} scale={0.6} fill="#4a6266" rim="#8f9ea2" />
+    <Cloud x={560} y={336} scale={0.66} fill="#94a5a9" rim="#cbd2d6" />
     <path class="trail" d="M176 236c62 22 92-18 74-38s-48 4-20 24 66-14 74-52"></path>
     <g transform="translate(270 88)">
-      <path fill="#e6ecfa" d="M0 30 84 0 50 62 35 41Z"></path>
-      <path fill="#9fb3de" d="M35 41 84 0 32 58Z"></path>
-      <path fill="#c9d6f2" d="M0 30 84 0 35 41Z"></path>
+      <path fill="#f7f9fa" d="M0 30 84 0 50 62 35 41Z"></path>
+      <path fill="#b7c4c7" d="M35 41 84 0 32 58Z"></path>
+      <path fill="#e2e7e9" d="M0 30 84 0 35 41Z"></path>
     </g>
   </svg>
 </section>
@@ -53,7 +53,6 @@ import { t } from '../../locales';
     margin-bottom: clamp(36px, 5vw, 64px);
     padding: clamp(28px, 5vw, 56px) clamp(20px, 5vw, 56px);
     border-radius: var(--round);
-    background: linear-gradient(115deg, #22366b, #35549c 60%, #6a78b8);
     overflow: hidden;
   }
 
@@ -89,7 +88,7 @@ import { t } from '../../locales';
 
   .trail {
     fill: none;
-    stroke: #c9d6f2;
+    stroke: #e2e7e9;
     stroke-width: 3;
     stroke-linecap: round;
     stroke-dasharray: 1 10;
@@ -116,10 +115,6 @@ import { t } from '../../locales';
   }
 
   @media (max-width: 1180px) {
-    section {
-      background: linear-gradient(115deg, #22366b, #35549c);
-    }
-
     svg {
       display: none;
     }

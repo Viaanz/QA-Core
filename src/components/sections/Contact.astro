@@ -5,21 +5,21 @@ import { t } from '../../locales';
 ---
 
 <section id="contact" class="band">
-  <div class="wrap card">
+  <div class="wrap card glass">
     <div class="sky">
       <h2>{t.contact.title}</h2>
       <p>{t.contact.text}</p>
       <svg viewBox="0 0 420 330" aria-hidden="true">
-        <circle cx="318" cy="92" r="58" fill="#f3d3b4"></circle>
-        <Cloud x={352} y={150} scale={0.42} fill="#4a63a0" rim="#7f98d3" />
+        <circle cx="318" cy="92" r="58" fill="#ffcf9e"></circle>
+        <Cloud x={352} y={150} scale={0.42} fill="#486064" rim="#96a8ab" />
         <path class="trail" d="M-10 300C90 300 60 190 128 196s34 74-8 62 10-92 88-108"></path>
         <g transform="translate(206 96) rotate(-8)">
-          <path fill="#e6ecfa" d="M0 44 104 0 62 88 44 58Z"></path>
-          <path fill="#9fb3de" d="M44 58 104 0 40 80Z"></path>
-          <path fill="#c9d6f2" d="M0 44 104 0 44 58Z"></path>
+          <path fill="#f7f9fa" d="M0 44 104 0 62 88 44 58Z"></path>
+          <path fill="#b7c4c7" d="M44 58 104 0 40 80Z"></path>
+          <path fill="#e2e7e9" d="M0 44 104 0 44 58Z"></path>
         </g>
-        <Cloud x={70} y={352} scale={0.85} fill="#33497f" rim="#6f89c6" />
-        <Cloud x={330} y={350} fill="#283d70" rim="#4d67a4" />
+        <Cloud x={70} y={352} scale={0.85} fill="#3a4348" rim="#8e9da1" />
+        <Cloud x={330} y={350} fill="#2f353a" rim="#4b6468" />
       </svg>
     </div>
     <form novalidate data-testid="contact-form">
@@ -74,14 +74,13 @@ import { t } from '../../locales';
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     border-radius: 32px;
-    background: var(--tint);
     overflow: clip;
   }
 
   .sky {
     display: flex;
     flex-direction: column;
-    background: linear-gradient(#22386d, #3a5596 60%, #7d73a3);
+    background: linear-gradient(#1b2a2c, #1f4a4c 55%, #d9704a);
   }
 
   .sky h2,
@@ -105,7 +104,7 @@ import { t } from '../../locales';
 
   .trail {
     fill: none;
-    stroke: #c9d6f2;
+    stroke: #e2e7e9;
     stroke-width: 3;
     stroke-linecap: round;
     stroke-dasharray: 1 10;

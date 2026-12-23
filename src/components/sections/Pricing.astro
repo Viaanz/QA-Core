@@ -8,7 +8,7 @@ import { t } from '../../locales';
   <div class="wrap">
     <div class="top">
       <h2>{t.pricing.title}</h2>
-      <fieldset>
+      <fieldset class="glass">
         <legend>{t.pricing.period}</legend>
         <label><input type="radio" name="billing" value="monthly" checked data-testid="billing-monthly" /><span>{t.pricing.monthly}</span></label>
         <label><input type="radio" name="billing" value="yearly" data-testid="billing-yearly" /><span>{t.pricing.yearly}</span></label>
@@ -20,7 +20,7 @@ import { t } from '../../locales';
       </button>
       <ul class="plans" tabindex="0" aria-label={t.pricing.title} data-testid="plans">
         {plans.map((plan) => (
-          <li id={`plan-${plan.id}`} data-testid={`plan-${plan.id}`}>
+          <li class="glass" id={`plan-${plan.id}`} data-testid={`plan-${plan.id}`}>
             <h3>{t.plans[plan.id].name}</h3>
             <p>{t.plans[plan.id].text}</p>
             <p class="price">
@@ -129,11 +129,11 @@ import { t } from '../../locales';
     height: 120px;
     margin-top: -60px;
     padding: 0;
-    border: 1px solid #e6ecfa59;
+    border: 1px solid #f7f9fa59;
     border-radius: 24px;
-    background: linear-gradient(145deg, #e6ecfa47, #93bdff1f 55%, #e6ecfa2e);
+    background: linear-gradient(145deg, #f7f9fa47, #66e3d01f 55%, #f7f9fa2e);
     color: var(--ink);
-    box-shadow: 0 8px 20px #060b1866, inset 0 1px 0 #e6ecfa66;
+    box-shadow: 0 8px 20px #00000066, inset 0 1px 0 #f7f9fa66;
   }
 
   .previous {
@@ -145,8 +145,8 @@ import { t } from '../../locales';
   }
 
   .row > button:enabled:hover {
-    border-color: #e6ecfaa6;
-    background: linear-gradient(145deg, #e6ecfa73, #93bdff52 55%, #e6ecfa59);
+    border-color: #f7f9faa6;
+    background: linear-gradient(145deg, #f7f9fa73, #66e3d052 55%, #f7f9fa59);
   }
 
   /* Nothing more on this side. */
@@ -173,9 +173,7 @@ import { t } from '../../locales';
     gap: 4px;
     margin: 0;
     padding: 5px;
-    border: 0;
     border-radius: 99px;
-    background: var(--tint);
   }
 
   legend {
@@ -212,7 +210,7 @@ import { t } from '../../locales';
   }
 
   label:hover span {
-    background: #35549c;
+    background: var(--glass-hover);
   }
 
   input:checked + span {
@@ -231,7 +229,8 @@ import { t } from '../../locales';
     grid-auto-columns: calc((100% - 48px) / 3);
     grid-auto-flow: column;
     gap: 24px;
-    padding: 20px var(--room);
+    margin-bottom: -20px;
+    padding: 20px var(--room) 40px;
     overflow-x: auto;
     scroll-padding-inline: var(--room);
     scroll-snap-type: x mandatory;
@@ -247,7 +246,6 @@ import { t } from '../../locales';
     flex-direction: column;
     padding: clamp(24px, 3vw, 40px);
     border-radius: var(--round);
-    background: var(--tint);
     scroll-snap-align: start;
   }
 
@@ -302,7 +300,9 @@ import { t } from '../../locales';
   /* The plan under the pointer or with keyboard focus stands out. */
   .plans > li:hover,
   .plans > li:has(:focus-visible) {
-    background: #35549c;
+    border-color: var(--action);
+    background: var(--glass-hover);
+    outline: 1px solid var(--action);
   }
 
   .plans > li:hover > a,
@@ -319,7 +319,7 @@ import { t } from '../../locales';
 
   /* The button itself turns the colour of the moon. */
   .plans > li:hover > a:hover {
-    background: #f6d3b0;
+    background: #ffb27d;
   }
 
   @media (prefers-reduced-motion: no-preference) {

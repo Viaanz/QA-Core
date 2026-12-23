@@ -13,21 +13,21 @@ const planOptions = plans.map((plan) => ({
 
 <PanelLayout title={t.panel.nav.settings}>
   <div class="settings">
-    <form id="profile" novalidate data-testid="profile-form">
+    <form class="glass" id="profile" novalidate data-testid="profile-form">
       <h2>{t.settings.profile}</h2>
       <Field id="profile-name" name="name" label={t.form.name} autocomplete="name" />
       <Field id="profile-company" name="company" label={t.settings.company} autocomplete="organization" />
       <button class="button primary" data-testid="profile-save">{t.settings.saveProfile}</button>
     </form>
 
-    <form id="plan" novalidate data-testid="plan-form">
+    <form class="glass" id="plan" novalidate data-testid="plan-form">
       <h2>{t.form.plan}</h2>
       <Field id="plan-id" name="plan" label={t.form.plan} options={planOptions} />
       <Field id="plan-billing" name="billing" label={t.form.billing} options={billingOptions} hint={t.settings.planHint} />
       <button class="button primary" data-testid="plan-save">{t.settings.savePlan}</button>
     </form>
 
-    <form id="password" novalidate data-testid="password-form">
+    <form class="glass" id="password" novalidate data-testid="password-form">
       <h2>{t.form.password}</h2>
       <Field id="password-current" name="current" label={t.settings.currentPassword} type="password" autocomplete="current-password" />
       <Field id="password-next" name="next" label={t.settings.newPassword} type="password" autocomplete="new-password" hint={t.form.passwordHint} />
@@ -36,13 +36,13 @@ const planOptions = plans.map((plan) => ({
     </form>
 
     <div>
-      <form id="notify" data-testid="notify-form">
+      <form class="glass" id="notify" data-testid="notify-form">
         <h2>{t.settings.notifications}</h2>
         <label class="option"><input type="checkbox" id="notify-usage" name="usage" data-testid="notify-usage" /> {t.settings.notifyUsage}</label>
         <label class="option"><input type="checkbox" id="notify-invoices" name="invoices" data-testid="notify-invoices" /> {t.settings.notifyInvoices}</label>
         <p class="hint">{t.settings.notifyHint}</p>
       </form>
-      <section>
+      <section class="glass">
         <h2>{t.settings.delete}</h2>
         <p class="hint">{t.settings.deleteHint}</p>
         <a class="button danger" role="button" href={link('/')} id="delete-account" data-testid="delete-account">{t.settings.delete}</a>
@@ -140,19 +140,23 @@ const planOptions = plans.map((plan) => ({
   .settings {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-    gap: 48px clamp(32px, 5vw, 72px);
-    max-width: 960px;
+    align-items: start;
+    gap: 20px;
+    max-width: 1080px;
     margin-top: 32px;
   }
 
   h2 {
     margin-bottom: 18px;
-    padding-top: 16px;
-    border-top: 2px solid var(--line);
+  }
+
+  .glass {
+    padding: clamp(20px, 3vw, 32px);
+    border-radius: var(--round);
   }
 
   section {
-    margin-top: 40px;
+    margin-top: 20px;
   }
 
   section .button {

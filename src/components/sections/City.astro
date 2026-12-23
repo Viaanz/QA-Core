@@ -17,8 +17,8 @@ const near: Tower[] = [
   [628, 112, 134], [762, 104, 256], [886, 128, 322], [1034, 88, 246], [1138, 126, 342], [1284, 134, 272], [1430, 90, 200],
 ];
 const layers = [
-  { towers: far, wall: '#4a63a0', slot: '#3b528d', share: 3 },
-  { towers: near, wall: '#33497f', slot: '#1f3056', share: 6 },
+  { towers: far, wall: '#486064', slot: '#3c4d52', share: 3 },
+  { towers: near, wall: '#3a4348', slot: '#212629', share: 6 },
 ];
 const stars = [
   [700, 130], [752, 168], [806, 116], [850, 190], [905, 142], [960, 206], [1296, 120], [1342, 176], [1402, 134], [1268, 236], [1386, 262], [724, 236],
@@ -36,8 +36,8 @@ function units([x, width, height]: Tower, share: number) {
 ---
 
 <svg viewBox="0 0 1440 760" role="img" aria-label={t.hero.picture}>
-  {stars.map(([x, y], i) => <circle cx={x} cy={y} r={i % 3 ? 2 : 3} fill="#e6ecfa" />)}
-  <circle cx="1120" cy="250" r="110" fill="#f3d3b4"></circle>
+  {stars.map(([x, y], i) => <circle cx={x} cy={y} r={i % 3 ? 2 : 3} fill="#f7f9fa" />)}
+  <circle cx="1120" cy="250" r="110" fill="#ffcf9e"></circle>
   {layers.map(({ towers, wall, slot, share }) => towers.map((tower) => {
     const [x, width, height] = tower;
     return (
@@ -46,15 +46,15 @@ function units([x, width, height]: Tower, share: number) {
         {units(tower, share).map(({ y, lights }) => (
           <Fragment>
             <rect x={x + 10} y={y} width={width - 20} height="13" rx="3" fill={slot} />
-            {lights.map(({ cx, blue }) => <circle cx={cx} cy={y + 6.5} r="3" fill={blue ? '#93bdff' : '#ffe0a8'} />)}
+            {lights.map(({ cx, blue }) => <circle cx={cx} cy={y + 6.5} r="3" fill={blue ? '#66e3d0' : '#ffd98a'} />)}
           </Fragment>
         ))}
       </g>
     );
   }))}
   {/* Clouds in the page colour, so the city runs into the next section. */}
-  {[[70, 0.7], [480, 0.7], [900, 0.7], [1330, 0.8]].map(([x, scale]) => <Cloud x={x} y={778} scale={scale} fill="#16233f" rim="#3f578f" />)}
-  <rect y="744" width="1440" height="17" fill="#16233f"></rect>
+  {[[70, 0.7], [480, 0.7], [900, 0.7], [1330, 0.8]].map(([x, scale]) => <Cloud x={x} y={778} scale={scale} fill="#14171a" rim="#3f5256" />)}
+  <rect y="744" width="1440" height="17" fill="#14171a"></rect>
 </svg>
 
 <style>
