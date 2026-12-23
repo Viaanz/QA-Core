@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import { icons, nav } from '../../data/site';
 import { link } from '../../lib/link';
-import { t } from '../../locales';
+import { languages, t } from '../../locales';
 ---
 
 <header>
@@ -35,6 +35,11 @@ import { t } from '../../locales';
         ) : (
           <li><a class="item" href={item.href} data-testid={`nav-${item.id}`}>{item.label}</a></li>
         ))}
+        <li class="language">
+          <select aria-label={t.header.language} data-testid="header-language">
+            {languages.map((language) => <option value={language.id} selected={language.current}>{language.name}</option>)}
+          </select>
+        </li>
         <li class="guest">
           <a class="button outline" href={link('/login/')} data-testid="nav-login">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d={icons.users}></path></svg>
@@ -159,11 +164,29 @@ import { t } from '../../locales';
     gap: 4px;
   }
 
-  /* The links stand in the middle, the account buttons on the right. */
+  /* The links stand in the middle, the language and the account buttons on the right. */
   .items > :first-child,
-  li:not(.guest) + .guest,
-  .guest + .member {
+  .language {
     margin-left: auto;
+  }
+
+  .language select {
+    width: auto;
+    min-height: 44px;
+    padding: 0 30px 0 12px;
+    border-color: transparent;
+    border-radius: 99px;
+    background-color: transparent;
+    background-position: right 10px center;
+    font-weight: 550;
+  }
+
+  .language select:hover {
+    background-color: var(--inset);
+  }
+
+  .language option {
+    background: var(--tint);
   }
 
   .items .button {
@@ -174,9 +197,8 @@ import { t } from '../../locales';
     background: none;
   }
 
-  /* The two account buttons stand closer together than the links. */
-  .guest + .guest,
-  .member + .member {
+  .guest,
+  .member {
     margin-left: 8px;
   }
 
@@ -299,7 +321,7 @@ import { t } from '../../locales';
     font-weight: 650;
   }
 
-  @media (max-width: 1080px) {
+  @media (max-width: 1180px) {
     .toggle {
       display: block;
     }
@@ -332,6 +354,12 @@ import { t } from '../../locales';
 
     .item[aria-expanded='true'] {
       margin-block: 8px;
+    }
+
+    .language select {
+      width: 100%;
+      min-height: 50px;
+      padding-inline: 16px 40px;
     }
 
     .items > li + li:not(.member, .guest) {

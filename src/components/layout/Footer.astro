@@ -2,7 +2,7 @@
 import Newsletter from './Newsletter.astro';
 import Testimonials from '../sections/Testimonials.astro';
 import { footer, siteName } from '../../data/site';
-import { languages, t } from '../../locales';
+import { t } from '../../locales';
 
 const [first, second] = siteName.split('-');
 ---
@@ -25,17 +25,11 @@ const [first, second] = siteName.split('-');
   <p class="name" aria-hidden="true"><b>{first}</b>{second}</p>
   <div class="wrap base">
     <p>© {new Date().getFullYear()} {siteName}. {t.site.notice}</p>
-    <div class="tools">
-      <select aria-label={t.footer.language} data-testid="footer-language">
-        {languages.map((language) => <option value={language.id} selected={language.current}>{language.name}</option>)}
-      </select>
-      <a href="#top" data-testid="footer-top">
-        {t.footer.top}
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
-      </a>
-    </div>
   </div>
 </footer>
+<a class="up glass dark" href="#top" aria-label={t.footer.top} data-testid="back-to-top">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+</a>
 <Testimonials />
 
 <style>
@@ -61,54 +55,31 @@ const [first, second] = siteName.split('-');
 
   /* Plain text at the very end of the page. */
   .base {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 32px;
+    color: var(--muted);
     font-size: 0.9375rem;
   }
 
-  .base p {
-    flex: 1 1 320px;
-    color: var(--muted);
+  /* Stays in the lower left corner, in the margin beside the content. */
+  .up {
+    position: fixed;
+    bottom: 20px;
+    left: 8px;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    color: var(--action);
   }
 
-  .tools {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 28px;
+  .up:hover {
+    border-color: var(--action);
+    background: var(--action);
+    color: var(--on-action);
   }
 
-  .tools select {
-    width: auto;
-    min-height: 44px;
-    padding: 0 24px 0 0;
-    border: 0;
-    background-color: transparent;
-    background-position: right center;
-  }
-
-  .tools option {
-    background: var(--tint);
-  }
-
-  .tools a {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    color: var(--ink);
-    text-decoration: none;
-  }
-
-  .tools a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
-  .tools path {
+  .up path {
     fill: none;
     stroke: currentColor;
     stroke-width: 2.5;
@@ -160,6 +131,13 @@ const [first, second] = siteName.split('-');
     padding-right: 0.16em;
     background: linear-gradient(var(--red) 20%, #ff8a5e33 90%) text;
     font-weight: 800;
+  }
+
+  /* The margin is too narrow for the button here, so the last line ends above it. */
+  @media (max-width: 1120px) {
+    footer {
+      padding-bottom: 84px;
+    }
   }
 
   @media (max-width: 900px) {
