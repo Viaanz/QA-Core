@@ -97,6 +97,8 @@ export default {
 
   pricing: {
     title: 'Pricing',
+    previous: 'Previous plan',
+    next: 'Next plan',
     period: 'Billing period',
     monthly: 'Monthly',
     yearly: 'Yearly, two months free',
