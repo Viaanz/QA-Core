@@ -1,6 +1,14 @@
 # Changelog
 
-Generated automatically after every push. Do not edit by hand.
+## Simplify changelog header
+
+2026-12-23 20:56 · Viaanz · [`7bf30aa`](https://github.com/Viaanz/QA-Core/commit/7bf30aaaabd65cd33d1798a4ba68ca40608f4f2c)
+
+Changes: removes the note under the changelog title.
+
+**Files:**
+
+- modified: `scripts/changelog.py`
 
 ## Add automatic changelog
 
