@@ -1,5 +1,6 @@
 ---
 import Field from '../forms/Field.astro';
+import Cloud from '../sections/Cloud.astro';
 import { t } from '../../locales';
 ---
 
@@ -7,12 +8,23 @@ import { t } from '../../locales';
   <div>
     <h2 id="newsletter-title">{t.newsletter.title}</h2>
     <p>{t.newsletter.text}</p>
+    <form id="newsletter" novalidate data-testid="newsletter-form">
+      <Field id="newsletter-email" name="email" label={t.form.email} type="email" autocomplete="email" />
+      <button class="button primary" data-testid="newsletter-submit">{t.newsletter.submit}</button>
+      <p class="result" role="status" data-testid="newsletter-result"></p>
+    </form>
   </div>
-  <form id="newsletter" novalidate data-testid="newsletter-form">
-    <Field id="newsletter-email" name="email" label={t.form.email} type="email" autocomplete="email" />
-    <button class="button primary" data-testid="newsletter-submit">{t.newsletter.submit}</button>
-    <p class="result" role="status" data-testid="newsletter-result"></p>
-  </form>
+  <svg viewBox="0 0 520 220" aria-hidden="true">
+    <circle cx="392" cy="86" r="62" fill="#f3d3b4"></circle>
+    <Cloud x={430} y={158} scale={0.42} fill="#33497f" rim="#6f89c6" />
+    <Cloud x={300} y={190} scale={0.36} fill="#283d70" rim="#4d67a4" />
+    <path class="trail" d="M20 176c70 26 118-8 100-34s-52 6-26 26 82-24 118-52"></path>
+    <g transform="translate(212 60)">
+      <path fill="#e6ecfa" d="M0 30 84 0 50 62 35 41Z"></path>
+      <path fill="#9fb3de" d="M35 41 84 0 32 58Z"></path>
+      <path fill="#c9d6f2" d="M0 30 84 0 35 41Z"></path>
+    </g>
+  </svg>
 </section>
 
 <script>
@@ -36,7 +48,7 @@ import { t } from '../../locales';
 <style>
   section {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     align-items: center;
     gap: 24px clamp(24px, 5vw, 72px);
     margin-block: clamp(28px, 4vw, 48px);
@@ -57,6 +69,22 @@ import { t } from '../../locales';
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0 12px;
+    margin-top: 20px;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    justify-self: end;
+  }
+
+  .trail {
+    fill: none;
+    stroke: #c9d6f2;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 1 10;
   }
 
   form :global(.field) {
@@ -82,6 +110,10 @@ import { t } from '../../locales';
   @media (max-width: 860px) {
     section {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    svg {
+      display: none;
     }
   }
 </style>

@@ -16,7 +16,7 @@ import { t } from '../../locales';
     </div>
     <div class="row">
       <button type="button" class="previous" aria-label={t.pricing.previous} data-step="-1" data-testid="plans-previous">
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m14 6-6 6 6 6"></path></svg>
+        <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path d="m14 6-6 6 6 6"></path></svg>
       </button>
       <ul class="plans" tabindex="0" aria-label={t.pricing.title} data-testid="plans">
         {plans.map((plan) => (
@@ -40,7 +40,7 @@ import { t } from '../../locales';
         ))}
       </ul>
       <button type="button" class="next" aria-label={t.pricing.next} data-step="1" data-testid="plans-next">
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m10 6 6 6-6 6"></path></svg>
+        <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path d="m10 6 6 6-6 6"></path></svg>
       </button>
     </div>
   </div>
@@ -119,14 +119,14 @@ import { t } from '../../locales';
     z-index: 1;
     display: grid;
     place-items: center;
-    width: 52px;
-    height: 52px;
-    margin-top: -26px;
+    width: 76px;
+    height: 76px;
+    margin-top: -38px;
     padding: 0;
-    border: 1px solid var(--field);
+    border: 0;
     border-radius: 50%;
-    background: var(--blue);
-    color: var(--ink);
+    background: var(--action);
+    color: var(--on-action);
     box-shadow: 0 6px 18px #060b18a6;
   }
 
@@ -139,7 +139,7 @@ import { t } from '../../locales';
   }
 
   .row > button:hover {
-    background: #35549c;
+    background: #f6d3b0;
   }
 
   /* Nothing more on this side. */

@@ -17,20 +17,8 @@ import { t } from '../../locales';
               {item.label}
               <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"></path></svg>
             </button>
-            {/* The block lists every category on the left and the entries of the open one on the right. */}
             <div class="menu" id={`menu-${item.id}`} data-testid={`menu-${item.id}`}>
-              <ul class="categories">
-                {nav.map((category) => (
-                  <li>
-                    {category.menu && category !== item ? (
-                      <button type="button" data-open={category.id} data-testid={`menu-${item.id}-to-${category.id}`}>{category.label}</button>
-                    ) : (
-                      <a href={category.href} aria-current={category === item ? 'true' : undefined} data-testid={`menu-${item.id}-to-${category.id}`}>{category.label}</a>
-                    )}
-                  </li>
-                ))}
-              </ul>
-              <ul class="entries" style={`--columns: ${item.menu.length % 2 ? 3 : 2}`}>
+              <ul class="entries" style={`--columns: ${item.menu.length}`}>
                 {item.menu.map((entry) => (
                   <li>
                     <a href={entry.href} data-testid={`menu-${item.id}-${entry.id}`}>
@@ -91,16 +79,6 @@ import { t } from '../../locales';
     });
   }
 
-  // A category inside the block switches to that category and keeps the block open.
-  for (const button of header.querySelectorAll<HTMLElement>('[data-open]')) {
-    button.addEventListener('click', () => {
-      const target = groups.find((group) => group.getAttribute('aria-controls') === `menu-${button.dataset.open}`)!;
-      setOpen(target, true);
-      target.parentElement!.querySelector<HTMLElement>('.categories [aria-current]')!.focus();
-      closeGroups(target);
-    });
-  }
-
   header.querySelector('nav')!.addEventListener('click', (event) => {
     if (!(event.target as Element).closest('a')) return;
     closeGroups();
@@ -137,6 +115,7 @@ import { t } from '../../locales';
 
 <style>
   header {
+    --edge: clamp(20px, 2.5vw, 48px);
     position: sticky;
     top: 0;
     z-index: 10;
@@ -150,8 +129,7 @@ import { t } from '../../locales';
 
   /* Wider than the page content: the logo and the account buttons go to the edges. */
   .bar {
-    position: relative;
-    width: calc(100% - 2 * clamp(20px, 2.5vw, 48px));
+    width: calc(100% - 2 * var(--edge));
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -167,7 +145,7 @@ import { t } from '../../locales';
   .items {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 4px;
   }
 
   /* The links stand in the middle, the account buttons on the right. */
@@ -188,7 +166,7 @@ import { t } from '../../locales';
   /* The two account buttons stand closer together than the links. */
   .guest + .guest,
   .member + .member {
-    margin-left: -16px;
+    margin-left: 8px;
   }
 
   .button svg {
@@ -205,8 +183,9 @@ import { t } from '../../locales';
     align-items: center;
     gap: 8px;
     min-height: 44px;
-    padding: 0;
+    padding: 0 16px;
     border: 0;
+    border-radius: 99px;
     background: none;
     color: var(--ink);
     font: inherit;
@@ -214,9 +193,14 @@ import { t } from '../../locales';
     text-decoration: none;
   }
 
-  .item:hover,
+  .item:hover {
+    background: var(--blue);
+  }
+
+  /* The category whose block is open. */
   .item[aria-expanded='true'] {
-    color: var(--action);
+    background: var(--action);
+    color: var(--on-action);
   }
 
   .item svg {
@@ -229,60 +213,22 @@ import { t } from '../../locales';
     transform: rotate(180deg);
   }
 
+  /* One block across the whole header. */
   .menu {
     display: none;
     position: absolute;
-    top: calc(100% + 8px);
-    left: 50%;
-    width: min(1240px, 100%);
-    transform: translateX(-50%);
-    padding: 20px;
-    border: 1px solid var(--line);
-    border-radius: var(--round);
-    background: var(--tint);
-    box-shadow: 0 18px 40px #080e1d99;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 28px var(--edge) 36px;
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 32px 32px;
+    background: var(--sky-top);
+    box-shadow: 0 24px 40px #080e1d99;
   }
 
   [aria-expanded='true'] + .menu {
-    display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
-    gap: 20px;
-  }
-
-  .categories {
-    padding-right: 20px;
-    border-right: 1px solid var(--line);
-  }
-
-  .categories a,
-  .categories button {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    min-height: 52px;
-    padding: 8px 18px;
-    border: 0;
-    border-radius: 16px;
-    background: none;
-    color: var(--ink);
-    font-size: 1.1875rem;
-    font-weight: 600;
-    text-align: left;
-    text-decoration: none;
-  }
-
-  .categories a:hover,
-  .categories button:hover {
-    background: var(--blue);
-  }
-
-  .categories [aria-current] {
-    background: var(--action);
-    color: var(--on-action);
-  }
-
-  .categories [aria-current]:hover {
-    background: var(--action-hover);
+    display: block;
   }
 
   .entries {
@@ -292,14 +238,11 @@ import { t } from '../../locales';
   }
 
   .entries a {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-content: center;
-    column-gap: 16px;
+    display: block;
     height: 100%;
-    padding: 16px 18px;
-    border-radius: 16px;
-    background: var(--blue-deep);
+    padding: 24px;
+    border-radius: 20px;
+    background: var(--blue);
     color: var(--ink);
     text-decoration: none;
   }
@@ -309,27 +252,31 @@ import { t } from '../../locales';
   }
 
   .entries svg {
-    grid-row: span 2;
-    align-self: center;
+    display: block;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 18px;
     fill: none;
     stroke: var(--action);
-    stroke-width: 1.8;
+    stroke-width: 1.6;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
+  .entries b,
+  .entries span {
+    display: block;
+  }
+
   .entries b {
-    font-size: 1.125rem;
+    font-size: 1.25rem;
   }
 
   .entries span {
-    color: var(--muted);
-    font-size: 0.9375rem;
-    line-height: 1.4;
-  }
-
-  .entries a:hover span {
+    margin-top: 4px;
     color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.4;
   }
 
   .toggle {
@@ -374,6 +321,10 @@ import { t } from '../../locales';
       margin-left: 0 !important;
     }
 
+    .item[aria-expanded='true'] {
+      margin-block: 8px;
+    }
+
     .items > li + li:not(.member, .guest) {
       border-top: 1px solid var(--line);
     }
@@ -382,7 +333,6 @@ import { t } from '../../locales';
     .menu {
       position: static;
       width: auto;
-      transform: none;
       margin-bottom: 12px;
       padding: 0;
       border: 0;
@@ -390,17 +340,24 @@ import { t } from '../../locales';
       box-shadow: none;
     }
 
-    [aria-expanded='true'] + .menu {
-      display: block;
-    }
-
-    .categories {
-      display: none;
-    }
-
     .entries {
       grid-template-columns: minmax(0, 1fr);
       gap: 8px;
+    }
+
+    .entries a {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: 16px;
+      padding: 14px 18px;
+    }
+
+    .entries svg {
+      grid-row: span 2;
+      align-self: center;
+      width: 28px;
+      height: 28px;
+      margin: 0;
     }
 
     .button {
@@ -421,11 +378,6 @@ import { t } from '../../locales';
     .menu {
       display: block;
       position: static;
-      transform: none;
-    }
-
-    .categories {
-      display: none;
     }
 
     .items {
