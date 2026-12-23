@@ -1,0 +1,22 @@
+---
+import ServicePicture from '../../components/topics/ServicePicture.astro';
+import Topic from '../../components/topics/Topic.astro';
+import { link } from '../../lib/link';
+import { t } from '../../locales';
+
+type Service = keyof typeof t.topics.services;
+
+export const getStaticPaths = () =>
+  (Object.keys(t.topics.services) as Service[]).map((service) => ({ params: { service } }));
+
+const id = Astro.params.service as Service;
+const { title, heading, text, pointsTitle, points, table, questions } = t.topics.services[id];
+---
+
+<Topic section="services" {id} {title} {heading} {text} {pointsTitle} {points} {table} {questions} more={t.topics.otherServices}>
+  <Fragment slot="actions">
+    <a class="button primary" href={link('/signup/')} data-testid="topic-signup">{t.topics.signUp}</a>
+    <a class="button outline" href={link('/login/')} data-testid="topic-demo">{t.topics.demo}</a>
+  </Fragment>
+  <ServicePicture slot="picture" {id} />
+</Topic>

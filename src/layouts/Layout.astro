@@ -6,10 +6,11 @@ import Footer from '../components/layout/Footer.astro';
 
 interface Props {
   title?: string;
+  description?: string;
 }
 ---
 
-<Base title={Astro.props.title}>
+<Base {...Astro.props}>
   <Header />
   <main id="main" tabindex="-1">
     <slot />

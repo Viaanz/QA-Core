@@ -100,6 +100,192 @@ export default {
     },
   },
 
+  /** Pages behind the entries of the header menu. */
+  topics: {
+    path: 'You are here',
+    signUp: 'Create an account',
+    demo: 'Try the demo account',
+    questions: 'Questions',
+    otherServices: 'Other services',
+    otherPlans: 'Other plans',
+    example: 'Example',
+
+    services: {
+      servers: {
+        title: 'Servers',
+        heading: 'A new server in under a minute',
+        text: 'Give it a name, choose a region and a size, and press Create. The server starts right away and joins your list.',
+        pointsTitle: 'What you can do with a server',
+        points: [
+          { title: 'Start and stop', text: 'One button on each row. A stopped server keeps its name, region and size, so you can start it again later.' },
+          { title: 'Find it fast', text: 'Search by name, show only the servers that are running and sort the list by name, region or date.' },
+          { title: 'Delete safely', text: 'The panel asks before it deletes anything, because a deleted server cannot be brought back.' },
+        ],
+        table: {
+          title: 'Sizes to choose from',
+          text: 'Every size is available in Warsaw, Frankfurt, Dublin, Virginia and Singapore.',
+          head: ['Size', 'Processor', 'Memory', 'Good for'],
+          rows: [
+            ['Small', '1 CPU', '2 GB', 'A test page or a small site'],
+            ['Medium', '2 CPU', '4 GB', 'A shop or a company site'],
+            ['Large', '4 CPU', '8 GB', 'An API with steady traffic'],
+            ['Extra large', '8 CPU', '16 GB', 'A database or heavy reports'],
+          ],
+        },
+        questions: [
+          { q: 'What can I name a server?', a: 'Use 3 to 30 lowercase letters, digits or hyphens, for example web-01. Each name can be used once per account.' },
+          { q: 'Which region should I choose?', a: 'The one closest to the people who use your site. The shorter the way, the faster a page opens.' },
+          { q: 'How many servers can I have?', a: 'It depends on the plan: 2 on Starter, 10 on Team and 50 on Business. Stopped servers count too.' },
+        ],
+      },
+      usage: {
+        title: 'Usage',
+        heading: 'See which server works too hard',
+        text: 'Two charts show the processor load and the traffic of your servers, day by day. Look at all of them together or at one.',
+        chart: 'Example: processor load, last 7 days',
+        chartLabel: 'Example chart of processor load over 7 days. It stays between 31 and 48 percent and reaches 82 percent on Saturday.',
+        days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        pointsTitle: 'Made for a quick look',
+        points: [
+          { title: 'A week or a month', text: 'Switch between the last 7 and the last 30 days to tell a busy evening from a lasting change.' },
+          { title: 'Every day in numbers', text: 'Point at a day to read its value, move along the chart with the arrow keys or open the same numbers as a table.' },
+          { title: 'A message in time', text: 'Turn on notifications in settings and find out when the processor load gets high.' },
+        ],
+        table: {
+          title: 'How to read the numbers',
+          text: 'No single day decides. Look for values that stay high for several days in a row.',
+          head: ['You see', 'It means', 'What to do'],
+          rows: [
+            ['Load under 20%', 'The server is mostly waiting', 'Consider a smaller size'],
+            ['Load from 20% to 70%', 'The size fits the work', 'Nothing'],
+            ['Load over 70% for days', 'Pages may open slowly', 'Move to a larger size'],
+            ['Traffic grows, load does not', 'More visits, still room', 'Keep watching'],
+          ],
+        },
+        questions: [
+          { q: 'Why does a new server have no chart?', a: 'Usage appears the day after you create a server, once there is a full day to show.' },
+          { q: 'Can I check a single server?', a: 'Yes. Choose it above the charts. With all servers chosen, you see their average load and total traffic.' },
+          { q: 'Do I pay extra for traffic?', a: 'No. The price depends only on the plan.' },
+        ],
+      },
+      invoices: {
+        title: 'Invoices',
+        heading: 'One invoice, one clear amount',
+        text: 'You get one invoice for each billing period. It says which plan it covers, how much it costs and whether it is paid.',
+        paper: { number: 'Invoice QC-202610', item: 'Team plan, monthly', servers: 'Up to 10 servers', users: 'Up to 5 users', total: 'Total' },
+        pointsTitle: 'No surprises at the end of the month',
+        points: [
+          { title: 'The same price every time', text: 'You pay for the plan. The number of running servers and the traffic do not change the amount.' },
+          { title: 'Unpaid invoices stand out', text: 'The panel shows the sum that is left to pay and lists only the unpaid invoices when you ask for it.' },
+          { title: 'Monthly or yearly', text: 'With yearly billing you get one invoice a year and pay for ten months instead of twelve.' },
+        ],
+        table: {
+          title: 'What is on an invoice',
+          text: 'All invoices sit on one list, the newest at the top.',
+          head: ['Part', 'Example', 'What it is for'],
+          rows: [
+            ['Number', 'QC-202610', 'Give it when you write to us about an invoice'],
+            ['Item', 'Team plan, monthly', 'The plan and the billing period'],
+            ['Amount', '$49.00', 'The full price for that period'],
+            ['Status', 'Due or Paid', 'Due means the invoice is waiting for you'],
+          ],
+        },
+        questions: [
+          { q: 'When does a new plan change the price?', a: 'From the next invoice. The one you already have stays as it is.' },
+          { q: 'Can I switch from monthly to yearly?', a: 'Yes, in settings, at any time. The yearly price applies from your next invoice.' },
+          { q: 'Will this site charge my card?', a: 'No. This is a test site. Pressing Pay only marks the invoice as paid.' },
+        ],
+      },
+      team: {
+        title: 'Team access',
+        heading: 'The right access for each person',
+        text: 'Invite people by email and give each of them a role. Change it when their work changes and remove access when they leave.',
+        list: 'Users',
+        pointsTitle: 'Who gets in is up to you',
+        points: [
+          { title: 'Invite in one step', text: 'Enter a name and an email address and choose a role. The person shows up on the list as invited.' },
+          { title: 'Change a role on the list', text: 'Pick another role next to the name. The change is saved at once.' },
+          { title: 'Close access right away', text: 'Remove a person and they can no longer open the panel. Their servers keep running.' },
+        ],
+        table: {
+          title: 'What each role can do',
+          text: 'The owner of the account is always an admin and cannot be removed.',
+          head: ['Task', 'Viewer', 'Developer', 'Admin'],
+          rows: [
+            ['See servers and usage', 'Yes', 'Yes', 'Yes'],
+            ['Create, start and stop servers', 'No', 'Yes', 'Yes'],
+            ['Delete servers', 'No', 'No', 'Yes'],
+            ['Pay invoices and change the plan', 'No', 'No', 'Yes'],
+            ['Invite and remove people', 'No', 'No', 'Yes'],
+          ],
+        },
+        questions: [
+          { q: 'How many people can I invite?', a: 'Starter is for one person. Team has room for 5 users and Business for 25, the owner included.' },
+          { q: 'Can two people share one account?', a: 'It is better to invite each person. Then you can remove one of them without changing a password for everyone.' },
+          { q: 'Will the invited person get an email?', a: 'Not from this test site. The person only appears on the list in your panel.' },
+        ],
+      },
+    },
+
+    plans: {
+      starter: {
+        heading: 'Starter: room for a first project',
+        text: 'Two servers and one user. Enough to put a site online and keep a copy for trying things out.',
+        pointsTitle: 'Starter fits when',
+        points: [
+          { title: 'You work alone', text: 'The plan has one user, so there are no roles to set and nobody to invite.' },
+          { title: 'You are trying an idea', text: 'Put the site on one server and test changes on the other before anyone sees them.' },
+          { title: 'You want a small bill', text: 'It is the lowest price we have, and it does not grow with traffic.' },
+        ],
+        questions: [
+          { q: 'What if I need a third server?', a: 'Move to the Team plan in settings. Your two servers stay as they are.' },
+          { q: 'How fast do you answer emails?', a: 'Within one working day.' },
+        ],
+      },
+      team: {
+        heading: 'Team: for a product with people behind it',
+        text: 'Ten servers and five users, each with a role of their own. Help is available by email and chat.',
+        pointsTitle: 'Team fits when',
+        points: [
+          { title: 'A few people share the work', text: 'Give developers access to servers and let others only look.' },
+          { title: 'You need separate places', text: 'Keep the live site, the test version and the database on servers of their own.' },
+          { title: 'You prefer to ask on chat', text: 'Chat is open on working days, and email works as well.' },
+        ],
+        questions: [
+          { q: 'Can I go back to Starter?', a: 'Yes, once you have no more than 2 servers and 1 user. The panel tells you what to remove first.' },
+          { q: 'Does the owner count as a user?', a: 'Yes. The five users are you and four more people.' },
+        ],
+      },
+      business: {
+        heading: 'Business: many products, one panel',
+        text: 'Fifty servers and twenty-five users, with phone support day and night.',
+        pointsTitle: 'Business fits when',
+        points: [
+          { title: 'You run several products', text: 'Fifty servers leave room for each product in more than one region.' },
+          { title: 'Teams need clear limits', text: 'With 25 users, roles decide who can delete a server and who can only look.' },
+          { title: 'A problem cannot wait', text: 'Call at any hour. Somebody picks up at night and on holidays too.' },
+        ],
+        questions: [
+          { q: 'What if fifty servers are not enough?', a: 'Write to us through the contact form and tell us how many you need.' },
+          { q: 'Is the phone number for every user?', a: 'Yes. Anyone with access to the panel can call.' },
+        ],
+      },
+    },
+
+    price: (monthly: string, yearly: string) => `${monthly} per month or ${yearly} per year`,
+    rack: (n: number) => `Room for ${n} servers in the racks`,
+    compare: {
+      title: 'Compare the plans',
+      text: 'You can change the plan at any time in settings.',
+      feature: 'What you get',
+      monthly: 'Price per month',
+      yearly: 'Price per year',
+      servers: 'Servers',
+      users: 'Users',
+      support: 'Support',
+    },
+  },
+
   workflow: {
     title: 'From plan to running server',
     steps: [

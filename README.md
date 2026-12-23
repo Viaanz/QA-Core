@@ -31,6 +31,7 @@ npm run build    # static files in dist/
 | Plans, prices and limits | `src/data/catalog.ts` |
 | Header, footer and logo | `src/components/layout/` |
 | Home page sections | `src/components/sections/` |
+| Pages of services and plans | `src/pages/services/`, `src/pages/pricing/`, `src/components/topics/` |
 | Form parts | `src/components/forms/` |
 | Pages, including the panel | `src/pages/` |
 | Accounts and sample data | `src/lib/store.ts` |

@@ -1,0 +1,314 @@
+---
+// Shared layout of a service or plan page. The picture and the buttons come from the page.
+import Accordion from '../sections/Accordion.astro';
+import Layout from '../../layouts/Layout.astro';
+import { nav, others } from '../../data/site';
+import { t } from '../../locales';
+
+interface Props {
+  section: 'services' | 'pricing';
+  id: string;
+  title: string;
+  heading: string;
+  text: string;
+  pointsTitle: string;
+  points: { title: string; text: string }[];
+  table: { title: string; text: string; head: string[]; rows: string[][]; /** Column that stands out. */ mark?: number };
+  questions: { q: string; a: string }[];
+  /** Heading above the links to the other pages of the section. */
+  more: string;
+}
+
+const { section, id, title, heading, text, pointsTitle, points, table, questions, more } = Astro.props;
+const parent = nav.find((item) => item.id === section)!;
+---
+
+<Layout title={title} description={text}>
+  <section class="intro">
+    <div class="wrap">
+      <div>
+        <nav aria-label={t.topics.path}>
+          <ol>
+            <li><a href={parent.href} data-testid="topic-parent">{parent.label}</a></li>
+            <li aria-current="page">{title}</li>
+          </ol>
+        </nav>
+        <h1 data-testid="topic-heading">{heading}</h1>
+        <p>{text}</p>
+        <slot name="price" />
+        <div class="actions"><slot name="actions" /></div>
+      </div>
+      <div class="picture"><slot name="picture" /></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>{pointsTitle}</h2>
+      <ul class="points glass">
+        {points.map((point) => (
+          <li>
+            <h3>{point.title}</h3>
+            <p>{point.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>{table.title}</h2>
+      <p class="under">{table.text}</p>
+      <div class="scroll glass" role="region" aria-label={table.title} tabindex="0">
+        <table data-testid="topic-table">
+          <thead>
+            <tr>{table.head.map((cell, i) => <th scope="col" class:list={{ mark: i === table.mark }}>{cell}</th>)}</tr>
+          </thead>
+          <tbody>
+            {table.rows.map(([first, ...cells]) => (
+              <tr>
+                <th scope="row">{first}</th>
+                {cells.map((cell, i) => <td class:list={{ mark: i + 1 === table.mark }}>{cell}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap questions">
+      <h2>{t.topics.questions}</h2>
+      <Accordion items={questions} />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>{more}</h2>
+      <ul class="more">
+        {others(section, id).map((entry) => (
+          <li>
+            <a class="glass" href={entry.href} data-testid={`more-${entry.id}`}>
+              <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d={entry.icon}></path></svg>
+              <b>{entry.label}</b>
+              <span>{entry.hint}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .band {
+    padding-block: clamp(36px, 5vw, 68px);
+  }
+
+  .band:last-child {
+    padding-bottom: clamp(64px, 8vw, 112px);
+  }
+
+  /* The evening sky of the home page, without the city. */
+  .intro {
+    padding-block: calc(var(--header) + clamp(32px, 5vw, 72px)) clamp(64px, 8vw, 120px);
+    background: linear-gradient(var(--sky-top), #1f4a4c 70%, #35595a);
+    mask: linear-gradient(#000 calc(100% - 96px), transparent);
+  }
+
+  .intro .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 40px clamp(32px, 6vw, 88px);
+  }
+
+  .intro ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 10px;
+    margin-bottom: 20px;
+  }
+
+  .intro li + li::before {
+    content: '/';
+    margin-right: 10px;
+    color: var(--muted);
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 4.6vw, 3.75rem);
+  }
+
+  .intro h1 + p {
+    max-width: 30em;
+    margin-top: 20px;
+    font-size: 1.1875rem;
+    text-wrap: pretty;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  /* The moon stands behind the picture. */
+  .picture {
+    position: relative;
+  }
+
+  .picture::before {
+    content: '';
+    position: absolute;
+    top: -44px;
+    right: -28px;
+    width: min(230px, 46%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ffcf9e;
+  }
+
+  .picture > :global(*) {
+    position: relative;
+  }
+
+  .points {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 28px;
+    padding: clamp(24px, 3vw, 40px) 0;
+    border-radius: var(--round);
+  }
+
+  .points li {
+    padding-inline: clamp(24px, 3vw, 40px);
+  }
+
+  .points li + li {
+    border-left: 1px solid var(--line);
+  }
+
+  .points p,
+  .under {
+    margin-top: 10px;
+    color: var(--muted);
+  }
+
+  .scroll {
+    margin-top: 28px;
+    padding: 8px clamp(4px, 1.4vw, 16px);
+    border-radius: var(--round);
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 18px clamp(10px, 1.6vw, 24px);
+    text-align: left;
+  }
+
+  thead th {
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  tbody th {
+    font-weight: 650;
+  }
+
+  tbody tr > * {
+    border-top: 1px solid var(--line);
+  }
+
+  .mark {
+    background: var(--inset);
+    color: var(--ink);
+    font-weight: 650;
+  }
+
+  thead .mark {
+    box-shadow: inset 0 3px 0 var(--action);
+  }
+
+  .questions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 28px clamp(32px, 5vw, 72px);
+  }
+
+  .more {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 20px;
+    margin-top: 28px;
+  }
+
+  .more a {
+    display: block;
+    height: 100%;
+    padding: 28px;
+    border-radius: var(--round);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .more a:hover {
+    border-color: var(--action);
+    background: var(--glass-hover);
+  }
+
+  .more svg {
+    display: block;
+    margin-bottom: 16px;
+    fill: none;
+    stroke: var(--action);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .more b,
+  .more span {
+    display: block;
+  }
+
+  .more b {
+    font-size: 1.25rem;
+  }
+
+  @media (max-width: 860px) {
+    .intro .wrap,
+    .questions {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .picture {
+      margin-top: 36px;
+    }
+
+    .picture::before {
+      right: 0;
+    }
+
+    .points {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .points li + li {
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      border-left: 0;
+    }
+  }
+</style>
