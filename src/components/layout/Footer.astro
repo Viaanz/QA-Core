@@ -1,26 +1,28 @@
 ---
-import Logo from './Logo.astro';
 import Newsletter from './Newsletter.astro';
 import Testimonials from '../sections/Testimonials.astro';
 import { footer, siteName } from '../../data/site';
 import { languages, t } from '../../locales';
+
+const [first, second] = siteName.split('-');
 ---
 
 <footer>
-  <Newsletter />
-  <div class="wrap links">
-    {footer.map((group, i) => (
-      <nav aria-label={group.title}>
-        <h2>{group.title}</h2>
-        <ul>
-          {group.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
-          {i === 0 && <li><button type="button" id="open-testimonials" aria-haspopup="dialog" data-testid="footer-testimonials">{t.testimonials.title}</button></li>}
-        </ul>
-      </nav>
-    ))}
-    <div class="about">
-      <Logo />
-      <p>{t.site.description}</p>
+  <div class="wrap pane glass">
+    <Newsletter />
+    <div class="links">
+      {footer.map((group, i) => (
+        <nav aria-label={group.title}>
+          <h2>{group.title}</h2>
+          <ul>
+            {group.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+            {i === 0 && <li><button type="button" id="open-testimonials" aria-haspopup="dialog" data-testid="footer-testimonials">{t.testimonials.title}</button></li>}
+          </ul>
+        </nav>
+      ))}
+    </div>
+    <div class="base">
+      <p>© {new Date().getFullYear()} {siteName}. {t.site.notice}</p>
       <div class="tools">
         <select aria-label={t.footer.language} data-testid="footer-language">
           {languages.map((language) => <option value={language.id} selected={language.current}>{language.name}</option>)}
@@ -32,44 +34,55 @@ import { languages, t } from '../../locales';
       </div>
     </div>
   </div>
-  <div class="wrap">
-    <p class="legal">© {new Date().getFullYear()} {siteName}. {t.site.notice}</p>
-  </div>
+  <p class="name" aria-hidden="true"><b>{first}</b>{second}</p>
 </footer>
 <Testimonials />
 
 <style>
   footer {
-    padding-block: clamp(40px, 5vw, 72px) 28px;
-    border-top: 1px solid var(--line);
-    background: #0b0d0f8c;
-    color: var(--ink);
+    padding-top: clamp(40px, 5vw, 72px);
+    overflow: clip;
+  }
+
+  /* The newsletter and the links side by side, with a bar below them. */
+  .pane {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr);
+    border-radius: 32px;
+    overflow: clip;
   }
 
   .links {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 2fr);
-    gap: 36px clamp(24px, 5vw, 72px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 24px;
+    padding: clamp(24px, 3.4vw, 44px);
   }
 
-  /* Bottom right corner. */
-  .about {
-    align-self: end;
-    justify-self: end;
-    text-align: right;
+  .base {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+    padding: 20px clamp(24px, 3.4vw, 44px);
+    border-top: 1px solid var(--line);
+    background: #0b0d0f73;
   }
 
-  .about p {
-    max-width: 24em;
-    margin-top: 12px;
+  .base p {
+    flex: 1 1 320px;
     color: var(--muted);
+    font-size: 0.9375rem;
   }
 
   .tools {
     display: flex;
-    justify-content: flex-end;
+    flex-wrap: wrap;
     gap: 12px;
-    margin-top: 20px;
   }
 
   .tools select {
@@ -90,7 +103,7 @@ import { languages, t } from '../../locales';
   }
 
   h2 {
-    margin-block: 10px 8px;
+    margin-block: 4px 8px;
     font-size: 1.0625rem;
     letter-spacing: 0;
   }
@@ -110,26 +123,39 @@ import { languages, t } from '../../locales';
 
   nav a:hover,
   nav button:hover {
-    color: var(--ink);
     text-decoration: underline;
     text-underline-offset: 4px;
   }
 
-  .legal {
-    margin-top: 32px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 0.9375rem;
+  /* The site name closes the page. Its top shows through the glass. */
+  .name {
+    margin-top: -0.17em;
+    padding-bottom: 0.12em;
+    background: linear-gradient(#ffffff73 20%, #ffffff14 90%) text;
+    color: transparent;
+    font: 400 min(24.6vw, 334px) / 0.95 'Outfit Variable', Arial, sans-serif;
+    letter-spacing: -0.04em;
+    text-align: center;
+    white-space: nowrap;
+    user-select: none;
   }
 
-  @media (max-width: 760px) {
+  .name b {
+    /* Padding, so the colour also reaches the foot of the last letter. */
+    padding-right: 0.16em;
+    background: linear-gradient(var(--red) 20%, #ff8a5e33 90%) text;
+    font-weight: 800;
+  }
+
+  @media (max-width: 900px) {
+    .pane {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 620px) {
     .links {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .about {
-      grid-column: 1 / -1;
     }
   }
 </style>

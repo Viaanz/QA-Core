@@ -1,31 +1,16 @@
 ---
 import Field from '../forms/Field.astro';
-import Cloud from '../sections/Cloud.astro';
 import { t } from '../../locales';
 ---
 
-<section class="wrap glass" aria-labelledby="newsletter-title">
-  <div>
-    <h2 id="newsletter-title">{t.newsletter.title}</h2>
-    <p>{t.newsletter.text}</p>
-    <form id="newsletter" novalidate data-testid="newsletter-form">
-      <Field id="newsletter-email" name="email" label={t.form.email} type="email" autocomplete="email" />
-      <button class="button primary" data-testid="newsletter-submit">{t.newsletter.submit}</button>
-      <p class="result" role="status" data-testid="newsletter-result"></p>
-    </form>
-  </div>
-  <svg viewBox="0 0 640 320" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-    <circle cx="462" cy="122" r="76" fill="#ffcf9e"></circle>
-    <Cloud x={520} y={225} scale={0.62} fill="#64797d" rim="#9cb1b3" />
-    <Cloud x={350} y={322} scale={0.6} fill="#4a6266" rim="#8f9ea2" />
-    <Cloud x={560} y={336} scale={0.66} fill="#94a5a9" rim="#cbd2d6" />
-    <path class="trail" d="M176 236c62 22 92-18 74-38s-48 4-20 24 66-14 74-52"></path>
-    <g transform="translate(270 88)">
-      <path fill="#f7f9fa" d="M0 30 84 0 50 62 35 41Z"></path>
-      <path fill="#b7c4c7" d="M35 41 84 0 32 58Z"></path>
-      <path fill="#e2e7e9" d="M0 30 84 0 35 41Z"></path>
-    </g>
-  </svg>
+<section aria-labelledby="newsletter-title">
+  <h2 id="newsletter-title">{t.newsletter.title}</h2>
+  <p>{t.newsletter.text}</p>
+  <form id="newsletter" novalidate data-testid="newsletter-form">
+    <Field id="newsletter-email" name="email" label={t.form.email} type="email" autocomplete="email" />
+    <button class="button primary" data-testid="newsletter-submit">{t.newsletter.submit}</button>
+    <p class="result" role="status" data-testid="newsletter-result"></p>
+  </form>
 </section>
 
 <script>
@@ -47,23 +32,14 @@ import { t } from '../../locales';
 </script>
 
 <style>
-  /* The picture fills its right side. */
   section {
-    position: relative;
-    margin-bottom: clamp(36px, 5vw, 64px);
-    padding: clamp(28px, 5vw, 56px) clamp(20px, 5vw, 56px);
-    border-radius: var(--round);
-    overflow: hidden;
-  }
-
-  section > div {
-    position: relative;
-    z-index: 1;
-    max-width: 520px;
+    padding: clamp(24px, 3.4vw, 44px);
+    border-right: 1px solid var(--line);
+    background: var(--glass);
   }
 
   h2 {
-    font-size: clamp(1.7rem, 3vw, 2.25rem);
+    font-size: clamp(1.7rem, 2.6vw, 2.1rem);
   }
 
   h2 + p {
@@ -75,23 +51,6 @@ import { t } from '../../locales';
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0 12px;
     margin-top: 20px;
-  }
-
-  svg {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    /* The rest of the card belongs to the form. */
-    width: min(640px, 100% - 600px);
-    height: 100%;
-  }
-
-  .trail {
-    fill: none;
-    stroke: #e2e7e9;
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-dasharray: 1 10;
   }
 
   form :global(.field) {
@@ -114,9 +73,10 @@ import { t } from '../../locales';
     margin-top: 10px;
   }
 
-  @media (max-width: 1180px) {
-    svg {
-      display: none;
+  @media (max-width: 900px) {
+    section {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
     }
   }
 
