@@ -25,7 +25,7 @@ def changed_files(sha):
 
 def main():
     repo = os.environ.get("GITHUB_REPOSITORY", "Viaanz/QA-Core")
-    out = ["# Changelog", "", "Generated automatically after every push. Do not edit by hand.", ""]
+    out = ["# Changelog", ""]
     for sha in git("log", "--first-parent", "--format=%H").split():
         author, date, subject, body = git(
             "show", "-s", "--date=format:%Y-%m-%d %H:%M", "--format=%an%x00%ad%x00%s%x00%b", sha).split("\0", 3)
