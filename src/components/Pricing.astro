@@ -1,0 +1,168 @@
+---
+import { plans } from '../data/catalog';
+import { link } from '../lib/link';
+---
+
+<section id="pricing" class="band">
+  <div class="wrap">
+    <div class="top">
+      <h2>Pricing</h2>
+      <fieldset>
+        <legend>Billing period</legend>
+        <label><input type="radio" name="billing" value="monthly" checked data-testid="billing-monthly" /> Monthly</label>
+        <label><input type="radio" name="billing" value="yearly" data-testid="billing-yearly" /> Yearly, two months free</label>
+      </fieldset>
+    </div>
+    <ul>
+      {plans.map((plan) => (
+        <li data-testid={`plan-${plan.id}`}>
+          <h3>{plan.name}</h3>
+          <p>{plan.text}</p>
+          <p class="price">
+            <b data-monthly={plan.price.monthly} data-yearly={plan.price.yearly} data-testid={`price-${plan.id}`}>${plan.price.monthly}</b>
+            <span class="period">per month</span>
+          </p>
+          <ul>
+            <li>Up to {plan.servers} servers</li>
+            <li>{plan.users === 1 ? '1 user' : `Up to ${plan.users} users`}</li>
+            <li>{plan.support}</li>
+          </ul>
+          <a
+            class="button"
+            href={`${link('/signup/')}?plan=${plan.id}&billing=monthly`}
+            data-testid={`choose-${plan.id}`}>Choose {plan.name}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const section = document.querySelector('#pricing')!;
+
+  function render() {
+    const billing = section.querySelector<HTMLInputElement>('input:checked')!.value;
+    for (const price of section.querySelectorAll<HTMLElement>('.price b')) {
+      price.textContent = `$${Number(price.dataset[billing]).toLocaleString('en-US')}`;
+    }
+    for (const period of section.querySelectorAll('.period')) {
+      period.textContent = billing === 'yearly' ? 'per year' : 'per month';
+    }
+    for (const button of section.querySelectorAll<HTMLAnchorElement>('a.button')) {
+      const url = new URL(button.href);
+      url.searchParams.set('billing', billing);
+      button.href = url.href;
+    }
+  }
+
+  section.addEventListener('change', render);
+  render();
+</script>
+
+<style>
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 40px;
+  }
+
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .wrap > ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: clamp(28px, 4vw, 48px);
+    border-radius: 12px;
+    background: var(--tint);
+    overflow: clip;
+  }
+
+  .wrap > ul > li {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(24px, 3vw, 44px);
+  }
+
+  .wrap > ul > li:nth-child(2) {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  h3 + p {
+    margin-top: 6px;
+  }
+
+  .price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin-block: 24px;
+  }
+
+  .price b {
+    font-size: clamp(2.8rem, 4.6vw, 4rem);
+    font-stretch: 112%;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  li li {
+    padding-block: 10px;
+    border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  }
+
+  a {
+    margin-top: 28px;
+    border-color: currentColor;
+    color: inherit;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  li:nth-child(2) > a {
+    border-color: #fff;
+    background: #fff;
+    color: var(--blue);
+  }
+
+  @media (max-width: 760px) {
+    .wrap > ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

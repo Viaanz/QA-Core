@@ -1,0 +1,32 @@
+---
+// Document shell shared by every page.
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import { site } from '../data/site';
+import { link } from '../lib/link';
+
+interface Props {
+  title?: string;
+}
+
+const title = Astro.props.title ? `${Astro.props.title} | ${site.name}` : site.title;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={site.description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#1d2bd8" />
+    <link rel="icon" type="image/svg+xml" href={link('/favicon.svg')} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>

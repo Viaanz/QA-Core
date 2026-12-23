@@ -1,0 +1,96 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AuthCard from '../components/AuthCard.astro';
+import Field from '../components/Field.astro';
+import { plans } from '../data/catalog';
+import { link } from '../lib/link';
+
+const planOptions = plans.map((plan) => ({ value: plan.id, label: plan.name }));
+const billingOptions = [
+  { value: 'monthly', label: 'Monthly' },
+  { value: 'yearly', label: 'Yearly' },
+];
+---
+
+<Layout title="Create an account">
+  <AuthCard title="Create an account" text="This is a test site. The account stays in this browser, so do not use a password from another site.">
+    <form id="signup" action={link('/panel/')} novalidate data-testid="signup-form">
+      <Field id="signup-name" name="name" label="Name" autocomplete="name" />
+      <Field id="signup-email" name="email" label="Email" type="email" autocomplete="username" />
+      <Field id="signup-password" name="password" label="Password" type="password" autocomplete="new-password" hint="At least 8 characters." />
+      <Field id="signup-plan" name="plan" label="Plan" options={planOptions} />
+      <Field id="signup-billing" name="billing" label="Billing period" options={billingOptions} />
+      <p id="signup-price" class="price" data-testid="signup-price"></p>
+      <label class="option">
+        <input type="checkbox" id="signup-terms" name="terms" aria-describedby="signup-terms-error" data-testid="signup-terms" />
+        I understand this is a test service
+      </label>
+      <p class="error" id="signup-terms-error" data-testid="signup-terms-error"></p>
+      <p class="error" role="alert" data-testid="signup-error"></p>
+      <button class="button primary" data-testid="signup-submit">Create account</button>
+      <p class="other">Already have an account? <a href={link('/login/')}>Sign in</a></p>
+    </form>
+  </AuthCard>
+</Layout>
+
+<script>
+  import { planById, plans, type Billing, type PlanId } from '../data/catalog';
+  import { signUp } from '../lib/store';
+  import { $, check, isEmail, money, passwordError, values } from '../lib/ui';
+
+  const form = $<HTMLFormElement>('#signup');
+  const plan = $<HTMLSelectElement>('#signup-plan');
+  const billing = $<HTMLSelectElement>('#signup-billing');
+  const message = form.querySelector('[role=alert]')!;
+
+  // The pricing section links here with the chosen plan and billing period.
+  const query = new URLSearchParams(location.search);
+  if (plans.some((p) => p.id === query.get('plan'))) plan.value = query.get('plan')!;
+  if (query.get('billing') === 'yearly') billing.value = 'yearly';
+
+  function showPrice() {
+    const price = planById(plan.value).price[billing.value as Billing];
+    $('#signup-price').textContent = `${money(price)} per ${billing.value === 'yearly' ? 'year' : 'month'}`;
+  }
+  plan.addEventListener('change', showPrice);
+  billing.addEventListener('change', showPrice);
+  showPrice();
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    message.textContent = '';
+    const data = values(form);
+    const valid = check(form, {
+      name: !data.name.trim() && 'Enter your name.',
+      email: !isEmail(data.email) && 'Enter an email address like name@example.com.',
+      password: passwordError(data.password),
+      terms: !data.terms && 'Tick the box to continue.',
+    });
+    if (!valid) return;
+    try {
+      const created = await signUp({
+        name: data.name,
+        email: data.email,
+        password: data.password,
+        plan: data.plan as PlanId,
+        billing: data.billing as Billing,
+      });
+      if (created) location.assign(form.action);
+      else check(form, { email: 'An account with this email already exists.' });
+    } catch {
+      message.textContent = 'This browser blocks storage for the site, so accounts do not work here.';
+    }
+  });
+</script>
+
+<style>
+  .price {
+    margin-bottom: 12px;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .button {
+    margin-block: 16px 20px;
+  }
+</style>

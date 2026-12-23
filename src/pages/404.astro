@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { link } from '../lib/link';
+---
+
+<Layout title="Page not found">
+  <section class="band">
+    <div class="wrap">
+      <h1>This page does not exist</h1>
+      <p>The address may be mistyped, or the page may have moved.</p>
+      <a href={link('/')}>Go to the home page</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+  }
+
+  p {
+    margin-block: 20px;
+  }
+</style>

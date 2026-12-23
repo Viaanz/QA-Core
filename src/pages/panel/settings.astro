@@ -1,0 +1,163 @@
+---
+import PanelLayout from '../../layouts/PanelLayout.astro';
+import Field from '../../components/Field.astro';
+import { plans } from '../../data/catalog';
+import { link } from '../../lib/link';
+
+const planOptions = plans.map((plan) => ({
+  value: plan.id,
+  label: `${plan.name}: ${plan.servers} servers, ${plan.users} ${plan.users === 1 ? 'user' : 'users'}`,
+}));
+const billingOptions = [
+  { value: 'monthly', label: 'Monthly' },
+  { value: 'yearly', label: 'Yearly' },
+];
+---
+
+<PanelLayout title="Settings">
+  <div class="settings">
+    <form id="profile" novalidate data-testid="profile-form">
+      <h2>Profile</h2>
+      <Field id="profile-name" name="name" label="Name" autocomplete="name" />
+      <Field id="profile-company" name="company" label="Company" autocomplete="organization" />
+      <button class="button primary" data-testid="profile-save">Save profile</button>
+    </form>
+
+    <form id="plan" novalidate data-testid="plan-form">
+      <h2>Plan</h2>
+      <Field id="plan-id" name="plan" label="Plan" options={planOptions} />
+      <Field id="plan-billing" name="billing" label="Billing period" options={billingOptions} hint="The new price applies from your next invoice." />
+      <button class="button primary" data-testid="plan-save">Save plan</button>
+    </form>
+
+    <form id="password" novalidate data-testid="password-form">
+      <h2>Password</h2>
+      <Field id="password-current" name="current" label="Current password" type="password" autocomplete="current-password" />
+      <Field id="password-next" name="next" label="New password" type="password" autocomplete="new-password" hint="At least 8 characters." />
+      <Field id="password-repeat" name="repeat" label="Repeat new password" type="password" autocomplete="new-password" />
+      <button class="button primary" data-testid="password-save">Change password</button>
+    </form>
+
+    <div>
+      <form id="notify" data-testid="notify-form">
+        <h2>Notifications</h2>
+        <label class="option"><input type="checkbox" id="notify-usage" name="usage" data-testid="notify-usage" /> High processor load</label>
+        <label class="option"><input type="checkbox" id="notify-invoices" name="invoices" data-testid="notify-invoices" /> New invoices</label>
+        <p class="hint">Changes are saved right away.</p>
+      </form>
+      <section>
+        <h2>Delete account</h2>
+        <p class="hint">Removes your servers, users and invoices from this browser. The demo account comes back with its original data the next time you sign in.</p>
+        <a class="button danger" role="button" href={link('/')} id="delete-account" data-testid="delete-account">Delete account</a>
+      </section>
+    </div>
+  </div>
+</PanelLayout>
+
+<script>
+  import { planById, type Billing, type PlanId } from '../../data/catalog';
+  import { changePassword, currentAccount, deleteAccount, update } from '../../lib/store';
+  import { $, check, confirmAction, passwordError, toast, values } from '../../lib/ui';
+
+  const forms = {
+    profile: $<HTMLFormElement>('#profile'),
+    plan: $<HTMLFormElement>('#plan'),
+    password: $<HTMLFormElement>('#password'),
+    notify: $<HTMLFormElement>('#notify'),
+  };
+  const account = currentAccount();
+
+  if (account) {
+    $<HTMLInputElement>('#profile-name').value = account.name;
+    $<HTMLInputElement>('#profile-company').value = account.company;
+    $<HTMLSelectElement>('#plan-id').value = account.plan;
+    $<HTMLSelectElement>('#plan-billing').value = account.billing;
+    $<HTMLInputElement>('#notify-usage').checked = account.notify.usage;
+    $<HTMLInputElement>('#notify-invoices').checked = account.notify.invoices;
+  }
+
+  forms.profile.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = values(forms.profile);
+    if (!check(forms.profile, { name: !data.name.trim() && 'Enter your name.' })) return;
+    const saved = update((a) => {
+      a.name = data.name.trim();
+      a.company = data.company.trim();
+      a.users.find((u) => u.status === 'Owner')!.name = a.name;
+    });
+    $('#account-name').textContent = saved.name;
+    toast('Profile saved');
+  });
+
+  forms.plan.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = values(forms.plan);
+    const plan = planById(data.plan);
+    const { servers, users } = currentAccount() ?? { servers: [], users: [] };
+    const valid = check(forms.plan, {
+      plan: (servers.length > plan.servers && `This plan allows ${plan.servers} servers and you have ${servers.length}. Delete some first.`)
+        || (users.length > plan.users && `This plan allows ${plan.users} ${plan.users === 1 ? 'user' : 'users'} and you have ${users.length}. Remove some first.`),
+    });
+    if (!valid) return;
+    update((a) => {
+      a.plan = data.plan as PlanId;
+      a.billing = data.billing as Billing;
+    });
+    toast(`${plan.name} plan saved`);
+  });
+
+  forms.password.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const data = values(forms.password);
+    const valid = check(forms.password, {
+      current: !data.current && 'Enter your current password.',
+      next: passwordError(data.next),
+      repeat: data.repeat !== data.next && 'The passwords do not match.',
+    });
+    if (!valid) return;
+    if (await changePassword(data.current, data.next)) {
+      forms.password.reset();
+      toast('Password changed');
+    } else {
+      check(forms.password, { current: 'The current password is wrong.' });
+    }
+  });
+
+  forms.notify.addEventListener('change', () => {
+    const data = values(forms.notify);
+    update((a) => { a.notify = { usage: 'usage' in data, invoices: 'invoices' in data }; });
+    toast('Notifications saved');
+  });
+
+  const remove = $<HTMLAnchorElement>('#delete-account');
+  remove.addEventListener('click', async (event) => {
+    event.preventDefault();
+    if (!(await confirmAction('Delete your account?', 'Your servers, users and invoices are removed. You cannot undo this.', 'Delete account'))) return;
+    deleteAccount();
+    location.assign(remove.href);
+  });
+</script>
+
+<style>
+  .settings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 48px clamp(32px, 5vw, 72px);
+    max-width: 960px;
+    margin-top: 32px;
+  }
+
+  h2 {
+    margin-bottom: 18px;
+    padding-top: 16px;
+    border-top: 2px solid var(--ink);
+  }
+
+  section {
+    margin-top: 40px;
+  }
+
+  section .button {
+    margin-top: 16px;
+  }
+</style>

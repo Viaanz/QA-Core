@@ -1,0 +1,61 @@
+---
+import PanelLayout from '../../layouts/PanelLayout.astro';
+import Field from '../../components/Field.astro';
+
+const statuses = [{ value: '', label: 'All invoices' }, { value: 'Due', label: 'Due' }, { value: 'Paid', label: 'Paid' }];
+---
+
+<PanelLayout title="Invoices">
+  <p class="limit" id="due" data-testid="invoice-due"></p>
+  <div class="toolbar">
+    <Field id="invoice-status" name="status" label="Status" options={statuses} />
+  </div>
+  <table id="invoices" data-testid="invoice-table">
+    <thead><tr><th>Number</th><th>Date</th><th>Item</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="empty" id="empty" data-testid="invoice-empty">No invoices with this status.</p>
+</PanelLayout>
+
+<script>
+  import { currentAccount, update, type Invoice } from '../../lib/store';
+  import { $, cell, confirmAction, el, longDate, money, statusTag, toast } from '../../lib/ui';
+
+  const status = $<HTMLSelectElement>('#invoice-status');
+
+  async function pay(invoice: Invoice) {
+    const sure = await confirmAction(`Pay ${money(invoice.amount)}?`, `Invoice ${invoice.id} will be marked as paid. No money is taken.`, 'Pay invoice');
+    if (!sure) return;
+    update((account) => {
+      const saved = account.invoices.find((i) => i.id === invoice.id);
+      if (saved) saved.paid = true;
+    });
+    toast(`Invoice ${invoice.id} paid`);
+    render();
+  }
+
+  function row(invoice: Invoice) {
+    return el('tr', { 'data-testid': `invoice-${invoice.id}` },
+      cell('Number', el('b', {}, invoice.id)),
+      cell('Date', longDate(invoice.date)),
+      cell('Item', invoice.item),
+      cell('Amount', money(invoice.amount)),
+      cell('Status', statusTag(invoice.paid ? 'Paid' : 'Due')),
+      cell('Actions', invoice.paid
+        ? 'None'
+        : el('button', { type: 'button', class: 'small', 'aria-label': `Pay ${invoice.id}`, 'data-testid': 'pay', click: () => pay(invoice) }, 'Pay')));
+  }
+
+  function render() {
+    const invoices = currentAccount()?.invoices ?? [];
+    const shown = invoices.filter((i) => !status.value || (i.paid ? 'Paid' : 'Due') === status.value);
+    const due = invoices.filter((i) => !i.paid).reduce((sum, i) => sum + i.amount, 0);
+    $('#invoices tbody').replaceChildren(...shown.map(row));
+    $('#invoices').hidden = !shown.length;
+    $('#empty').hidden = shown.length > 0;
+    $('#due').textContent = due ? `${money(due)} to pay` : 'Everything is paid.';
+  }
+
+  status.addEventListener('change', render);
+  render();
+</script>

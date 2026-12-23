@@ -1,0 +1,59 @@
+---
+// Pages behind sign-in: side menu and content.
+import '../styles/panel.css';
+import Base from './Base.astro';
+import Logo from '../components/Logo.astro';
+import { panelNav, site } from '../data/site';
+import { link } from '../lib/link';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<Base title={title}>
+  <div class="panel">
+    <aside class="blue">
+      <Logo />
+      <nav aria-label="Panel">
+        <ul>
+          {panelNav.map((item) => (
+            <li><a href={item.href} aria-current={item.label === title ? 'page' : undefined}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div class="account">
+        <p id="account-name" data-testid="account-name"></p>
+        <a id="sign-out" class="button outline" href={link('/login/')} data-testid="sign-out">Sign out</a>
+      </div>
+    </aside>
+    <main id="main" tabindex="-1" hidden>
+      <div class="head">
+        <h1>{title}</h1>
+        <slot name="action" />
+      </div>
+      <slot />
+      <p class="notice">{site.notice}</p>
+    </main>
+    <noscript><p class="empty">The panel needs JavaScript.</p></noscript>
+  </div>
+  <div id="toast" role="status" data-testid="toast"></div>
+</Base>
+
+<script>
+  import { currentAccount, signOut } from '../lib/store';
+  import { $ } from '../lib/ui';
+
+  const link = $<HTMLAnchorElement>('#sign-out');
+  const account = currentAccount();
+
+  if (account) {
+    $('#account-name').textContent = account.name;
+    $('#main').hidden = false;
+    link.addEventListener('click', signOut);
+  } else {
+    location.replace(link.href);
+  }
+</script>

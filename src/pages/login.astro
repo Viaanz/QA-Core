@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AuthCard from '../components/AuthCard.astro';
+import Field from '../components/Field.astro';
+import { demo } from '../data/catalog';
+import { link } from '../lib/link';
+---
+
+<Layout title="Sign in">
+  <AuthCard title="Sign in" text={`To look around, use the demo account: ${demo.email}, password ${demo.password}.`}>
+    <form id="login" action={link('/panel/')} novalidate data-testid="login-form">
+      <Field id="login-email" name="email" label="Email" type="email" autocomplete="username" />
+      <Field id="login-password" name="password" label="Password" type="password" autocomplete="current-password" />
+      <p class="error" role="alert" data-testid="login-error"></p>
+      <div class="actions">
+        <button class="button primary" data-testid="login-submit">Sign in</button>
+        <button type="button" class="button quiet" data-testid="login-demo" data-email={demo.email} data-password={demo.password}>Fill in demo account</button>
+      </div>
+      <p>No account yet? <a href={link('/signup/')}>Create one</a></p>
+    </form>
+  </AuthCard>
+</Layout>
+
+<script>
+  import { signIn } from '../lib/store';
+  import { $, check, isEmail, values } from '../lib/ui';
+
+  const form = $<HTMLFormElement>('#login');
+  const message = form.querySelector('[role=alert]')!;
+  const fill = $<HTMLButtonElement>('[data-testid=login-demo]');
+
+  fill.addEventListener('click', () => {
+    $<HTMLInputElement>('#login-email').value = fill.dataset.email!;
+    $<HTMLInputElement>('#login-password').value = fill.dataset.password!;
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    message.textContent = '';
+    const data = values(form);
+    const valid = check(form, {
+      email: !isEmail(data.email) && 'Enter an email address like name@example.com.',
+      password: !data.password && 'Enter your password.',
+    });
+    if (!valid) return;
+    try {
+      if (await signIn(data.email, data.password)) location.assign(form.action);
+      else message.textContent = 'The email or password is wrong.';
+    } catch {
+      message.textContent = 'This browser blocks storage for the site, so signing in does not work here.';
+    }
+  });
+</script>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block: 20px;
+  }
+</style>

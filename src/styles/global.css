@@ -1,0 +1,218 @@
+@import './forms.css';
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0d0e18);
+  --ink: light-dark(#14110f, #f3f3f7);
+  --muted: light-dark(#55565f, #b0b2c2);
+  --line: light-dark(#d5d6dd, #333649);
+  --tint: light-dark(#eceefb, #1a1d38);
+  --field: light-dark(#85879a, #7d809a);
+  --link: light-dark(#1d2bd8, #a3adff);
+  --blue: #1d2bd8;
+  --blue-deep: #141e9e;
+  --red: #ff5a36;
+  --red-ink: light-dark(#c22c0c, #ff8a6e);
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 'Archivo Variable', Arial, sans-serif;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-stretch: 112%;
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+a {
+  color: var(--link);
+}
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.band {
+  padding-block: clamp(56px, 8vw, 112px);
+}
+
+.wrap {
+  width: min(1240px, 100% - 2 * clamp(20px, 5vw, 64px));
+  margin-inline: auto;
+}
+
+.blue {
+  background: var(--blue);
+  color: #fff;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 22px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button.primary {
+  background: var(--blue);
+  color: #fff;
+}
+
+.button.primary:hover {
+  background: var(--blue-deep);
+}
+
+.button.solid {
+  background: #fff;
+  color: var(--blue);
+}
+
+.button.solid:hover {
+  background: #dfe2ff;
+}
+
+.button.outline {
+  border-color: #fff;
+  color: #fff;
+}
+
+.button.outline:hover {
+  background: var(--blue-deep);
+}
+
+.button.quiet {
+  border-color: var(--field);
+  background: none;
+  color: var(--ink);
+}
+
+.button.quiet:hover {
+  border-color: var(--link);
+}
+
+.button.danger {
+  background: #c22c0c;
+  color: #fff;
+}
+
+.button.danger:hover {
+  background: #9c2309;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.skip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  padding: 12px 16px;
+  background: #fff;
+  color: var(--blue);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+/* A filled dot is on, a ring is off, a half dot is changing. */
+.status::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--link);
+  border-radius: 50%;
+}
+
+.status.running::before,
+.status.paid::before,
+.status.active::before,
+.status.owner::before {
+  background: var(--link);
+}
+
+.status.starting::before {
+  background: linear-gradient(90deg, var(--link) 50%, transparent 50%);
+}
+
+.status.stopped::before {
+  border-color: var(--muted);
+}
+
+.status.due::before {
+  border-color: var(--red);
+  background: var(--red);
+}

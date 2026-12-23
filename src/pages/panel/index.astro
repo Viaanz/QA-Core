@@ -1,0 +1,149 @@
+---
+import PanelLayout from '../../layouts/PanelLayout.astro';
+import Field from '../../components/Field.astro';
+import { regions, sizes } from '../../data/catalog';
+
+const statuses = [{ value: '', label: 'All statuses' }, ...['Running', 'Starting', 'Stopped'].map((s) => ({ value: s, label: s }))];
+const orders = [
+  { value: 'name', label: 'Name' },
+  { value: 'created', label: 'Newest first' },
+  { value: 'region', label: 'Region' },
+];
+---
+
+<PanelLayout title="Servers">
+  <button slot="action" class="button primary" id="create" data-testid="create-server">Create server</button>
+  <p class="limit" id="limit" data-testid="server-limit"></p>
+  <div class="toolbar" id="filters">
+    <Field id="server-search" name="search" label="Search" type="search" />
+    <Field id="server-status" name="status" label="Status" options={statuses} />
+    <Field id="server-sort" name="sort" label="Sort by" options={orders} />
+  </div>
+  <table id="servers" data-testid="server-table">
+    <thead>
+      <tr><th>Name</th><th>Region</th><th>Size</th><th>Status</th><th>Created</th><th>Actions</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <p class="empty" id="empty" data-testid="server-empty"></p>
+
+  <dialog id="create-dialog" aria-labelledby="create-title" data-testid="create-dialog">
+    <h2 id="create-title">Create server</h2>
+    <form novalidate>
+      <Field id="new-name" name="name" label="Name" autocomplete="off" hint="3 to 30 lowercase letters, digits or hyphens." />
+      <Field id="new-region" name="region" label="Region" options={regions} />
+      <Field id="new-size" name="size" label="Size" options={sizes} />
+      <div class="actions">
+        <button class="button primary" data-testid="create-submit">Create</button>
+        <button type="button" class="button quiet" data-close>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+</PanelLayout>
+
+<script>
+  import { planById } from '../../data/catalog';
+  import { currentAccount, isoDate, newId, serverStatus, START_TIME, update, type Server } from '../../lib/store';
+  import { $, cell, check, confirmAction, el, longDate, setUpDialog, statusTag, toast, values } from '../../lib/ui';
+
+  const body = $('#servers tbody');
+  const search = $<HTMLInputElement>('#server-search');
+  const status = $<HTMLSelectElement>('#server-status');
+  const sort = $<HTMLSelectElement>('#server-sort');
+  const dialog = setUpDialog('#create-dialog');
+  const form = dialog.querySelector('form')!;
+  let timer: ReturnType<typeof setTimeout>;
+
+  const orders: Record<string, (a: Server, b: Server) => number> = {
+    name: (a, b) => a.name.localeCompare(b.name),
+    created: (a, b) => b.created.localeCompare(a.created) || a.name.localeCompare(b.name),
+    region: (a, b) => a.region.localeCompare(b.region) || a.name.localeCompare(b.name),
+  };
+
+  function toggle(server: Server) {
+    update((account) => {
+      const saved = account.servers.find((s) => s.id === server.id);
+      if (!saved) return;
+      saved.stopped = !server.stopped;
+      if (!saved.stopped) saved.readyAt = Date.now() + START_TIME;
+    });
+    toast(server.stopped ? `Starting ${server.name}` : `${server.name} stopped`);
+    render();
+    body.querySelector<HTMLElement>(`[data-id="${server.id}"] button`)?.focus();
+  }
+
+  async function remove(server: Server) {
+    const sure = await confirmAction(`Delete ${server.name}?`, 'The server is removed for good. You cannot undo this.', 'Delete server');
+    if (!sure) return;
+    update((account) => { account.servers = account.servers.filter((s) => s.id !== server.id); });
+    toast(`${server.name} deleted`);
+    render();
+  }
+
+  function row(server: Server) {
+    const state = serverStatus(server);
+    return el('tr', { 'data-id': server.id, 'data-testid': `server-${server.name}` },
+      cell('Name', el('b', {}, server.name)),
+      cell('Region', server.region),
+      cell('Size', server.size),
+      cell('Status', statusTag(state)),
+      cell('Created', longDate(server.created)),
+      cell('Actions', el('div', { class: 'row-actions' },
+        el('button', { type: 'button', class: 'small', disabled: state === 'Starting', 'aria-label': `${server.stopped ? 'Start' : 'Stop'} ${server.name}`, 'data-testid': 'toggle', click: () => toggle(server) }, server.stopped ? 'Start' : 'Stop'),
+        el('button', { type: 'button', class: 'small remove', 'aria-label': `Delete ${server.name}`, 'data-testid': 'delete', click: () => remove(server) }, 'Delete'))));
+  }
+
+  function render() {
+    const account = currentAccount();
+    if (!account) return;
+    const { servers } = account;
+    const plan = planById(account.plan);
+    const text = search.value.trim().toLowerCase();
+    const shown = servers
+      .filter((s) => `${s.name} ${s.region}`.toLowerCase().includes(text))
+      .filter((s) => !status.value || serverStatus(s) === status.value)
+      .sort(orders[sort.value]);
+
+    body.replaceChildren(...shown.map(row));
+    $('#servers').hidden = !shown.length;
+    $('#filters').hidden = !servers.length;
+    $('#empty').hidden = shown.length > 0;
+    $('#empty').textContent = servers.length ? 'No servers match these filters.' : 'You have no servers yet. Create the first one.';
+
+    const full = servers.length >= plan.servers;
+    $('#limit').textContent = `${servers.length} of ${plan.servers} servers on the ${plan.name} plan.${full ? ' To add more, change the plan in settings.' : ''}`;
+    $<HTMLButtonElement>('#create').disabled = full;
+
+    // Refresh once the servers that are starting are ready.
+    clearTimeout(timer);
+    const next = Math.max(...servers.filter((s) => serverStatus(s) === 'Starting').map((s) => s.readyAt));
+    if (Number.isFinite(next)) timer = setTimeout(render, next - Date.now() + 20);
+  }
+
+  $('#filters').addEventListener('input', render);
+  $('#create').addEventListener('click', () => {
+    form.reset();
+    check(form, { name: '' });
+    dialog.showModal();
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = values(form);
+    const taken = currentAccount()?.servers.some((s) => s.name === data.name);
+    const valid = check(form, {
+      name: (!/^[a-z0-9-]{3,30}$/.test(data.name) && 'Use 3 to 30 lowercase letters, digits or hyphens.')
+        || (taken && 'You already have a server with this name.'),
+    });
+    if (!valid) return;
+    update((account) => {
+      if (account.servers.length >= planById(account.plan).servers) return;
+      account.servers.push({ id: newId(), name: data.name, region: data.region, size: data.size, stopped: false, readyAt: Date.now() + START_TIME, created: isoDate() });
+    });
+    dialog.close();
+    toast(`Starting ${data.name}`);
+    render();
+  });
+
+  render();
+</script>

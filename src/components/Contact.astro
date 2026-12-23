@@ -1,0 +1,80 @@
+---
+import Field from './Field.astro';
+import { contact } from '../data/site';
+---
+
+<section id="contact" class="band">
+  <div class="wrap">
+    <div>
+      <h2>{contact.title}</h2>
+      <p>{contact.text}</p>
+    </div>
+    <form novalidate data-testid="contact-form">
+      <div class="pair">
+        <Field id="contact-name" name="name" label="Name" autocomplete="name" />
+        <Field id="contact-email" name="email" label="Email" type="email" autocomplete="email" />
+      </div>
+      <Field id="contact-topic" name="topic" label="Topic" options={contact.topics} />
+      <Field id="contact-message" name="message" label="Message" rows={5} />
+      <button class="button primary" data-testid="contact-submit">Send message</button>
+      <p class="result" role="status" data-testid="contact-result"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { check, isEmail, values } from '../lib/ui';
+
+  const form = document.querySelector<HTMLFormElement>('#contact form')!;
+  const result = form.querySelector('.result')!;
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    result.textContent = '';
+    const data = values(form);
+    const valid = check(form, {
+      name: !data.name.trim() && 'Enter your name.',
+      email: !isEmail(data.email) && 'Enter an email address like name@example.com.',
+      message: data.message.trim().length < 10 && 'Write at least 10 characters.',
+    });
+    if (!valid) return;
+    form.reset();
+    result.textContent = 'The form is correct. This is a test site, so no message was sent.';
+  });
+</script>
+
+<style>
+  section {
+    background: var(--tint);
+  }
+
+  .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 28px clamp(32px, 5vw, 72px);
+  }
+
+  h2 + p {
+    margin-top: 16px;
+    color: var(--muted);
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+
+  .result {
+    min-height: 1.6em;
+    margin-top: 16px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 760px) {
+    .wrap,
+    .pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

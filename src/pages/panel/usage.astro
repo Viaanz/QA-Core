@@ -1,0 +1,148 @@
+---
+import PanelLayout from '../../layouts/PanelLayout.astro';
+import Field from '../../components/Field.astro';
+
+const ranges = [
+  { value: '7', label: 'Last 7 days' },
+  { value: '30', label: 'Last 30 days' },
+];
+---
+
+<PanelLayout title="Usage">
+  <div class="toolbar" id="filters">
+    <Field id="usage-server" name="server" label="Server" options={[{ value: '', label: 'All servers' }]} />
+    <Field id="usage-range" name="range" label="Period" options={ranges} />
+  </div>
+  <div id="charts">
+    <section class="chart" data-testid="chart-cpu">
+      <h2>Average processor load</h2>
+      <p class="figure"><b id="cpu-figure" data-testid="cpu-figure"></b> on average</p>
+      <div class="plot" id="cpu"></div>
+    </section>
+    <section class="chart" data-testid="chart-traffic">
+      <h2>Traffic per day</h2>
+      <p class="figure"><b id="traffic-figure" data-testid="traffic-figure"></b> in total</p>
+      <div class="plot" id="traffic"></div>
+    </section>
+    <details>
+      <summary>Show the numbers in a table</summary>
+      <table data-testid="usage-table">
+        <thead><tr><th>Day</th><th>Processor</th><th>Traffic</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </details>
+    <p class="limit">Sample data.</p>
+  </div>
+  <p class="empty" id="empty" data-testid="usage-empty" hidden>Usage appears the day after you create a server.</p>
+</PanelLayout>
+
+<script>
+  import { barChart, lineChart } from '../../lib/charts';
+  import { currentAccount, usage } from '../../lib/store';
+  import { $, cell, el, longDate } from '../../lib/ui';
+
+  const picker = $<HTMLSelectElement>('#usage-server');
+  const range = $<HTMLSelectElement>('#usage-range');
+  const servers = currentAccount()?.servers ?? [];
+  picker.append(...servers.map((s) => el('option', { value: s.id }, s.name)));
+
+  function render() {
+    const selected = servers.filter((s) => !picker.value || s.id === picker.value);
+    const days = usage(selected, Number(range.value));
+    $('#charts').hidden = !days.length;
+    $('#empty').hidden = days.length > 0;
+    if (!days.length) return;
+
+    $('#cpu-figure').textContent = `${Math.round(days.reduce((sum, d) => sum + d.cpu, 0) / days.length)}%`;
+    $('#traffic-figure').textContent = `${days.reduce((sum, d) => sum + d.traffic, 0).toLocaleString('en-US')} GB`;
+    lineChart($('#cpu'), days.map((d) => ({ date: d.date, value: d.cpu })), { unit: '%', max: 100, label: 'Average processor load per day' });
+    barChart($('#traffic'), days.map((d) => ({ date: d.date, value: d.traffic })), { unit: ' GB', label: 'Traffic per day' });
+    $('#charts tbody').replaceChildren(...days.map((d) => el('tr', {},
+      cell('Day', longDate(d.date)), cell('Processor', `${d.cpu}%`), cell('Traffic', `${d.traffic} GB`))));
+  }
+
+  $('#filters').addEventListener('change', render);
+  new ResizeObserver(render).observe($('#main'));
+</script>
+
+<style is:global>
+  .chart {
+    margin-block: 32px 48px;
+  }
+
+  .chart .figure {
+    color: var(--muted);
+  }
+
+  .chart .figure b {
+    color: var(--ink);
+    font-size: 2.6rem;
+    font-stretch: 112%;
+    line-height: 1.2;
+  }
+
+  .plot {
+    position: relative;
+    margin-top: 12px;
+  }
+
+  .plot svg {
+    display: block;
+    width: 100%;
+  }
+
+  .plot text {
+    fill: var(--muted);
+    font-size: 13px;
+  }
+
+  .plot .rule {
+    stroke: var(--line);
+  }
+
+  .plot .line {
+    fill: none;
+    stroke: var(--link);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  .plot .dot {
+    fill: var(--link);
+    stroke: var(--bg);
+    stroke-width: 2;
+  }
+
+  .plot .bar {
+    fill: var(--link);
+  }
+
+  .plot .bar.on {
+    fill: var(--ink);
+  }
+
+  .plot .cross {
+    stroke: var(--muted);
+  }
+
+  .tip {
+    position: absolute;
+    top: 0;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 0.875rem;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translateX(-50%);
+  }
+
+  #charts summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>

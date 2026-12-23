@@ -1,0 +1,38 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+// Label, control, hint and error message for one form field.
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  type?: HTMLAttributes<'input'>['type'];
+  autocomplete?: string;
+  hint?: string;
+  options?: { value: string; label: string }[] | string[];
+  rows?: number;
+}
+
+const { id, name, label, type = 'text', autocomplete, hint, options, rows } = Astro.props;
+const describedBy = [hint && `${id}-hint`, `${id}-error`].filter(Boolean).join(' ');
+const shared = { id, name, 'aria-describedby': describedBy, 'data-testid': id };
+---
+
+<div class="field">
+  <label for={id}>{label}</label>
+  {options ? (
+    <select {...shared}>
+      {options.map((option) =>
+        typeof option === 'string'
+          ? <option>{option}</option>
+          : <option value={option.value}>{option.label}</option>
+      )}
+    </select>
+  ) : rows ? (
+    <textarea {...shared} rows={rows}></textarea>
+  ) : (
+    <input {...shared} type={type} autocomplete={autocomplete} />
+  )}
+  {hint && <p class="hint" id={`${id}-hint`}>{hint}</p>}
+  <p class="error" id={`${id}-error`} data-testid={`${id}-error`}></p>
+</div>

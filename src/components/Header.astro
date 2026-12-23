@@ -1,0 +1,137 @@
+---
+import Logo from './Logo.astro';
+import { nav } from '../data/site';
+import { link } from '../lib/link';
+---
+
+<header class="blue">
+  <div class="wrap bar">
+    <Logo />
+    <button type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Main">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li class="guest"><a href={link('/login/')} data-testid="nav-login">Sign in</a></li>
+        <li class="guest"><a class="button solid" href={link('/signup/')} data-testid="nav-signup">Create account</a></li>
+        <li class="member" hidden><a class="button solid" href={link('/panel/')} data-testid="nav-panel">Open panel</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { currentAccount } from '../lib/store';
+
+  const header = document.querySelector('header')!;
+  const button = header.querySelector('button')!;
+  const setOpen = (open: boolean) => button.setAttribute('aria-expanded', String(open));
+
+  button.addEventListener('click', () => {
+    setOpen(button.getAttribute('aria-expanded') !== 'true');
+  });
+
+  header.querySelector('nav')!.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a')) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      button.focus();
+    }
+  });
+
+  if (currentAccount()) {
+    for (const item of header.querySelectorAll<HTMLElement>('.guest')) item.hidden = true;
+    header.querySelector<HTMLElement>('.member')!.hidden = false;
+  }
+</script>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 72px;
+  }
+
+  ul {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  nav a:not(.button) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: #fff;
+    font-weight: 550;
+    text-decoration: none;
+  }
+
+  nav a:not(.button):hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  button {
+    display: none;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 2px solid #fff;
+    border-radius: 6px;
+    background: none;
+    color: #fff;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  @media (max-width: 860px) {
+    button {
+      display: block;
+    }
+
+    nav {
+      display: none;
+      flex-basis: 100%;
+      padding-bottom: 16px;
+    }
+
+    button[aria-expanded='true'] + nav {
+      display: block;
+    }
+
+    ul {
+      display: block;
+    }
+
+    nav a:not(.button) {
+      min-height: 48px;
+      border-top: 1px solid #ffffff4d;
+    }
+
+    .button {
+      width: 100%;
+      margin-top: 8px;
+    }
+  }
+
+  @media (scripting: none) {
+    button {
+      display: none;
+    }
+
+    nav {
+      display: block;
+    }
+  }
+</style>
