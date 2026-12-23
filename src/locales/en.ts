@@ -33,6 +33,7 @@ export default {
   header: {
     label: 'Main',
     menu: 'Menu',
+    language: 'Language',
     signIn: 'Sign in',
     signUp: 'Create account',
     panel: 'Open panel',
@@ -64,7 +65,6 @@ export default {
     source: 'Source code',
     changelog: 'Changelog',
     issues: 'Issues',
-    language: 'Language',
     top: 'Back to top',
   },
 

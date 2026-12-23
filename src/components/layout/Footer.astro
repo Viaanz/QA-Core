@@ -1,86 +1,85 @@
 ---
-import Logo from './Logo.astro';
 import Newsletter from './Newsletter.astro';
 import Testimonials from '../sections/Testimonials.astro';
 import { footer, siteName } from '../../data/site';
-import { languages, t } from '../../locales';
+import { t } from '../../locales';
+
+const [first, second] = siteName.split('-');
 ---
 
 <footer>
-  <Newsletter />
-  <div class="wrap links">
-    {footer.map((group, i) => (
-      <nav aria-label={group.title}>
-        <h2>{group.title}</h2>
-        <ul>
-          {group.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
-          {i === 0 && <li><button type="button" id="open-testimonials" aria-haspopup="dialog" data-testid="footer-testimonials">{t.testimonials.title}</button></li>}
-        </ul>
-      </nav>
-    ))}
-    <div class="about">
-      <Logo />
-      <p>{t.site.description}</p>
-      <div class="tools">
-        <select aria-label={t.footer.language} data-testid="footer-language">
-          {languages.map((language) => <option value={language.id} selected={language.current}>{language.name}</option>)}
-        </select>
-        <a class="button outline" href="#top" data-testid="footer-top">
-          {t.footer.top}
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
-        </a>
-      </div>
+  <div class="wrap top">
+    <Newsletter />
+    <div class="links">
+      {footer.map((group, i) => (
+        <nav aria-label={group.title}>
+          <h2>{group.title}</h2>
+          <ul>
+            {group.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+            {i === 0 && <li><button type="button" id="open-testimonials" aria-haspopup="dialog" data-testid="footer-testimonials">{t.testimonials.title}</button></li>}
+          </ul>
+        </nav>
+      ))}
     </div>
   </div>
-  <div class="wrap">
-    <p class="legal">© {new Date().getFullYear()} {siteName}. {t.site.notice}</p>
+  <p class="name" aria-hidden="true"><b>{first}</b>{second}</p>
+  <div class="wrap base">
+    <p>© {new Date().getFullYear()} {siteName}. {t.site.notice}</p>
   </div>
 </footer>
+<a class="up glass dark" href="#top" aria-label={t.footer.top} data-testid="back-to-top">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+</a>
 <Testimonials />
 
 <style>
+  /* One flat colour: the glow of the page ends here. */
   footer {
     padding-block: clamp(40px, 5vw, 72px) 28px;
-    background: var(--night);
-    color: var(--ink);
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+    overflow: clip;
+  }
+
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.8fr);
+    gap: 40px clamp(32px, 5vw, 72px);
   }
 
   .links {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 2fr);
-    gap: 36px clamp(24px, 5vw, 72px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 24px;
   }
 
-  /* Bottom right corner. */
-  .about {
-    align-self: end;
-    justify-self: end;
-    text-align: right;
-  }
-
-  .about p {
-    max-width: 24em;
-    margin-top: 12px;
+  /* Plain text at the very end of the page. */
+  .base {
     color: var(--muted);
+    font-size: 0.9375rem;
   }
 
-  .tools {
-    display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-    margin-top: 20px;
+  /* Stays in the lower right corner, in the margin beside the content. */
+  .up {
+    position: fixed;
+    bottom: 20px;
+    right: 8px;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    color: var(--action);
   }
 
-  .tools select {
-    width: auto;
-    border-radius: 99px;
+  .up:hover {
+    border-color: var(--action);
+    background: var(--action);
+    color: var(--on-action);
   }
 
-  .tools .button {
-    gap: 8px;
-  }
-
-  .tools path {
+  .up path {
     fill: none;
     stroke: currentColor;
     stroke-width: 2.5;
@@ -89,7 +88,7 @@ import { languages, t } from '../../locales';
   }
 
   h2 {
-    margin-block: 10px 8px;
+    margin-block: 4px 8px;
     font-size: 1.0625rem;
     letter-spacing: 0;
   }
@@ -109,26 +108,51 @@ import { languages, t } from '../../locales';
 
   nav a:hover,
   nav button:hover {
-    color: var(--ink);
     text-decoration: underline;
     text-underline-offset: 4px;
   }
 
-  .legal {
-    margin-top: 32px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 0.9375rem;
+  /* The site name in letters as wide as the page content. */
+  .name {
+    margin-block: 0.06em 0.02em;
+    padding-bottom: 0.1em;
+    background: linear-gradient(#ffffff73 20%, #ffffff14 90%) text;
+    color: transparent;
+    font: 400 min(24.6vw, 334px) / 0.95 'Outfit Variable', Arial, sans-serif;
+    letter-spacing: -0.04em;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
   }
 
-  @media (max-width: 760px) {
+  .name b {
+    /* Padding, so the colour also reaches the foot of the last letter. */
+    padding-right: 0.16em;
+    background: linear-gradient(var(--red) 20%, #ff8a5e33 90%) text;
+    font-weight: 800;
+  }
+
+  /* The margin is too narrow for the button here, so the last line ends above it. */
+  @media (max-width: 1120px) {
+    footer {
+      padding-bottom: 84px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .top {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 620px) {
     .links {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .about {
-      grid-column: 1 / -1;
+    .name {
+      margin-block: 0.2em 0.1em;
     }
   }
 </style>

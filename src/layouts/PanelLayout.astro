@@ -16,7 +16,7 @@ const { title } = Astro.props;
 
 <Base title={title}>
   <div class="panel">
-    <aside class="blue">
+    <aside class="glass">
       <Logo />
       <nav aria-label={t.panel.label}>
         <ul>
@@ -43,7 +43,7 @@ const { title } = Astro.props;
       <slot />
       <p class="notice">{t.site.notice}</p>
     </main>
-    <noscript><p class="empty">{t.panel.noScript}</p></noscript>
+    <noscript><p class="empty glass">{t.panel.noScript}</p></noscript>
   </div>
   <div id="toast" role="status" data-testid="toast"></div>
 </Base>

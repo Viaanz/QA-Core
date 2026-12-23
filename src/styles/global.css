@@ -1,24 +1,29 @@
 @import './forms.css';
 
 :root {
-  /* One evening palette for every visitor. No pure white surfaces. */
+  /* One dark palette for every visitor: graphite with a teal and an orange glow behind glass. */
   color-scheme: dark;
-  --bg: #16233f;
-  --tint: #1f3056;
-  --night: #0e1830;
-  --ink: #e6ecfa;
-  --muted: #afbcd9;
-  --line: #36476f;
-  --field: #6f81ad;
-  --link: #93bdff;
-  --action: #93bdff;
-  --action-hover: #b3d0ff;
-  --on-action: #101a31;
-  --blue: #263d73;
-  --blue-deep: #1b2c56;
-  --red: #ff9270;
-  --red-ink: #ffa78b;
-  --sky-top: #1a2b55;
+  --bg: #15181b;
+  --tint: #22272b;
+  --night: #0b0d0f;
+  --ink: #f7f9fa;
+  --muted: #d3dadd;
+  --line: #ffffff2b;
+  --field: #8b989d;
+  --link: #66e3d0;
+  --action: #66e3d0;
+  --action-hover: #97f0e2;
+  --on-action: #08211e;
+  --inset: #2b3a3d;
+  --red: #ff8a5e;
+  --red-ink: #ffc0aa;
+  --sky-top: #15181b;
+  /* Glass: a light pane for the page and a dark one that stays readable over pictures. */
+  --glass: #ffffff17;
+  --glass-hover: #ffffff2b;
+  --glass-dark: #15181bcc;
+  --glass-edge: #ffffff47;
+  --header: 88px;
   --round: 24px;
 }
 
@@ -29,7 +34,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: calc(var(--header) + 16px);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -39,6 +44,32 @@ body {
   color: var(--ink);
   font: 400 1.0625rem/1.6 'Figtree Variable', Arial, sans-serif;
   overflow-x: clip;
+}
+
+/* The glow stays in place while the glass moves over it. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(46vmax 40vmax at 98% 10%, #6f3220, transparent 70%),
+    radial-gradient(52vmax 46vmax at 0% 48%, #0b4f4d, transparent 70%),
+    radial-gradient(48vmax 40vmax at 100% 92%, #0b4f4d, transparent 70%),
+    radial-gradient(38vmax 32vmax at 12% 104%, #65301f, transparent 70%);
+}
+
+/* A pane of glass: see-through, with a lit edge and a shadow that lifts it off the page. */
+.glass {
+  border: 1px solid var(--glass-edge);
+  background: var(--glass);
+  box-shadow: 0 16px 24px -14px #000000b3, inset 0 1px 0 #ffffff40;
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+}
+
+.glass.dark {
+  background: var(--glass-dark);
 }
 
 h1,
@@ -101,11 +132,6 @@ main:focus {
 .wrap {
   width: min(1240px, 100% - 2 * clamp(20px, 5vw, 64px));
   margin-inline: auto;
-}
-
-.blue {
-  background: var(--blue);
-  color: var(--ink);
 }
 
 .button {

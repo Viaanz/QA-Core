@@ -13,7 +13,7 @@ const icons = [
 <section class="band">
   <div class="wrap">
     <h2>{t.workflow.title}</h2>
-    <ol>
+    <ol class="glass">
       {t.workflow.steps.map((step, i) => (
         <li>
           <svg class="badge" viewBox="0 0 120 86" width="120" height="86" aria-hidden="true">
@@ -30,14 +30,12 @@ const icons = [
 </section>
 
 <style>
-  section {
-    background: var(--tint);
-  }
-
   ol {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-top: clamp(32px, 5vw, 56px);
+    margin-top: clamp(28px, 4vw, 48px);
+    padding: clamp(24px, 3vw, 40px);
+    border-radius: var(--round);
   }
 
   li {
@@ -71,11 +69,11 @@ const icons = [
   }
 
   .rim {
-    fill: #7f98d3;
+    fill: #96a8ab;
   }
 
   .cloud {
-    fill: #3b59a3;
+    fill: #405559;
   }
 
   .icon {
@@ -88,11 +86,11 @@ const icons = [
 
   /* The last cloud is lit by the moon. */
   li:last-child .rim {
-    fill: #ffe3cc;
+    fill: #ffdcbd;
   }
 
   li:last-child .cloud {
-    fill: #f3bd9a;
+    fill: #ffa26e;
   }
 
   li:last-child .icon {

@@ -16,13 +16,13 @@ const statuses = [{ value: '', label: t.servers.allStatuses }, ...options({ runn
     <Field id="server-status" name="status" label={t.servers.status} options={statuses} />
     <Field id="server-sort" name="sort" label={t.servers.sort} options={options(t.servers.sortOptions)} />
   </div>
-  <table id="servers" data-testid="server-table">
+  <table class="glass" id="servers" data-testid="server-table">
     <thead>
       <tr><th>{t.servers.name}</th><th>{t.servers.region}</th><th>{t.servers.size}</th><th>{t.servers.status}</th><th>{t.servers.created}</th><th>{t.panel.actions}</th></tr>
     </thead>
     <tbody></tbody>
   </table>
-  <p class="empty" id="empty" data-testid="server-empty"></p>
+  <p class="empty glass" id="empty" data-testid="server-empty"></p>
 
   <dialog id="create-dialog" aria-labelledby="create-title" data-testid="create-dialog">
     <h2 id="create-title">{t.servers.create}</h2>

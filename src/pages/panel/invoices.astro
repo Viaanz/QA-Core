@@ -13,11 +13,11 @@ const statuses = [{ value: '', label: t.invoices.all }, ...options({ due, paid }
   <div class="toolbar">
     <Field id="invoice-status" name="status" label={t.invoices.status} options={statuses} />
   </div>
-  <table id="invoices" data-testid="invoice-table">
+  <table class="glass" id="invoices" data-testid="invoice-table">
     <thead><tr><th>{t.invoices.number}</th><th>{t.invoices.date}</th><th>{t.invoices.item}</th><th>{t.invoices.amount}</th><th>{t.invoices.status}</th><th>{t.panel.actions}</th></tr></thead>
     <tbody></tbody>
   </table>
-  <p class="empty" id="empty" data-testid="invoice-empty">{t.invoices.empty}</p>
+  <p class="empty glass" id="empty" data-testid="invoice-empty">{t.invoices.empty}</p>
 </PanelLayout>
 
 <script>

@@ -2,10 +2,11 @@
 import Logo from './Logo.astro';
 import { icons, nav } from '../../data/site';
 import { link } from '../../lib/link';
-import { t } from '../../locales';
+import { languages, t } from '../../locales';
 ---
 
 <header>
+  <div class="pane glass dark"></div>
   <div class="wrap bar">
     <Logo />
     <button type="button" class="toggle" aria-expanded="false" aria-controls="site-nav" data-testid="nav-toggle">{t.header.menu}</button>
@@ -17,7 +18,7 @@ import { t } from '../../locales';
               {item.label}
               <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"></path></svg>
             </button>
-            <div class="menu" id={`menu-${item.id}`} data-testid={`menu-${item.id}`}>
+            <div class="menu glass dark" id={`menu-${item.id}`} data-testid={`menu-${item.id}`}>
               <ul class="entries" style={`--columns: ${item.menu.length}`}>
                 {item.menu.map((entry) => (
                   <li>
@@ -34,6 +35,11 @@ import { t } from '../../locales';
         ) : (
           <li><a class="item" href={item.href} data-testid={`nav-${item.id}`}>{item.label}</a></li>
         ))}
+        <li class="language">
+          <select aria-label={t.header.language} data-testid="header-language">
+            {languages.map((language) => <option value={language.id} selected={language.current}>{language.name}</option>)}
+          </select>
+        </li>
         <li class="guest">
           <a class="button outline" href={link('/login/')} data-testid="nav-login">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d={icons.users}></path></svg>
@@ -97,7 +103,7 @@ import { t } from '../../locales';
     open.focus();
   });
 
-  // Once the page moves, a light shadow lifts the header above it.
+  // Once the page moves, a deeper shadow lifts the header above it.
   const lift = () => header.classList.toggle('lifted', window.scrollY > 4);
   window.addEventListener('scroll', lift, { passive: true });
   lift();
@@ -116,25 +122,35 @@ import { t } from '../../locales';
 <style>
   header {
     --edge: clamp(20px, 2.5vw, 48px);
-    position: sticky;
-    top: 0;
+    --side: clamp(10px, 1.6vw, 24px);
+    position: fixed;
+    top: 12px;
+    right: var(--side);
+    left: var(--side);
     z-index: 10;
-    background: var(--sky-top);
+  }
+
+  /* The pane lies behind the bar as its own layer, so the open menu can be glass as well. */
+  .pane {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 38px;
     transition: box-shadow 0.2s;
   }
 
-  header.lifted {
-    box-shadow: 0 6px 22px #060b18a6;
+  header.lifted .pane {
+    box-shadow: 0 10px 26px #000000a6, inset 0 1px 0 #ffffff40;
   }
 
-  /* Wider than the page content: the logo and the account buttons go to the edges. */
+  /* The logo and the account buttons go to the edges. */
   .bar {
     width: calc(100% - 2 * var(--edge));
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    min-height: 72px;
+    min-height: 76px;
     padding-block: 10px;
   }
 
@@ -148,11 +164,29 @@ import { t } from '../../locales';
     gap: 4px;
   }
 
-  /* The links stand in the middle, the account buttons on the right. */
+  /* The links stand in the middle, the language and the account buttons on the right. */
   .items > :first-child,
-  li:not(.guest) + .guest,
-  .guest + .member {
+  .language {
     margin-left: auto;
+  }
+
+  .language select {
+    width: auto;
+    min-height: 44px;
+    padding: 0 30px 0 12px;
+    border-color: transparent;
+    border-radius: 99px;
+    background-color: transparent;
+    background-position: right 10px center;
+    font-weight: 550;
+  }
+
+  .language select:hover {
+    background-color: var(--inset);
+  }
+
+  .language option {
+    background: var(--tint);
   }
 
   .items .button {
@@ -163,9 +197,8 @@ import { t } from '../../locales';
     background: none;
   }
 
-  /* The two account buttons stand closer together than the links. */
-  .guest + .guest,
-  .member + .member {
+  .guest,
+  .member {
     margin-left: 8px;
   }
 
@@ -194,7 +227,7 @@ import { t } from '../../locales';
   }
 
   .item:hover {
-    background: var(--blue);
+    background: var(--inset);
   }
 
   /* The category whose block is open. */
@@ -217,14 +250,11 @@ import { t } from '../../locales';
   .menu {
     display: none;
     position: absolute;
-    top: 100%;
+    top: calc(100% + 10px);
     left: 0;
     width: 100%;
     padding: 28px var(--edge) 36px;
-    border-top: 1px solid var(--line);
-    border-radius: 0 0 32px 32px;
-    background: var(--sky-top);
-    box-shadow: 0 24px 40px #080e1d99;
+    border-radius: 32px;
   }
 
   [aria-expanded='true'] + .menu {
@@ -241,14 +271,15 @@ import { t } from '../../locales';
     display: block;
     height: 100%;
     padding: 24px;
+    border: 1px solid var(--line);
     border-radius: 20px;
-    background: var(--blue);
+    background: var(--glass);
     color: var(--ink);
     text-decoration: none;
   }
 
   .entries a:hover {
-    background: #35549c;
+    background: var(--glass-hover);
   }
 
   .entries svg {
@@ -290,7 +321,7 @@ import { t } from '../../locales';
     font-weight: 650;
   }
 
-  @media (max-width: 1080px) {
+  @media (max-width: 1180px) {
     .toggle {
       display: block;
     }
@@ -298,7 +329,7 @@ import { t } from '../../locales';
     nav {
       display: none;
       flex-basis: 100%;
-      max-height: calc(100dvh - 72px);
+      max-height: calc(100dvh - 100px);
       padding-block: 8px;
       overflow-y: auto;
     }
@@ -325,6 +356,12 @@ import { t } from '../../locales';
       margin-block: 8px;
     }
 
+    .language select {
+      width: 100%;
+      min-height: 50px;
+      padding-inline: 16px 40px;
+    }
+
     .items > li + li:not(.member, .guest) {
       border-top: 1px solid var(--line);
     }
@@ -338,6 +375,8 @@ import { t } from '../../locales';
       border: 0;
       background: none;
       box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
     }
 
     .entries {
@@ -367,6 +406,14 @@ import { t } from '../../locales';
   }
 
   @media (scripting: none) {
+    /* The whole menu is open, so the header takes its own space. */
+    header {
+      position: relative;
+      right: auto;
+      left: auto;
+      margin-inline: var(--side);
+    }
+
     .toggle {
       display: none;
     }
