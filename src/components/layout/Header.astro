@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { nav } from '../../data/site';
+import { icons, nav } from '../../data/site';
 import { link } from '../../lib/link';
 import { t } from '../../locales';
 ---
@@ -17,22 +17,31 @@ import { t } from '../../locales';
               {item.label}
               <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"></path></svg>
             </button>
-            <ul class="menu" id={`menu-${item.id}`} data-testid={`menu-${item.id}`}>
-              {item.menu.map((entry) => (
-                <li>
-                  <a href={entry.href} data-testid={`menu-${item.id}-${entry.id}`}>
-                    <b>{entry.label}</b>
-                    <span>{entry.hint}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div class="menu" id={`menu-${item.id}`} data-testid={`menu-${item.id}`}>
+              <ul class="entries" style={`--columns: ${item.menu.length}`}>
+                {item.menu.map((entry) => (
+                  <li>
+                    <a href={entry.href} data-testid={`menu-${item.id}-${entry.id}`}>
+                      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d={entry.icon}></path></svg>
+                      <b>{entry.label}</b>
+                      <span>{entry.hint}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </li>
         ) : (
           <li><a class="item" href={item.href} data-testid={`nav-${item.id}`}>{item.label}</a></li>
         ))}
-        <li class="guest"><a class="item" href={link('/login/')} data-testid="nav-login">{t.header.signIn}</a></li>
+        <li class="guest">
+          <a class="button outline" href={link('/login/')} data-testid="nav-login">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d={icons.users}></path></svg>
+            {t.header.signIn}
+          </a>
+        </li>
         <li class="guest"><a class="button primary" href={link('/signup/')} data-testid="nav-signup">{t.header.signUp}</a></li>
+        <li class="member" hidden><button type="button" class="button outline" data-testid="nav-sign-out">{t.header.signOut}</button></li>
         <li class="member" hidden><a class="button primary" href={link('/panel/')} data-testid="nav-panel">{t.header.panel}</a></li>
       </ul>
     </nav>
@@ -40,7 +49,7 @@ import { t } from '../../locales';
 </header>
 
 <script>
-  import { currentAccount } from '../../lib/store';
+  import { currentAccount, signOut } from '../../lib/store';
 
   const header = document.querySelector('header')!;
   const toggle = header.querySelector<HTMLElement>('.toggle')!;
@@ -88,21 +97,39 @@ import { t } from '../../locales';
     open.focus();
   });
 
+  // Once the page moves, a light shadow lifts the header above it.
+  const lift = () => header.classList.toggle('lifted', window.scrollY > 4);
+  window.addEventListener('scroll', lift, { passive: true });
+  lift();
+
   if (currentAccount()) {
     for (const item of header.querySelectorAll<HTMLElement>('.guest')) item.hidden = true;
-    header.querySelector<HTMLElement>('.member')!.hidden = false;
+    for (const item of header.querySelectorAll<HTMLElement>('.member')) item.hidden = false;
   }
+
+  header.querySelector('.member button')!.addEventListener('click', () => {
+    signOut();
+    location.reload();
+  });
 </script>
 
 <style>
   header {
+    --edge: clamp(20px, 2.5vw, 48px);
     position: sticky;
     top: 0;
     z-index: 10;
     background: var(--sky-top);
+    transition: box-shadow 0.2s;
   }
 
+  header.lifted {
+    box-shadow: 0 6px 22px #060b18a6;
+  }
+
+  /* Wider than the page content: the logo and the account buttons go to the edges. */
   .bar {
+    width: calc(100% - 2 * var(--edge));
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -111,14 +138,44 @@ import { t } from '../../locales';
     padding-block: 10px;
   }
 
+  nav {
+    flex: 1;
+  }
+
   .items {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 4px;
   }
 
-  .group {
-    position: relative;
+  /* The links stand in the middle, the account buttons on the right. */
+  .items > :first-child,
+  li:not(.guest) + .guest,
+  .guest + .member {
+    margin-left: auto;
+  }
+
+  .items .button {
+    gap: 8px;
+  }
+
+  .items .outline {
+    background: none;
+  }
+
+  /* The two account buttons stand closer together than the links. */
+  .guest + .guest,
+  .member + .member {
+    margin-left: 8px;
+  }
+
+  .button svg {
+    margin-left: -4px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .item {
@@ -126,8 +183,9 @@ import { t } from '../../locales';
     align-items: center;
     gap: 8px;
     min-height: 44px;
-    padding: 0;
+    padding: 0 16px;
     border: 0;
+    border-radius: 99px;
     background: none;
     color: var(--ink);
     font: inherit;
@@ -135,9 +193,14 @@ import { t } from '../../locales';
     text-decoration: none;
   }
 
-  .item:hover,
+  .item:hover {
+    background: var(--blue);
+  }
+
+  /* The category whose block is open. */
   .item[aria-expanded='true'] {
-    color: var(--action);
+    background: var(--action);
+    color: var(--on-action);
   }
 
   .item svg {
@@ -150,43 +213,69 @@ import { t } from '../../locales';
     transform: rotate(180deg);
   }
 
+  /* One block across the whole header. */
   .menu {
     display: none;
     position: absolute;
-    top: calc(100% + 10px);
-    left: -20px;
-    width: 300px;
-    padding: 10px;
-    border: 1px solid var(--line);
-    border-radius: var(--round);
-    background: var(--tint);
-    box-shadow: 0 18px 40px #080e1d99;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 28px var(--edge) 36px;
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 32px 32px;
+    background: var(--sky-top);
+    box-shadow: 0 24px 40px #080e1d99;
   }
 
   [aria-expanded='true'] + .menu {
     display: block;
   }
 
-  .menu a {
+  .entries {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .entries a {
     display: block;
-    padding: 10px 14px;
-    border-radius: 16px;
+    height: 100%;
+    padding: 24px;
+    border-radius: 20px;
+    background: var(--blue);
     color: var(--ink);
     text-decoration: none;
   }
 
-  .menu a:hover {
-    background: var(--blue);
+  .entries a:hover {
+    background: #35549c;
   }
 
-  .menu b,
-  .menu span {
+  .entries svg {
+    display: block;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 18px;
+    fill: none;
+    stroke: var(--action);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .entries b,
+  .entries span {
     display: block;
   }
 
-  .menu span {
-    color: var(--muted);
-    font-size: 0.9375rem;
+  .entries b {
+    font-size: 1.25rem;
+  }
+
+  .entries span {
+    margin-top: 4px;
+    color: var(--ink);
+    font-size: 1rem;
     line-height: 1.4;
   }
 
@@ -201,7 +290,7 @@ import { t } from '../../locales';
     font-weight: 650;
   }
 
-  @media (max-width: 1000px) {
+  @media (max-width: 1080px) {
     .toggle {
       display: block;
     }
@@ -228,18 +317,47 @@ import { t } from '../../locales';
       min-height: 50px;
     }
 
-    .items > li + li:not(.member) {
+    .items > li {
+      margin-left: 0 !important;
+    }
+
+    .item[aria-expanded='true'] {
+      margin-block: 8px;
+    }
+
+    .items > li + li:not(.member, .guest) {
       border-top: 1px solid var(--line);
     }
 
-    /* Inside the phone menu a dropdown unfolds in place. */
+    /* Inside the phone menu the entries unfold in place, under their category. */
     .menu {
       position: static;
       width: auto;
       margin-bottom: 12px;
-      padding: 4px;
+      padding: 0;
       border: 0;
+      background: none;
       box-shadow: none;
+    }
+
+    .entries {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .entries a {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: 16px;
+      padding: 14px 18px;
+    }
+
+    .entries svg {
+      grid-row: span 2;
+      align-self: center;
+      width: 28px;
+      height: 28px;
+      margin: 0;
     }
 
     .button {

@@ -1,0 +1,137 @@
+---
+import Field from '../forms/Field.astro';
+import Cloud from '../sections/Cloud.astro';
+import { t } from '../../locales';
+---
+
+<section class="wrap" aria-labelledby="newsletter-title">
+  <div>
+    <h2 id="newsletter-title">{t.newsletter.title}</h2>
+    <p>{t.newsletter.text}</p>
+    <form id="newsletter" novalidate data-testid="newsletter-form">
+      <Field id="newsletter-email" name="email" label={t.form.email} type="email" autocomplete="email" />
+      <button class="button primary" data-testid="newsletter-submit">{t.newsletter.submit}</button>
+      <p class="result" role="status" data-testid="newsletter-result"></p>
+    </form>
+  </div>
+  <svg viewBox="0 0 640 320" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <circle cx="462" cy="122" r="76" fill="#f3d3b4"></circle>
+    <Cloud x={520} y={225} scale={0.62} fill="#5a70b4" rim="#8fa3dc" />
+    <Cloud x={350} y={322} scale={0.6} fill="#4964ac" rim="#7389cb" />
+    <Cloud x={560} y={336} scale={0.66} fill="#7f92cf" rim="#aebce8" />
+    <path class="trail" d="M176 236c62 22 92-18 74-38s-48 4-20 24 66-14 74-52"></path>
+    <g transform="translate(270 88)">
+      <path fill="#e6ecfa" d="M0 30 84 0 50 62 35 41Z"></path>
+      <path fill="#9fb3de" d="M35 41 84 0 32 58Z"></path>
+      <path fill="#c9d6f2" d="M0 30 84 0 35 41Z"></path>
+    </g>
+  </svg>
+</section>
+
+<script>
+  import { $, check, isEmail, values } from '../../lib/ui';
+  import { t } from '../../locales';
+
+  const form = $<HTMLFormElement>('#newsletter');
+  const result = form.querySelector('.result')!;
+
+  // There is no server, so the address is checked and then dropped.
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    result.textContent = '';
+    const { email } = values(form);
+    if (!check(form, { email: !isEmail(email) && t.form.emailInvalid })) return;
+    form.reset();
+    result.textContent = t.newsletter.done(email);
+  });
+</script>
+
+<style>
+  /* A card with the evening sky. The picture fills its right side. */
+  section {
+    position: relative;
+    margin-bottom: clamp(36px, 5vw, 64px);
+    padding: clamp(28px, 5vw, 56px) clamp(20px, 5vw, 56px);
+    border-radius: var(--round);
+    background: linear-gradient(115deg, #22366b, #35549c 60%, #6a78b8);
+    overflow: hidden;
+  }
+
+  section > div {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+  }
+
+  h2 {
+    font-size: clamp(1.7rem, 3vw, 2.25rem);
+  }
+
+  h2 + p {
+    margin-top: 10px;
+  }
+
+  form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 12px;
+    margin-top: 20px;
+  }
+
+  svg {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    /* The rest of the card belongs to the form. */
+    width: min(640px, 100% - 600px);
+    height: 100%;
+  }
+
+  .trail {
+    fill: none;
+    stroke: #c9d6f2;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 1 10;
+  }
+
+  form :global(.field) {
+    margin: 0;
+  }
+
+  /* Level with the field, below its label. */
+  .button {
+    align-self: start;
+    margin-top: calc(1.6em + 6px);
+  }
+
+  .result {
+    grid-column: 1 / -1;
+    padding-inline: 18px;
+    font-weight: 600;
+  }
+
+  .result:not(:empty) {
+    margin-top: 10px;
+  }
+
+  @media (max-width: 1180px) {
+    section {
+      background: linear-gradient(115deg, #22366b, #35549c);
+    }
+
+    svg {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    form {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .button {
+      margin-top: 14px;
+    }
+  }
+</style>

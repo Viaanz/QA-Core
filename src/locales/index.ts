@@ -10,3 +10,6 @@ const locales = { en } satisfies Record<string, Locale>;
 const active: keyof typeof locales = 'en';
 
 export const t: Locale = locales[active];
+
+/** Entries of the language menu in the footer. */
+export const languages = Object.entries(locales).map(([id, locale]) => ({ id, name: locale.name, current: id === active }));

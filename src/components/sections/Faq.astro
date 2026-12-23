@@ -1,13 +1,28 @@
 ---
+import Cloud from './Cloud.astro';
 import { t } from '../../locales';
 ---
 
 <section id="questions" class="band">
   <div class="wrap">
-    <h2>{t.questions.title}</h2>
+    <div class="side">
+      <h2>{t.questions.title}</h2>
+      <svg viewBox="0 0 340 230" aria-hidden="true">
+        <circle cx="205" cy="96" r="70" fill="#f3d3b4"></circle>
+        <Cloud x={95} y={150} scale={0.38} fill="#33497f" rim="#6f89c6" />
+        <Cloud x={215} y={176} scale={0.52} fill="#283d70" rim="#4d67a4" />
+        <g fill="#e6ecfa">
+          <circle cx="42" cy="48" r="3"></circle>
+          <circle cx="100" cy="20" r="2"></circle>
+          <circle cx="306" cy="34" r="2.5"></circle>
+          <circle cx="322" cy="100" r="2"></circle>
+        </g>
+      </svg>
+    </div>
     <div>
+      {/* Items that share a name close each other. */}
       {t.questions.items.map((item, i) => (
-        <details open={i === 0}>
+        <details name="questions" open={i === 0}>
           <summary>{item.q}</summary>
           <p>{item.a}</p>
         </details>
@@ -23,12 +38,30 @@ import { t } from '../../locales';
     gap: 28px clamp(32px, 5vw, 72px);
   }
 
-  details {
-    border-top: 1px solid var(--line);
+  .side svg {
+    display: block;
+    width: min(340px, 100%);
+    margin-top: 28px;
   }
 
-  details:last-child {
-    border-bottom: 1px solid var(--line);
+  details {
+    border-radius: 18px;
+    background: var(--tint);
+  }
+
+  details + details {
+    margin-top: 12px;
+  }
+
+  details:hover,
+  details[open] {
+    background: #2a4178;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    details {
+      transition: background-color 0.18s;
+    }
   }
 
   summary {
@@ -37,7 +70,8 @@ import { t } from '../../locales';
     justify-content: space-between;
     gap: 20px;
     min-height: 68px;
-    padding-block: 14px;
+    padding: 14px 24px;
+    border-radius: 18px;
     font-size: 1.1875rem;
     font-weight: 650;
     cursor: pointer;
@@ -65,13 +99,16 @@ import { t } from '../../locales';
 
   p {
     max-width: 38em;
-    padding-bottom: 24px;
-    color: var(--muted);
+    padding: 0 24px 24px;
   }
 
   @media (max-width: 760px) {
     .wrap {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .side svg {
+      display: none;
     }
   }
 </style>

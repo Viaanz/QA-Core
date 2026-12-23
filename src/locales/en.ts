@@ -9,6 +9,8 @@ const toAddMore = (full: boolean) => (full ? ' To add more, change the plan in s
 export default {
   /** Language code for the page and for sorting. */
   lang: 'en',
+  /** Name in the language menu. */
+  name: 'English',
 
   format: {
     money,
@@ -34,6 +36,7 @@ export default {
     signIn: 'Sign in',
     signUp: 'Create account',
     panel: 'Open panel',
+    signOut: 'Sign out',
   },
 
   nav: {
@@ -61,6 +64,15 @@ export default {
     source: 'Source code',
     changelog: 'Changelog',
     issues: 'Issues',
+    language: 'Language',
+    top: 'Back to top',
+  },
+
+  newsletter: {
+    title: 'News from the clouds',
+    text: 'One short email a month about new regions and features.',
+    submit: 'Subscribe',
+    done: (email: string) => `Thank you. ${email} is on the list. This is a test site, so no email will arrive.`,
   },
 
   hero: {
@@ -68,14 +80,17 @@ export default {
     text: 'Pick a plan, name your server and start it. One panel shows what is running, how much it uses and what it costs.',
     signUp: 'Create an account',
     signIn: 'Sign in',
-    picture: 'Six server racks standing in a cloud in front of the moon',
+    picture: 'A city at night whose towers are server racks, with the moon behind them',
   },
 
   services: {
     title: 'What you run on QA-Core',
     lead: {
       title: 'Servers',
-      text: 'Choose a region and a size, and the server starts in seconds. Stop it when you do not need it and start it again later with the same name and settings.',
+      heading: 'All your servers on one list',
+      text: 'After you sign in, the panel shows where each server stands, how big it is and whether it is running. Start, stop or delete any of them from there.',
+      caption: 'Example from the panel',
+      demo: 'Try it on the demo account',
       sample: 'Sample server list',
     },
     items: {
@@ -97,6 +112,8 @@ export default {
 
   pricing: {
     title: 'Pricing',
+    previous: 'Previous plan',
+    next: 'Next plan',
     period: 'Billing period',
     monthly: 'Monthly',
     yearly: 'Yearly, two months free',
@@ -114,6 +131,7 @@ export default {
 
   testimonials: {
     title: 'What customers say',
+    close: 'Close',
     note: 'Sample quotes for a fictional product.',
     items: [
       { quote: 'I created our first server before my coffee got cold.', by: 'Developer at a small shop' },
