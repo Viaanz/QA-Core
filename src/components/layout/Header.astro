@@ -14,7 +14,7 @@ import { languages, t } from '../../locales';
       <ul class="items">
         {nav.map((item) => item.menu ? (
           <li class="group">
-            <button type="button" class="item" aria-expanded="false" aria-controls={`menu-${item.id}`} data-testid={`nav-${item.id}`}>
+            <button type="button" class="item" data-section={item.id} aria-expanded="false" aria-controls={`menu-${item.id}`} data-testid={`nav-${item.id}`}>
               {item.label}
               <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"></path></svg>
             </button>
@@ -33,7 +33,7 @@ import { languages, t } from '../../locales';
             </div>
           </li>
         ) : (
-          <li><a class="item" href={item.href} data-testid={`nav-${item.id}`}>{item.label}</a></li>
+          <li><a class="item" data-section={item.id} href={item.href} data-testid={`nav-${item.id}`}>{item.label}</a></li>
         ))}
         <li class="language">
           <select aria-label={t.header.language} data-testid="header-language">
@@ -103,10 +103,23 @@ import { languages, t } from '../../locales';
     open.focus();
   });
 
-  // Once the page moves, a deeper shadow lifts the header above it.
-  const lift = () => header.classList.toggle('lifted', window.scrollY > 4);
-  window.addEventListener('scroll', lift, { passive: true });
-  lift();
+  const sections = [...header.querySelectorAll<HTMLElement>('[data-section]')].flatMap((item) => {
+    const section = document.getElementById(item.dataset.section!);
+    return section ? [{ item, section }] : [];
+  });
+
+  /** The bar turns to glass once the page moves, and a line marks the section in view. */
+  function follow() {
+    header.classList.toggle('lifted', window.scrollY > 4);
+    const current = sections.findLast(({ section }) => section.getBoundingClientRect().top < window.innerHeight * 0.45);
+    for (const { item } of sections) {
+      if (item === current?.item) item.setAttribute('aria-current', 'true');
+      else item.removeAttribute('aria-current');
+    }
+  }
+  window.addEventListener('scroll', follow, { passive: true });
+  window.addEventListener('resize', follow);
+  follow();
 
   if (currentAccount()) {
     for (const item of header.querySelectorAll<HTMLElement>('.guest')) item.hidden = true;
@@ -121,26 +134,29 @@ import { languages, t } from '../../locales';
 
 <style>
   header {
-    --edge: clamp(20px, 2.5vw, 48px);
-    --side: clamp(10px, 1.6vw, 24px);
+    --edge: clamp(20px, 4vw, 64px);
     position: fixed;
-    top: 12px;
-    right: var(--side);
-    left: var(--side);
+    top: 0;
+    right: 0;
+    left: 0;
     z-index: 10;
   }
 
-  /* The pane lies behind the bar as its own layer, so the open menu can be glass as well. */
+  /* The pane lies behind the bar as its own layer, so the open menu can be glass as well.
+     It shows after scrolling or with an open menu. At the top the picture runs behind the bar. */
   .pane {
     position: absolute;
     inset: 0;
     z-index: -1;
-    border-radius: 38px;
-    transition: box-shadow 0.2s;
+    border-width: 0 0 1px;
+    box-shadow: 0 10px 26px #00000080;
+    opacity: 0;
+    transition: opacity 0.2s;
   }
 
-  header.lifted .pane {
-    box-shadow: 0 10px 26px #000000a6, inset 0 1px 0 #ffffff40;
+  header.lifted .pane,
+  header:has([aria-expanded='true']) .pane {
+    opacity: 1;
   }
 
   /* The logo and the account buttons go to the edges. */
@@ -212,6 +228,7 @@ import { languages, t } from '../../locales';
   }
 
   .item {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -226,14 +243,34 @@ import { languages, t } from '../../locales';
     text-decoration: none;
   }
 
-  .item:hover {
-    background: var(--inset);
+  .item:hover,
+  .item[aria-expanded='true'],
+  .item[aria-current] {
+    color: var(--action);
   }
 
-  /* The category whose block is open. */
-  .item[aria-expanded='true'] {
+  /* The line under the section in view and under the category whose block is open. */
+  .item::after {
+    content: '';
+    position: absolute;
+    right: 16px;
+    bottom: -2px;
+    left: 16px;
+    height: 3px;
+    border-radius: 3px;
     background: var(--action);
-    color: var(--on-action);
+    transform: scaleX(0);
+  }
+
+  .item[aria-expanded='true']::after,
+  .item[aria-current]::after {
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .item::after {
+      transition: transform 0.25s;
+    }
   }
 
   .item svg {
@@ -250,11 +287,12 @@ import { languages, t } from '../../locales';
   .menu {
     display: none;
     position: absolute;
-    top: calc(100% + 10px);
+    top: 100%;
     left: 0;
     width: 100%;
     padding: 28px var(--edge) 36px;
-    border-radius: 32px;
+    border-width: 0 0 1px;
+    border-radius: 0 0 32px 32px;
   }
 
   [aria-expanded='true'] + .menu {
@@ -352,8 +390,8 @@ import { languages, t } from '../../locales';
       margin-left: 0 !important;
     }
 
-    .item[aria-expanded='true'] {
-      margin-block: 8px;
+    .item::after {
+      display: none;
     }
 
     .language select {
@@ -409,9 +447,10 @@ import { languages, t } from '../../locales';
     /* The whole menu is open, so the header takes its own space. */
     header {
       position: relative;
-      right: auto;
-      left: auto;
-      margin-inline: var(--side);
+    }
+
+    .pane {
+      opacity: 1;
     }
 
     .toggle {
