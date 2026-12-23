@@ -16,7 +16,7 @@ import { t } from '../../locales';
     </div>
     <div class="row">
       <button type="button" class="previous" aria-label={t.pricing.previous} data-step="-1" data-testid="plans-previous">
-        <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path d="m14 6-6 6 6 6"></path></svg>
+        <svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><path d="m14 6-6 6 6 6"></path></svg>
       </button>
       <ul class="plans" tabindex="0" aria-label={t.pricing.title} data-testid="plans">
         {plans.map((plan) => (
@@ -40,7 +40,7 @@ import { t } from '../../locales';
         ))}
       </ul>
       <button type="button" class="next" aria-label={t.pricing.next} data-step="1" data-testid="plans-next">
-        <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path d="m10 6 6 6-6 6"></path></svg>
+        <svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><path d="m10 6 6 6-6 6"></path></svg>
       </button>
     </div>
   </div>
@@ -119,15 +119,18 @@ import { t } from '../../locales';
     z-index: 1;
     display: grid;
     place-items: center;
-    width: 76px;
-    height: 76px;
-    margin-top: -38px;
+    width: 88px;
+    height: 240px;
+    margin-top: -120px;
     padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: var(--action);
-    color: var(--on-action);
-    box-shadow: 0 6px 18px #060b18a6;
+    /* Frosted glass: the plan behind it shows through, blurred. */
+    border: 1px solid #e6ecfa59;
+    border-radius: 36px;
+    background: linear-gradient(145deg, #e6ecfa47, #93bdff1f 55%, #e6ecfa2e);
+    color: var(--ink);
+    box-shadow: 0 12px 32px #060b1880, inset 0 1px 0 #e6ecfa66;
+    -webkit-backdrop-filter: blur(10px) saturate(1.3);
+    backdrop-filter: blur(10px) saturate(1.3);
   }
 
   .previous {
@@ -139,7 +142,8 @@ import { t } from '../../locales';
   }
 
   .row > button:hover {
-    background: #f6d3b0;
+    border-color: #e6ecfaa6;
+    background: linear-gradient(145deg, #e6ecfa73, #93bdff52 55%, #e6ecfa59);
   }
 
   /* Nothing more on this side. */
