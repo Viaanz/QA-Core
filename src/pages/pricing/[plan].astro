@@ -1,0 +1,45 @@
+---
+import Racks from '../../components/topics/Racks.astro';
+import Topic from '../../components/topics/Topic.astro';
+import { planById, plans } from '../../data/catalog';
+import { link } from '../../lib/link';
+import { t } from '../../locales';
+
+export const getStaticPaths = () => plans.map((plan) => ({ params: { plan: plan.id } }));
+
+const plan = planById(Astro.params.plan!);
+const { name } = t.plans[plan.id];
+const { price } = t.format;
+const { compare } = t.topics;
+
+const table = {
+  title: compare.title,
+  text: compare.text,
+  head: [compare.feature, ...plans.map((p) => t.plans[p.id].name)],
+  rows: [
+    [compare.monthly, ...plans.map((p) => price(p.price.monthly))],
+    [compare.yearly, ...plans.map((p) => price(p.price.yearly))],
+    [compare.servers, ...plans.map((p) => String(p.servers))],
+    [compare.users, ...plans.map((p) => String(p.users))],
+    [compare.support, ...plans.map((p) => t.plans[p.id].support)],
+  ],
+  mark: plans.indexOf(plan) + 1,
+};
+---
+
+<Topic section="pricing" id={plan.id} title={name} {...t.topics.plans[plan.id]} {table} more={t.topics.otherPlans}>
+  <p slot="price" class="price" data-testid="topic-price">{t.topics.price(price(plan.price.monthly), price(plan.price.yearly))}</p>
+  <Fragment slot="actions">
+    <a class="button primary" href={`${link('/signup/')}?plan=${plan.id}&billing=monthly`} data-testid="topic-signup">{t.pricing.choose(name)}</a>
+    <a class="button outline" href={link('/login/')} data-testid="topic-demo">{t.topics.demo}</a>
+  </Fragment>
+  <Racks slot="picture" servers={plan.servers} />
+</Topic>
+
+<style>
+  .price {
+    margin-top: 20px;
+    font-size: 1.375rem;
+    font-weight: 650;
+  }
+</style>

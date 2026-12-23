@@ -33,10 +33,10 @@ export const nav: NavItem[] = [
     label: t.nav.services,
     href: link('/#services'),
     menu: [
-      { id: 'servers', label: lead.title, hint: t.nav.hints.servers, icon: icons.servers, href: link('/#service-servers') },
-      { id: 'usage', label: items.usage.title, hint: t.nav.hints.usage, icon: icons.usage, href: link('/#service-usage') },
-      { id: 'invoices', label: items.invoices.title, hint: t.nav.hints.invoices, icon: icons.invoices, href: link('/#service-invoices') },
-      { id: 'team', label: items.team.title, hint: t.nav.hints.team, icon: icons.users, href: link('/#service-team') },
+      { id: 'servers', label: lead.title, hint: t.nav.hints.servers, icon: icons.servers, href: link('/services/servers/') },
+      { id: 'usage', label: items.usage.title, hint: t.nav.hints.usage, icon: icons.usage, href: link('/services/usage/') },
+      { id: 'invoices', label: items.invoices.title, hint: t.nav.hints.invoices, icon: icons.invoices, href: link('/services/invoices/') },
+      { id: 'team', label: items.team.title, hint: t.nav.hints.team, icon: icons.users, href: link('/services/team/') },
     ],
   },
   {
@@ -48,12 +48,16 @@ export const nav: NavItem[] = [
       label: t.plans[plan.id].name,
       hint: t.nav.hints.plan(plan.servers, t.format.price(plan.price.monthly)),
       icon: icons.plan,
-      href: link(`/#plan-${plan.id}`),
+      href: link(`/pricing/${plan.id}/`),
     })),
   },
   { id: 'questions', label: t.nav.questions, href: link('/#questions') },
   { id: 'contact', label: t.nav.contact, href: link('/#contact') },
 ];
+
+/** Entries of one header menu, without the page that is open. */
+export const others = (section: string, open: string) =>
+  nav.find((item) => item.id === section)!.menu!.filter((entry) => entry.id !== open);
 
 export const footer = [
   { title: t.footer.product, links: nav },

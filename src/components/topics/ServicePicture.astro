@@ -1,0 +1,228 @@
+---
+// Example from the panel in the introduction of a service page.
+import { t } from '../../locales';
+
+interface Props {
+  id: keyof typeof t.topics.services;
+}
+
+const { id } = Astro.props;
+const { usage, invoices, team } = t.topics.services;
+
+const servers = [
+  { name: 'web-01', region: t.regions.warsaw, status: 'running' as const },
+  { name: 'api-01', region: t.regions.frankfurt, status: 'running' as const },
+  { name: 'web-03', region: t.regions.dublin, status: 'starting' as const },
+  { name: 'staging', region: t.regions.virginia, status: 'stopped' as const },
+];
+
+const load = [38, 42, 35, 48, 44, 82, 31];
+
+const x = (day: number) => 82 + day * 57;
+const y = (value: number) => 220 - value * 1.9;
+const line = load.map((value, day) => `${x(day)} ${y(value)}`).join('L');
+
+const people = [
+  { name: 'Alex Morgan', role: t.roles.admin, status: 'owner' as const },
+  { name: 'Sam Rivera', role: t.roles.developer, status: 'active' as const },
+  { name: 'Kim Novak', role: t.roles.viewer, status: 'invited' as const },
+];
+const initials = (name: string) => name.split(' ').map((part) => part[0]).join('');
+---
+
+{id === 'servers' && (
+  <div class="pane glass dark">
+    <p class="caption">{t.topics.example}</p>
+    <ul>
+      {servers.map((server) => (
+        <li><div><b>{server.name}</b><span>{server.region}</span></div><span class={`status ${server.status}`}>{t.status[server.status]}</span></li>
+      ))}
+    </ul>
+  </div>
+)}
+
+{id === 'usage' && (
+  <div class="pane glass dark">
+    <p class="caption">{usage.chart}</p>
+    <svg viewBox="0 0 460 260" role="img" aria-label={usage.chartLabel}>
+      {[0, 50, 100].map((value) => (
+        <>
+          <path class="rule" d={`M52 ${y(value)}H456`}></path>
+          <text x="44" y={y(value) + 5} text-anchor="end">{t.format.percent(value)}</text>
+        </>
+      ))}
+      <path class="area" d={`M${x(0)} 220L${line}V220Z`}></path>
+      <path class="line" d={`M${line}`}></path>
+      {load.map((value, i) => (
+        <>
+          <circle cx={x(i)} cy={y(value)} r="5"></circle>
+          <text x={x(i)} y="246" text-anchor="middle">{usage.days[i]}</text>
+          {value === Math.max(...load) && <text class="top" x={x(i)} y={y(value) - 14} text-anchor="middle">{t.format.percent(value)}</text>}
+        </>
+      ))}
+    </svg>
+  </div>
+)}
+
+{id === 'invoices' && (
+  <div class="paper">
+    <p class="caption">{t.topics.example}</p>
+    <div class="line"><b>{invoices.paper.number}</b><span class="stamp">{t.status.paid}</span></div>
+    <p>{invoices.paper.item}</p>
+    <p>{invoices.paper.servers}</p>
+    <p>{invoices.paper.users}</p>
+    <div class="line total"><span>{invoices.paper.total}</span><b>{t.format.money(49)}</b></div>
+  </div>
+)}
+
+{id === 'team' && (
+  <div class="pane glass dark">
+    <p class="caption">{team.list}</p>
+    <ul>
+      {people.map((person) => (
+        <li>
+          <i aria-hidden="true">{initials(person.name)}</i>
+          <div><b>{person.name}</b><span>{person.role}</span></div>
+          <span class={`status ${person.status}`}>{t.status[person.status]}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
+
+<style>
+  .pane,
+  .paper {
+    padding: clamp(20px, 2.6vw, 32px);
+    border-radius: var(--round);
+  }
+
+  .caption {
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-block: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  li:last-child {
+    padding-bottom: 0;
+  }
+
+  li div {
+    flex: 1;
+  }
+
+  li b,
+  li div span {
+    display: block;
+  }
+
+  li b {
+    font-size: 1.1875rem;
+  }
+
+  li div span {
+    color: var(--muted);
+  }
+
+  i {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--action);
+    color: var(--on-action);
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  li:nth-child(2) i {
+    background: #ffa26e;
+  }
+
+  li:nth-child(3) i {
+    background: #f3f6f7;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+  }
+
+  .rule {
+    stroke: #ffffff2b;
+  }
+
+  .line {
+    fill: none;
+    stroke: var(--action);
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+
+  .area {
+    fill: #66e3d026;
+  }
+
+  circle {
+    fill: var(--action);
+  }
+
+  text {
+    fill: var(--muted);
+    font-size: 15px;
+  }
+
+  .top {
+    fill: var(--ink);
+    font-weight: 700;
+  }
+
+  /* A sheet of paper, the only light surface on the page. */
+  .paper {
+    width: min(400px, 100%);
+    margin-inline: auto;
+    border-radius: 14px;
+    background: #f3f6f7;
+    color: #15181b;
+    box-shadow: 0 28px 48px -16px #000000b3;
+    transform: rotate(-2deg);
+  }
+
+  .line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    font-size: 1.375rem;
+  }
+
+  .paper p:not(.caption) {
+    padding-block: 10px;
+    border-top: 1px solid #15181b2e;
+  }
+
+  .total {
+    margin: 10px 0 0;
+    padding-top: 16px;
+    border-top: 3px solid #15181b;
+  }
+
+  .stamp {
+    padding: 2px 14px;
+    border: 2px solid #0b5a50;
+    border-radius: 8px;
+    color: #0b5a50;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    transform: rotate(5deg);
+  }
+</style>

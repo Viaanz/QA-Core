@@ -1,0 +1,76 @@
+---
+// Server racks with one lit unit for every server in the plan.
+import { t } from '../../locales';
+
+interface Props {
+  servers: number;
+}
+
+const { servers } = Astro.props;
+const SLOTS = 10;
+const racks = Array.from({ length: Math.ceil(servers / SLOTS) }, (_, rack) =>
+  Array.from({ length: SLOTS }, (_, slot) => rack * SLOTS + (SLOTS - slot) <= servers));
+const width = racks.length * 150 + 10;
+---
+
+<svg viewBox={`0 0 ${width} 330`} class:list={{ single: racks.length === 1 }} role="img" aria-label={t.topics.rack(servers)}>
+  {racks.map((slots, rack) => (
+    <g transform={`translate(${10 + rack * 150} 4)`}>
+      <rect class="frame" width="140" height="322" rx="14"></rect>
+      {slots.map((full, slot) => (
+        <g transform={`translate(12 ${14 + slot * 30})`}>
+          <rect class={full ? 'full' : 'empty'} width="116" height="22" rx="5"></rect>
+          {full && (
+            <>
+              <circle class="cool" cx="102" cy="11" r="4"></circle>
+              <circle class={(rack + slot) % 3 ? 'cool' : 'warm'} cx="88" cy="11" r="4"></circle>
+              <path d="M12 11h40"></path>
+            </>
+          )}
+        </g>
+      ))}
+    </g>
+  ))}
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+  }
+
+  .single {
+    width: min(250px, 70%);
+    margin-inline: auto;
+  }
+
+  .frame {
+    fill: #22292d;
+    stroke: #6d8489;
+    stroke-width: 2;
+  }
+
+  .full {
+    fill: #486064;
+  }
+
+  .empty {
+    fill: none;
+    stroke: #50636a;
+    stroke-dasharray: 5 5;
+  }
+
+  path {
+    stroke: #9bb0b3;
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+
+  .cool {
+    fill: var(--action);
+  }
+
+  .warm {
+    fill: #ffd98a;
+  }
+</style>
