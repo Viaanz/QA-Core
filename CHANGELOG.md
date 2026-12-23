@@ -1,5 +1,19 @@
 # Changelog
 
+## Merge pull request #8 from Viaanz/feature/field-examples
+
+2026-12-24 00:59 · Vianz · [`5020291`](https://github.com/Viaanz/QA-Core/commit/5020291268ab278e2f07d5b1bc208880b6a7f627)
+
+Show examples in the newsletter and contact fields
+
+**Files:**
+
+- modified: `src/components/forms/Field.astro`
+- modified: `src/components/layout/Newsletter.astro`
+- modified: `src/components/sections/Contact.astro`
+- modified: `src/locales/en.ts`
+- modified: `src/styles/forms.css`
+
 ## Merge pull request #7 from Viaanz/feature/topic-pages
 
 2026-12-24 00:51 · Vianz · [`e7e87b7`](https://github.com/Viaanz/QA-Core/commit/e7e87b7dd3c3d463c7d49b2903a928c8ce88dd45)
