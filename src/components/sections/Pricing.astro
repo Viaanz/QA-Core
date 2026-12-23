@@ -13,36 +13,36 @@ import { t } from '../../locales';
         <label><input type="radio" name="billing" value="monthly" checked data-testid="billing-monthly" /><span>{t.pricing.monthly}</span></label>
         <label><input type="radio" name="billing" value="yearly" data-testid="billing-yearly" /><span>{t.pricing.yearly}</span></label>
       </fieldset>
-      <div class="arrows">
-        <button type="button" aria-label={t.pricing.previous} data-step="-1" data-testid="plans-previous">
-          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m14 6-6 6 6 6"></path></svg>
-        </button>
-        <button type="button" aria-label={t.pricing.next} data-step="1" data-testid="plans-next">
-          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m10 6 6 6-6 6"></path></svg>
-        </button>
-      </div>
     </div>
-    <ul class="plans" tabindex="0" aria-label={t.pricing.title} data-testid="plans">
-      {plans.map((plan) => (
-        <li id={`plan-${plan.id}`} data-testid={`plan-${plan.id}`}>
-          <h3>{t.plans[plan.id].name}</h3>
-          <p>{t.plans[plan.id].text}</p>
-          <p class="price">
-            <b data-monthly={plan.price.monthly} data-yearly={plan.price.yearly} data-testid={`price-${plan.id}`}>{t.format.price(plan.price.monthly)}</b>
-            <span class="period">{t.pricing.per.monthly}</span>
-          </p>
-          <ul>
-            <li>{t.pricing.servers(plan.servers)}</li>
-            <li>{t.pricing.users(plan.users)}</li>
-            <li>{t.plans[plan.id].support}</li>
-          </ul>
-          <a
-            class="button"
-            href={`${link('/signup/')}?plan=${plan.id}&billing=monthly`}
-            data-testid={`choose-${plan.id}`}>{t.pricing.choose(t.plans[plan.id].name)}</a>
-        </li>
-      ))}
-    </ul>
+    <div class="row">
+      <button type="button" class="previous" aria-label={t.pricing.previous} data-step="-1" data-testid="plans-previous">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m14 6-6 6 6 6"></path></svg>
+      </button>
+      <ul class="plans" tabindex="0" aria-label={t.pricing.title} data-testid="plans">
+        {plans.map((plan) => (
+          <li id={`plan-${plan.id}`} data-testid={`plan-${plan.id}`}>
+            <h3>{t.plans[plan.id].name}</h3>
+            <p>{t.plans[plan.id].text}</p>
+            <p class="price">
+              <b data-monthly={plan.price.monthly} data-yearly={plan.price.yearly} data-testid={`price-${plan.id}`}>{t.format.price(plan.price.monthly)}</b>
+              <span class="period">{t.pricing.per.monthly}</span>
+            </p>
+            <ul>
+              <li>{t.pricing.servers(plan.servers)}</li>
+              <li>{t.pricing.users(plan.users)}</li>
+              <li>{t.plans[plan.id].support}</li>
+            </ul>
+            <a
+              class="button"
+              href={`${link('/signup/')}?plan=${plan.id}&billing=monthly`}
+              data-testid={`choose-${plan.id}`}>{t.pricing.choose(t.plans[plan.id].name)}</a>
+          </li>
+        ))}
+      </ul>
+      <button type="button" class="next" aria-label={t.pricing.next} data-step="1" data-testid="plans-next">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m10 6 6 6-6 6"></path></svg>
+      </button>
+    </div>
   </div>
 </section>
 
@@ -72,16 +72,23 @@ import { t } from '../../locales';
 
   // The arrows move the row by one plan and switch off at its ends.
   const plans = section.querySelector<HTMLElement>('.plans')!;
-  const arrows = section.querySelectorAll<HTMLButtonElement>('.arrows button');
+  const arrows = section.querySelectorAll<HTMLButtonElement>('.row > button');
+
+  let pressed: HTMLButtonElement | undefined;
 
   function updateArrows() {
     const end = plans.scrollWidth - plans.clientWidth;
     arrows[0].disabled = plans.scrollLeft < 2;
     arrows[1].disabled = plans.scrollLeft > end - 2;
+    // An arrow that disappears hands the focus to the other one.
+    if (document.activeElement === pressed && pressed?.disabled) {
+      [...arrows].find((arrow) => !arrow.disabled)?.focus();
+    }
   }
 
   for (const arrow of arrows) {
     arrow.addEventListener('click', () => {
+      pressed = arrow;
       const [first, second] = plans.children as HTMLCollectionOf<HTMLElement>;
       plans.scrollBy({ left: (second.offsetLeft - first.offsetLeft) * Number(arrow.dataset.step) });
     });
@@ -99,32 +106,48 @@ import { t } from '../../locales';
     gap: 16px 40px;
   }
 
-  h2 {
-    margin-right: auto;
+  /* Holds the row of plans and the arrows on its two sides. */
+  .row {
+    --room: clamp(20px, 5vw, 64px);
+    position: relative;
+    margin: clamp(8px, 2vw, 28px) calc(-1 * var(--room)) 0;
   }
 
-  .arrows {
-    display: flex;
-    gap: 8px;
-  }
-
-  .arrows button {
+  .row > button {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
     display: grid;
     place-items: center;
-    width: 54px;
-    height: 54px;
+    width: 52px;
+    height: 52px;
+    margin-top: -26px;
     padding: 0;
-    border: 0;
+    border: 1px solid var(--field);
     border-radius: 50%;
-    background: var(--tint);
+    background: var(--blue);
     color: var(--ink);
+    box-shadow: 0 6px 18px #060b18a6;
   }
 
-  .arrows button:hover:enabled {
+  .previous {
+    left: 6px;
+  }
+
+  .next {
+    right: 6px;
+  }
+
+  .row > button:hover {
     background: #35549c;
   }
 
-  .arrows path {
+  /* Nothing more on this side. */
+  .row > button:disabled {
+    visibility: hidden;
+  }
+
+  .row > button path {
     fill: none;
     stroke: currentColor;
     stroke-width: 2.5;
@@ -189,29 +212,26 @@ import { t } from '../../locales';
     outline-offset: 3px;
   }
 
-  .wrap > ul {
+  .plans {
     /* The padding leaves room for the plan that grows under the pointer. The row fades out there. */
-    --room: clamp(20px, 5vw, 64px);
     --fade: calc(var(--room) - 14px);
     display: grid;
     grid-auto-columns: min(480px, 86%);
     grid-auto-flow: column;
     gap: 24px;
-    margin: clamp(8px, 2vw, 28px) calc(-1 * var(--room)) 0;
     padding: 20px var(--room);
     mask: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
     overflow-x: auto;
     scroll-padding-inline: var(--room);
     scroll-snap-type: x mandatory;
-    scrollbar-color: var(--field) transparent;
-    scrollbar-width: thin;
+    scrollbar-width: none;
   }
 
-  .wrap > ul:focus-visible {
+  .plans:focus-visible {
     outline-offset: -4px;
   }
 
-  .wrap > ul > li {
+  .plans > li {
     display: flex;
     flex-direction: column;
     padding: clamp(24px, 3vw, 40px);
@@ -221,7 +241,7 @@ import { t } from '../../locales';
   }
 
   /* The plan chosen in the header menu. */
-  .wrap > ul > li:target {
+  .plans > li:target {
     outline: 3px solid var(--action);
   }
 
@@ -269,37 +289,37 @@ import { t } from '../../locales';
   }
 
   /* The plan under the pointer or with keyboard focus stands out. Otherwise the middle one does. */
-  .wrap > ul > li:hover,
-  .wrap > ul > li:has(:focus-visible),
-  .wrap > ul:not(:has(> li:hover, :focus-visible)) > li:nth-child(2) {
+  .plans > li:hover,
+  .plans > li:has(:focus-visible),
+  .plans:not(:has(> li:hover, :focus-visible)) > li:nth-child(2) {
     background: #35549c;
   }
 
-  .wrap > ul > li:hover > a,
-  .wrap > ul > li:has(:focus-visible) > a,
-  .wrap > ul:not(:has(> li:hover, :focus-visible)) > li:nth-child(2) > a {
+  .plans > li:hover > a,
+  .plans > li:has(:focus-visible) > a,
+  .plans:not(:has(> li:hover, :focus-visible)) > li:nth-child(2) > a {
     border-color: transparent;
     background: var(--action);
     color: var(--on-action);
   }
 
-  .wrap > ul > li:hover,
-  .wrap > ul > li:has(:focus-visible) {
+  .plans > li:hover,
+  .plans > li:has(:focus-visible) {
     transform: scale(1.04);
   }
 
   /* The button itself turns the colour of the moon. */
-  .wrap > ul > li:hover > a:hover {
+  .plans > li:hover > a:hover {
     background: #f6d3b0;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .wrap > ul {
+    .plans {
       scroll-behavior: smooth;
     }
 
-    .wrap > ul > li,
-    .wrap > ul > li > a {
+    .plans > li,
+    .plans > li > a {
       transition: background-color 0.18s, border-color 0.18s, color 0.18s, transform 0.18s;
     }
   }
@@ -311,7 +331,7 @@ import { t } from '../../locales';
     }
 
     /* A finger moves the row there. */
-    .arrows {
+    .row > button {
       display: none;
     }
   }

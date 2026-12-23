@@ -87,7 +87,10 @@ export default {
     title: 'What you run on QA-Core',
     lead: {
       title: 'Servers',
-      text: 'Choose a region and a size, and the server starts in seconds. Stop it when you do not need it and start it again later with the same name and settings.',
+      heading: 'All your servers on one list',
+      text: 'After you sign in, the panel shows where each server stands, how big it is and whether it is running. Start, stop or delete any of them from there.',
+      caption: 'Example from the panel',
+      demo: 'Try it on the demo account',
       sample: 'Sample server list',
     },
     items: {
