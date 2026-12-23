@@ -28,7 +28,7 @@ const [first, second] = siteName.split('-');
   </div>
 </footer>
 <a class="up glass dark" href="#top" aria-label={t.footer.top} data-testid="back-to-top">
-  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
 </a>
 <Testimonials />
 
@@ -59,18 +59,26 @@ const [first, second] = siteName.split('-');
     font-size: 0.9375rem;
   }
 
-  /* Stays in the lower right corner, in the margin beside the content. */
+  /* Stays near the lower right corner, with room on both sides. */
   .up {
     position: fixed;
-    bottom: 20px;
-    right: 8px;
+    right: clamp(16px, 2.5vw, 44px);
+    bottom: clamp(20px, 2.5vw, 44px);
     z-index: 5;
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     color: var(--action);
+  }
+
+  /* On phones it stays small, so it hides less text. */
+  @media (max-width: 620px) {
+    .up {
+      width: 48px;
+      height: 48px;
+    }
   }
 
   .up:hover {
