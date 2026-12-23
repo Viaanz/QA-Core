@@ -14,12 +14,13 @@ import { t } from '../../locales';
       <p class="result" role="status" data-testid="newsletter-result"></p>
     </form>
   </div>
-  <svg viewBox="0 0 520 220" aria-hidden="true">
-    <circle cx="392" cy="86" r="62" fill="#f3d3b4"></circle>
-    <Cloud x={430} y={158} scale={0.42} fill="#33497f" rim="#6f89c6" />
-    <Cloud x={300} y={190} scale={0.36} fill="#283d70" rim="#4d67a4" />
-    <path class="trail" d="M20 176c70 26 118-8 100-34s-52 6-26 26 82-24 118-52"></path>
-    <g transform="translate(212 60)">
+  <svg viewBox="0 0 640 320" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <circle cx="462" cy="122" r="76" fill="#f3d3b4"></circle>
+    <Cloud x={520} y={225} scale={0.62} fill="#5a70b4" rim="#8fa3dc" />
+    <Cloud x={350} y={322} scale={0.6} fill="#4964ac" rim="#7389cb" />
+    <Cloud x={560} y={336} scale={0.66} fill="#7f92cf" rim="#aebce8" />
+    <path class="trail" d="M176 236c62 22 92-18 74-38s-48 4-20 24 66-14 74-52"></path>
+    <g transform="translate(270 88)">
       <path fill="#e6ecfa" d="M0 30 84 0 50 62 35 41Z"></path>
       <path fill="#9fb3de" d="M35 41 84 0 32 58Z"></path>
       <path fill="#c9d6f2" d="M0 30 84 0 35 41Z"></path>
@@ -46,14 +47,20 @@ import { t } from '../../locales';
 </script>
 
 <style>
+  /* A card with the evening sky. The picture fills its right side. */
   section {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 24px clamp(24px, 5vw, 72px);
+    position: relative;
     margin-block: clamp(28px, 4vw, 48px);
-    padding-top: clamp(28px, 4vw, 48px);
-    border-top: 1px solid var(--line);
+    padding: clamp(28px, 5vw, 56px) clamp(20px, 5vw, 56px);
+    border-radius: var(--round);
+    background: linear-gradient(115deg, #22366b, #35549c 60%, #6a78b8);
+    overflow: hidden;
+  }
+
+  section > div {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
   }
 
   h2 {
@@ -62,7 +69,6 @@ import { t } from '../../locales';
 
   h2 + p {
     margin-top: 10px;
-    color: var(--muted);
   }
 
   form {
@@ -73,10 +79,12 @@ import { t } from '../../locales';
   }
 
   svg {
-    display: block;
-    width: 100%;
-    max-width: 480px;
-    justify-self: end;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    /* The rest of the card belongs to the form. */
+    width: min(640px, 100% - 600px);
+    height: 100%;
   }
 
   .trail {
@@ -107,13 +115,23 @@ import { t } from '../../locales';
     margin-top: 10px;
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 1180px) {
     section {
-      grid-template-columns: minmax(0, 1fr);
+      background: linear-gradient(115deg, #22366b, #35549c);
     }
 
     svg {
       display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    form {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .button {
+      margin-top: 14px;
     }
   }
 </style>
