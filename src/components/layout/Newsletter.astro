@@ -7,7 +7,7 @@ import { t } from '../../locales';
   <h2 id="newsletter-title">{t.newsletter.title}</h2>
   <p>{t.newsletter.text}</p>
   <form id="newsletter" novalidate data-testid="newsletter-form">
-    <Field id="newsletter-email" name="email" label={t.form.email} type="email" autocomplete="email" />
+    <Field id="newsletter-email" name="email" label={t.form.email} type="email" autocomplete="email" placeholder={t.form.emailExample} />
     <button class="button primary" data-testid="newsletter-submit">{t.newsletter.submit}</button>
     <p class="result" role="status" data-testid="newsletter-result"></p>
   </form>

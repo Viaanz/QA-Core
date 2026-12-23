@@ -8,12 +8,14 @@ interface Props {
   label: string;
   type?: HTMLAttributes<'input'>['type'];
   autocomplete?: string;
+  /** Faint example shown while the field is empty. */
+  placeholder?: string;
   hint?: string;
   options?: { value: string; label: string }[] | string[];
   rows?: number;
 }
 
-const { id, name, label, type = 'text', autocomplete, hint, options, rows } = Astro.props;
+const { id, name, label, type = 'text', autocomplete, placeholder, hint, options, rows } = Astro.props;
 const describedBy = [hint && `${id}-hint`, `${id}-error`].filter(Boolean).join(' ');
 const shared = { id, name, 'aria-describedby': describedBy, 'data-testid': id };
 ---
@@ -29,9 +31,9 @@ const shared = { id, name, 'aria-describedby': describedBy, 'data-testid': id };
       )}
     </select>
   ) : rows ? (
-    <textarea {...shared} rows={rows}></textarea>
+    <textarea {...shared} rows={rows} placeholder={placeholder}></textarea>
   ) : (
-    <input {...shared} type={type} autocomplete={autocomplete} />
+    <input {...shared} type={type} autocomplete={autocomplete} placeholder={placeholder} />
   )}
   {hint && <p class="hint" id={`${id}-hint`}>{hint}</p>}
   <p class="error" id={`${id}-error`} data-testid={`${id}-error`}></p>
