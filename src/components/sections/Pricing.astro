@@ -167,11 +167,6 @@ import { t } from '../../locales';
     color: inherit;
   }
 
-  a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
   /* The plan under the pointer or with keyboard focus stands out. Otherwise the middle one does. */
   .wrap > ul > li:hover,
   .wrap > ul > li:has(:focus-visible),
@@ -185,6 +180,11 @@ import { t } from '../../locales';
     border-color: transparent;
     background: var(--action);
     color: var(--on-action);
+  }
+
+  /* The button itself turns the colour of the moon. */
+  .wrap > ul > li:hover > a:hover {
+    background: #f6d3b0;
   }
 
   @media (prefers-reduced-motion: no-preference) {
