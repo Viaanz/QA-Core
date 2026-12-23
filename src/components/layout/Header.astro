@@ -148,8 +148,10 @@ import { t } from '../../locales';
     box-shadow: 0 6px 22px #060b18a6;
   }
 
+  /* Wider than the page content: the logo and the account buttons go to the edges. */
   .bar {
     position: relative;
+    width: calc(100% - 2 * clamp(20px, 2.5vw, 48px));
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -158,10 +160,21 @@ import { t } from '../../locales';
     padding-block: 10px;
   }
 
+  nav {
+    flex: 1;
+  }
+
   .items {
     display: flex;
     align-items: center;
     gap: 28px;
+  }
+
+  /* The links stand in the middle, the account buttons on the right. */
+  .items > :first-child,
+  li:not(.guest) + .guest,
+  .guest + .member {
+    margin-left: auto;
   }
 
   .items .button {
@@ -220,8 +233,9 @@ import { t } from '../../locales';
     display: none;
     position: absolute;
     top: calc(100% + 8px);
-    left: 0;
-    width: 100%;
+    left: 50%;
+    width: min(1240px, 100%);
+    transform: translateX(-50%);
     padding: 20px;
     border: 1px solid var(--line);
     border-radius: var(--round);
@@ -356,9 +370,8 @@ import { t } from '../../locales';
       min-height: 50px;
     }
 
-    .guest + .guest,
-    .member + .member {
-      margin-left: 0;
+    .items > li {
+      margin-left: 0 !important;
     }
 
     .items > li + li:not(.member, .guest) {
@@ -368,6 +381,8 @@ import { t } from '../../locales';
     /* Inside the phone menu the entries unfold in place, under their category. */
     .menu {
       position: static;
+      width: auto;
+      transform: none;
       margin-bottom: 12px;
       padding: 0;
       border: 0;
@@ -406,6 +421,7 @@ import { t } from '../../locales';
     .menu {
       display: block;
       position: static;
+      transform: none;
     }
 
     .categories {
