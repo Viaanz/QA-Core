@@ -16,8 +16,8 @@ textarea {
   min-height: 48px;
   padding: 10px 14px;
   border: 1px solid var(--field);
-  border-radius: 6px;
-  background: var(--bg);
+  border-radius: 14px;
+  background: var(--night);
   color: var(--ink);
   font: inherit;
 }

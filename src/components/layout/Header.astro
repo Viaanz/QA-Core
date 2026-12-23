@@ -5,7 +5,7 @@ import { link } from '../../lib/link';
 import { t } from '../../locales';
 ---
 
-<header class="blue">
+<header>
   <div class="wrap bar">
     <Logo />
     <button type="button" aria-expanded="false" aria-controls="site-nav">{t.header.menu}</button>
@@ -13,8 +13,8 @@ import { t } from '../../locales';
       <ul>
         {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
         <li class="guest"><a href={link('/login/')} data-testid="nav-login">{t.header.signIn}</a></li>
-        <li class="guest"><a class="button solid" href={link('/signup/')} data-testid="nav-signup">{t.header.signUp}</a></li>
-        <li class="member" hidden><a class="button solid" href={link('/panel/')} data-testid="nav-panel">{t.header.panel}</a></li>
+        <li class="guest"><a class="button primary" href={link('/signup/')} data-testid="nav-signup">{t.header.signUp}</a></li>
+        <li class="member" hidden><a class="button primary" href={link('/panel/')} data-testid="nav-panel">{t.header.panel}</a></li>
       </ul>
     </nav>
   </div>
@@ -53,6 +53,7 @@ import { t } from '../../locales';
     position: sticky;
     top: 0;
     z-index: 10;
+    background: var(--sky-top);
   }
 
   .bar {
@@ -61,6 +62,7 @@ import { t } from '../../locales';
     align-items: center;
     justify-content: space-between;
     min-height: 72px;
+    padding-block: 10px;
   }
 
   ul {
@@ -73,7 +75,7 @@ import { t } from '../../locales';
     display: flex;
     align-items: center;
     min-height: 44px;
-    color: #fff;
+    color: var(--ink);
     font-weight: 550;
     text-decoration: none;
   }
@@ -87,10 +89,10 @@ import { t } from '../../locales';
     display: none;
     min-height: 44px;
     padding: 8px 16px;
-    border: 2px solid #fff;
-    border-radius: 6px;
+    border: 2px solid var(--field);
+    border-radius: 99px;
     background: none;
-    color: #fff;
+    color: var(--ink);
     font: inherit;
     font-weight: 650;
     cursor: pointer;
@@ -117,7 +119,7 @@ import { t } from '../../locales';
 
     nav a:not(.button) {
       min-height: 48px;
-      border-top: 1px solid #ffffff4d;
+      border-top: 1px solid var(--line);
     }
 
     .button {

@@ -1,6 +1,7 @@
 ---
 // Document shell shared by every page.
-import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/figtree/wght.css';
+import '@fontsource-variable/outfit/wght.css';
 import '../styles/global.css';
 import { siteName } from '../data/site';
 import { link } from '../lib/link';
@@ -23,7 +24,7 @@ const title = Astro.props.title ? `${Astro.props.title} | ${siteName}` : t.site.
     <meta property="og:title" content={title} />
     <meta property="og:description" content={t.site.description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#1d2bd8" />
+    <meta name="theme-color" content="#1a2b55" />
     <link rel="icon" type="image/svg+xml" href={link('/favicon.svg')} />
   </head>
   <body>

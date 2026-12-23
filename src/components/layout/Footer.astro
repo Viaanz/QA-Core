@@ -25,8 +25,8 @@ import { t } from '../../locales';
 <style>
   footer {
     padding-block: clamp(40px, 5vw, 72px) 28px;
-    background: #0d0e18;
-    color: #fff;
+    background: var(--night);
+    color: var(--ink);
   }
 
   .wrap {
@@ -38,13 +38,12 @@ import { t } from '../../locales';
   .about p {
     max-width: 26em;
     margin-top: 12px;
-    color: #b0b2c2;
+    color: var(--muted);
   }
 
   h2 {
     margin-block: 10px 8px;
     font-size: 1.0625rem;
-    font-stretch: 100%;
     letter-spacing: 0;
   }
 
@@ -52,12 +51,12 @@ import { t } from '../../locales';
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: #dadbe6;
+    color: var(--ink);
     text-decoration: none;
   }
 
   nav a:hover {
-    color: #fff;
+    color: var(--ink);
     text-decoration: underline;
     text-underline-offset: 4px;
   }
@@ -65,8 +64,8 @@ import { t } from '../../locales';
   .legal {
     grid-column: 1 / -1;
     padding-top: 20px;
-    border-top: 1px solid #333649;
-    color: #b0b2c2;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
     font-size: 0.9375rem;
   }
 

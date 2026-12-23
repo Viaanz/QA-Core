@@ -22,9 +22,9 @@
   display: flex;
   align-items: center;
   min-height: 48px;
-  padding-inline: 14px;
-  border-radius: 6px;
-  color: #fff;
+  padding-inline: 18px;
+  border-radius: 99px;
+  color: var(--ink);
   font-weight: 600;
   text-decoration: none;
 }
@@ -34,8 +34,8 @@
 }
 
 .panel aside nav a[aria-current] {
-  background: #fff;
-  color: var(--blue);
+  background: var(--action);
+  color: var(--on-action);
 }
 
 .account p {
@@ -58,7 +58,6 @@
 
 .panel h2 {
   font-size: 1.35rem;
-  font-stretch: 100%;
   letter-spacing: 0;
 }
 
@@ -99,7 +98,7 @@
 
 .empty {
   padding: 40px 24px;
-  border-radius: 10px;
+  border-radius: var(--round);
   background: var(--tint);
   text-align: center;
 }
@@ -112,7 +111,7 @@ table {
 
 th {
   padding: 12px 12px 12px 0;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 2px solid var(--field);
   text-align: left;
 }
 
@@ -135,7 +134,7 @@ td b {
   min-height: 44px;
   padding: 6px 14px;
   border: 1px solid var(--field);
-  border-radius: 6px;
+  border-radius: 99px;
   background: none;
   font-weight: 600;
 }
@@ -157,13 +156,13 @@ dialog {
   width: min(500px, 100% - 32px);
   padding: clamp(22px, 4vw, 36px);
   border: 0;
-  border-radius: 12px;
-  background: var(--bg);
+  border-radius: var(--round);
+  background: var(--tint);
   color: var(--ink);
 }
 
 dialog::backdrop {
-  background: #0d0e18b3;
+  background: #080e1dcc;
 }
 
 dialog h2 {
@@ -184,9 +183,9 @@ dialog h2 {
   z-index: 30;
   max-width: calc(100vw - 40px);
   padding: 14px 20px;
-  border-radius: 8px;
-  background: var(--ink);
-  color: var(--bg);
+  border-radius: 99px;
+  background: var(--action);
+  color: var(--on-action);
   font-weight: 600;
   visibility: hidden;
 }

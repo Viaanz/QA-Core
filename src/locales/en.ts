@@ -60,7 +60,7 @@ export default {
     text: 'Pick a plan, name your server and start it. One panel shows what is running, how much it uses and what it costs.',
     signUp: 'Create an account',
     demo: 'Try the demo panel',
-    picture: 'Six server racks in a server room, one server highlighted',
+    picture: 'Six server racks standing in a cloud in front of the moon',
   },
 
   services: {

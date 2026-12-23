@@ -19,15 +19,15 @@ const { title, text } = Astro.props;
 <style>
   section {
     padding: clamp(32px, 6vw, 80px) 16px;
-    background: var(--tint);
+    background: linear-gradient(var(--sky-top), var(--bg));
   }
 
   .card {
     width: min(520px, 100%);
     margin-inline: auto;
     padding: clamp(24px, 5vw, 48px);
-    border-radius: 12px;
-    background: var(--bg);
+    border-radius: var(--round);
+    background: var(--tint);
   }
 
   h1 {

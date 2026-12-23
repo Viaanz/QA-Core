@@ -1,18 +1,25 @@
 @import './forms.css';
 
 :root {
-  color-scheme: light dark;
-  --bg: light-dark(#ffffff, #0d0e18);
-  --ink: light-dark(#14110f, #f3f3f7);
-  --muted: light-dark(#55565f, #b0b2c2);
-  --line: light-dark(#d5d6dd, #333649);
-  --tint: light-dark(#eceefb, #1a1d38);
-  --field: light-dark(#85879a, #7d809a);
-  --link: light-dark(#1d2bd8, #a3adff);
-  --blue: #1d2bd8;
-  --blue-deep: #141e9e;
-  --red: #ff5a36;
-  --red-ink: light-dark(#c22c0c, #ff8a6e);
+  /* One evening palette for every visitor. No pure white surfaces. */
+  color-scheme: dark;
+  --bg: #16233f;
+  --tint: #1f3056;
+  --night: #0e1830;
+  --ink: #e6ecfa;
+  --muted: #afbcd9;
+  --line: #36476f;
+  --field: #7c8db5;
+  --link: #93bdff;
+  --action: #93bdff;
+  --action-hover: #b3d0ff;
+  --on-action: #101a31;
+  --blue: #263d73;
+  --blue-deep: #1b2c56;
+  --red: #ff9270;
+  --red-ink: #ffa78b;
+  --sky-top: #1a2b55;
+  --round: 24px;
 }
 
 * {
@@ -30,7 +37,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 400 1.0625rem/1.55 'Archivo Variable', Arial, sans-serif;
+  font: 400 1.0625rem/1.6 'Figtree Variable', Arial, sans-serif;
   overflow-x: clip;
 }
 
@@ -52,11 +59,16 @@ ol {
 }
 
 h1,
+h2,
+h3 {
+  font-family: 'Outfit Variable', Arial, sans-serif;
+  font-weight: 600;
+}
+
+h1,
 h2 {
-  font-stretch: 112%;
-  font-weight: 750;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
@@ -93,7 +105,7 @@ main:focus {
 
 .blue {
   background: var(--blue);
-  color: #fff;
+  color: var(--ink);
 }
 
 .button {
@@ -103,7 +115,7 @@ main:focus {
   min-height: 48px;
   padding: 10px 22px;
   border: 2px solid transparent;
-  border-radius: 6px;
+  border-radius: 99px;
   font: inherit;
   font-weight: 650;
   text-align: center;
@@ -111,30 +123,21 @@ main:focus {
 }
 
 .button.primary {
-  background: var(--blue);
-  color: #fff;
+  background: var(--action);
+  color: var(--on-action);
 }
 
 .button.primary:hover {
-  background: var(--blue-deep);
-}
-
-.button.solid {
-  background: #fff;
-  color: var(--blue);
-}
-
-.button.solid:hover {
-  background: #dfe2ff;
+  background: var(--action-hover);
 }
 
 .button.outline {
-  border-color: #fff;
-  color: #fff;
+  border-color: var(--field);
+  color: var(--ink);
 }
 
 .button.outline:hover {
-  background: var(--blue-deep);
+  border-color: var(--action);
 }
 
 .button.quiet {
@@ -148,12 +151,12 @@ main:focus {
 }
 
 .button.danger {
-  background: #c22c0c;
-  color: #fff;
+  background: var(--red);
+  color: var(--on-action);
 }
 
 .button.danger:hover {
-  background: #9c2309;
+  background: var(--red-ink);
 }
 
 [hidden] {
@@ -166,8 +169,8 @@ main:focus {
   left: 8px;
   z-index: 20;
   padding: 12px 16px;
-  background: #fff;
-  color: var(--blue);
+  background: var(--action);
+  color: var(--on-action);
   transform: translateY(-200%);
 }
 

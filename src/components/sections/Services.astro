@@ -60,7 +60,7 @@ const sample = [
 
   .sample {
     padding: clamp(12px, 2vw, 24px) clamp(20px, 3vw, 36px);
-    border-radius: 10px;
+    border-radius: var(--round);
     background: var(--tint);
   }
 
@@ -87,7 +87,7 @@ const sample = [
 
   .items li {
     padding-top: 20px;
-    border-top: 2px solid var(--ink);
+    border-top: 2px solid var(--line);
   }
 
   @media (max-width: 760px) {
