@@ -26,12 +26,23 @@ npm run build    # static files in dist/
 
 | What | Where |
 | --- | --- |
-| Page text and links | `src/data/site.ts` |
-| Plans, regions, sizes and roles | `src/data/catalog.ts` |
-| Header, footer and page sections | `src/components/` |
+| All texts, one file per language | `src/locales/` |
+| Menu and footer links | `src/data/site.ts` |
+| Plans, prices and limits | `src/data/catalog.ts` |
+| Header, footer and logo | `src/components/layout/` |
+| Home page sections | `src/components/sections/` |
+| Form parts | `src/components/forms/` |
 | Pages, including the panel | `src/pages/` |
 | Accounts and sample data | `src/lib/store.ts` |
 | Colours, type and shared styles | `src/styles/` |
+
+### Adding a language
+
+1. Copy `src/locales/en.ts`, for example to `pl.ts`, and translate the texts.
+2. In `src/locales/index.ts`, add it to `locales` and set `active` to its code.
+3. Run `npm run check`. It reports any text that is missing.
+
+The components stay the same, because they only refer to texts by name. The site is built in one language at a time.
 
 ### Testing it
 

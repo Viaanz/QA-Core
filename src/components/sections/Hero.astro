@@ -1,16 +1,17 @@
 ---
 import Racks from './Racks.astro';
-import { hero } from '../data/site';
+import { link } from '../../lib/link';
+import { t } from '../../locales';
 ---
 
 <section class="blue">
   <div class="wrap">
     <div>
-      <h1>{hero.title}</h1>
-      <p>{hero.text}</p>
+      <h1>{t.hero.title}</h1>
+      <p>{t.hero.text}</p>
       <div class="actions">
-        <a class="button solid" href={hero.primary.href} data-testid="hero-signup">{hero.primary.label}</a>
-        <a class="button outline" href={hero.secondary.href} data-testid="hero-demo">{hero.secondary.label}</a>
+        <a class="button solid" href={link('/signup/')} data-testid="hero-signup">{t.hero.signUp}</a>
+        <a class="button outline" href={link('/login/')} data-testid="hero-demo">{t.hero.demo}</a>
       </div>
     </div>
     <div class="art"><Racks /></div>

@@ -1,13 +1,14 @@
 ---
 import Logo from './Logo.astro';
-import { footer, site } from '../data/site';
+import { footer, siteName } from '../../data/site';
+import { t } from '../../locales';
 ---
 
 <footer>
   <div class="wrap">
     <div class="about">
       <Logo />
-      <p>{site.description}</p>
+      <p>{t.site.description}</p>
     </div>
     {footer.map((group) => (
       <nav aria-label={group.title}>
@@ -17,7 +18,7 @@ import { footer, site } from '../data/site';
         </ul>
       </nav>
     ))}
-    <p class="legal">© {new Date().getFullYear()} {site.name}. {site.notice}</p>
+    <p class="legal">© {new Date().getFullYear()} {siteName}. {t.site.notice}</p>
   </div>
 </footer>
 

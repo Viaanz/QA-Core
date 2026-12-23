@@ -1,13 +1,13 @@
 ---
-import { testimonials } from '../data/site';
+import { t } from '../../locales';
 ---
 
 <section class="blue band">
   <div class="wrap">
-    <h2>{testimonials.title}</h2>
-    <p>{testimonials.note}</p>
+    <h2>{t.testimonials.title}</h2>
+    <p>{t.testimonials.note}</p>
     <div class="quotes">
-      {testimonials.items.map((item) => (
+      {t.testimonials.items.map((item) => (
         <figure>
           <blockquote>{item.quote}</blockquote>
           <figcaption>{item.by}</figcaption>

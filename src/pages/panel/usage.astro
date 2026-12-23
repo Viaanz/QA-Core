@@ -1,45 +1,46 @@
 ---
 import PanelLayout from '../../layouts/PanelLayout.astro';
-import Field from '../../components/Field.astro';
+import Field from '../../components/forms/Field.astro';
+import { t } from '../../locales';
 
-const ranges = [
-  { value: '7', label: 'Last 7 days' },
-  { value: '30', label: 'Last 30 days' },
-];
+const ranges = [7, 30].map((days) => ({ value: String(days), label: t.usage.days(days) }));
 ---
 
-<PanelLayout title="Usage">
+<PanelLayout title={t.panel.nav.usage}>
   <div class="toolbar" id="filters">
-    <Field id="usage-server" name="server" label="Server" options={[{ value: '', label: 'All servers' }]} />
-    <Field id="usage-range" name="range" label="Period" options={ranges} />
+    <Field id="usage-server" name="server" label={t.usage.server} options={[{ value: '', label: t.usage.allServers }]} />
+    <Field id="usage-range" name="range" label={t.usage.period} options={ranges} />
   </div>
   <div id="charts">
     <section class="chart" data-testid="chart-cpu">
-      <h2>Average processor load</h2>
-      <p class="figure"><b id="cpu-figure" data-testid="cpu-figure"></b> on average</p>
+      <h2>{t.usage.cpuTitle}</h2>
+      <p class="figure"><b id="cpu-figure" data-testid="cpu-figure"></b> {t.usage.cpuNote}</p>
       <div class="plot" id="cpu"></div>
     </section>
     <section class="chart" data-testid="chart-traffic">
-      <h2>Traffic per day</h2>
-      <p class="figure"><b id="traffic-figure" data-testid="traffic-figure"></b> in total</p>
+      <h2>{t.usage.trafficTitle}</h2>
+      <p class="figure"><b id="traffic-figure" data-testid="traffic-figure"></b> {t.usage.trafficNote}</p>
       <div class="plot" id="traffic"></div>
     </section>
     <details>
-      <summary>Show the numbers in a table</summary>
+      <summary>{t.usage.showTable}</summary>
       <table data-testid="usage-table">
-        <thead><tr><th>Day</th><th>Processor</th><th>Traffic</th></tr></thead>
+        <thead><tr><th>{t.usage.day}</th><th>{t.usage.cpu}</th><th>{t.usage.traffic}</th></tr></thead>
         <tbody></tbody>
       </table>
     </details>
-    <p class="limit">Sample data.</p>
+    <p class="limit">{t.usage.sample}</p>
   </div>
-  <p class="empty" id="empty" data-testid="usage-empty" hidden>Usage appears the day after you create a server.</p>
+  <p class="empty" id="empty" data-testid="usage-empty" hidden>{t.usage.empty}</p>
 </PanelLayout>
 
 <script>
   import { barChart, lineChart } from '../../lib/charts';
   import { currentAccount, usage } from '../../lib/store';
   import { $, cell, el, longDate } from '../../lib/ui';
+  import { t } from '../../locales';
+
+  const { percent, gigabytes } = t.format;
 
   const picker = $<HTMLSelectElement>('#usage-server');
   const range = $<HTMLSelectElement>('#usage-range');
@@ -53,12 +54,12 @@ const ranges = [
     $('#empty').hidden = days.length > 0;
     if (!days.length) return;
 
-    $('#cpu-figure').textContent = `${Math.round(days.reduce((sum, d) => sum + d.cpu, 0) / days.length)}%`;
-    $('#traffic-figure').textContent = `${days.reduce((sum, d) => sum + d.traffic, 0).toLocaleString('en-US')} GB`;
-    lineChart($('#cpu'), days.map((d) => ({ date: d.date, value: d.cpu })), { unit: '%', max: 100, label: 'Average processor load per day' });
-    barChart($('#traffic'), days.map((d) => ({ date: d.date, value: d.traffic })), { unit: ' GB', label: 'Traffic per day' });
+    $('#cpu-figure').textContent = percent(Math.round(days.reduce((sum, d) => sum + d.cpu, 0) / days.length));
+    $('#traffic-figure').textContent = gigabytes(days.reduce((sum, d) => sum + d.traffic, 0));
+    lineChart($('#cpu'), days.map((d) => ({ date: d.date, value: d.cpu })), { format: percent, max: 100, label: t.usage.cpuChart });
+    barChart($('#traffic'), days.map((d) => ({ date: d.date, value: d.traffic })), { format: gigabytes, label: t.usage.trafficTitle });
     $('#charts tbody').replaceChildren(...days.map((d) => el('tr', {},
-      cell('Day', longDate(d.date)), cell('Processor', `${d.cpu}%`), cell('Traffic', `${d.traffic} GB`))));
+      cell(t.usage.day, longDate(d.date)), cell(t.usage.cpu, percent(d.cpu)), cell(t.usage.traffic, gigabytes(d.traffic)))));
   }
 
   $('#filters').addEventListener('change', render);

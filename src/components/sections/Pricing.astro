@@ -1,36 +1,37 @@
 ---
-import { plans } from '../data/catalog';
-import { link } from '../lib/link';
+import { plans } from '../../data/catalog';
+import { link } from '../../lib/link';
+import { t } from '../../locales';
 ---
 
 <section id="pricing" class="band">
   <div class="wrap">
     <div class="top">
-      <h2>Pricing</h2>
+      <h2>{t.pricing.title}</h2>
       <fieldset>
-        <legend>Billing period</legend>
-        <label><input type="radio" name="billing" value="monthly" checked data-testid="billing-monthly" /> Monthly</label>
-        <label><input type="radio" name="billing" value="yearly" data-testid="billing-yearly" /> Yearly, two months free</label>
+        <legend>{t.pricing.period}</legend>
+        <label><input type="radio" name="billing" value="monthly" checked data-testid="billing-monthly" /> {t.pricing.monthly}</label>
+        <label><input type="radio" name="billing" value="yearly" data-testid="billing-yearly" /> {t.pricing.yearly}</label>
       </fieldset>
     </div>
     <ul>
       {plans.map((plan) => (
         <li data-testid={`plan-${plan.id}`}>
-          <h3>{plan.name}</h3>
-          <p>{plan.text}</p>
+          <h3>{t.plans[plan.id].name}</h3>
+          <p>{t.plans[plan.id].text}</p>
           <p class="price">
-            <b data-monthly={plan.price.monthly} data-yearly={plan.price.yearly} data-testid={`price-${plan.id}`}>${plan.price.monthly}</b>
-            <span class="period">per month</span>
+            <b data-monthly={plan.price.monthly} data-yearly={plan.price.yearly} data-testid={`price-${plan.id}`}>{t.format.price(plan.price.monthly)}</b>
+            <span class="period">{t.pricing.per.monthly}</span>
           </p>
           <ul>
-            <li>Up to {plan.servers} servers</li>
-            <li>{plan.users === 1 ? '1 user' : `Up to ${plan.users} users`}</li>
-            <li>{plan.support}</li>
+            <li>{t.pricing.servers(plan.servers)}</li>
+            <li>{t.pricing.users(plan.users)}</li>
+            <li>{t.plans[plan.id].support}</li>
           </ul>
           <a
             class="button"
             href={`${link('/signup/')}?plan=${plan.id}&billing=monthly`}
-            data-testid={`choose-${plan.id}`}>Choose {plan.name}</a>
+            data-testid={`choose-${plan.id}`}>{t.pricing.choose(t.plans[plan.id].name)}</a>
         </li>
       ))}
     </ul>
@@ -38,15 +39,18 @@ import { link } from '../lib/link';
 </section>
 
 <script>
+  import type { Billing } from '../../data/catalog';
+  import { t } from '../../locales';
+
   const section = document.querySelector('#pricing')!;
 
   function render() {
-    const billing = section.querySelector<HTMLInputElement>('input:checked')!.value;
+    const billing = section.querySelector<HTMLInputElement>('input:checked')!.value as Billing;
     for (const price of section.querySelectorAll<HTMLElement>('.price b')) {
-      price.textContent = `$${Number(price.dataset[billing]).toLocaleString('en-US')}`;
+      price.textContent = t.format.price(Number(price.dataset[billing]));
     }
     for (const period of section.querySelectorAll('.period')) {
-      period.textContent = billing === 'yearly' ? 'per year' : 'per month';
+      period.textContent = t.pricing.per[billing];
     }
     for (const button of section.querySelectorAll<HTMLAnchorElement>('a.button')) {
       const url = new URL(button.href);

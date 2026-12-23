@@ -1,12 +1,12 @@
 ---
-import { faq } from '../data/site';
+import { t } from '../../locales';
 ---
 
 <section id="questions" class="band">
   <div class="wrap">
-    <h2>{faq.title}</h2>
+    <h2>{t.questions.title}</h2>
     <div>
-      {faq.items.map((item, i) => (
+      {t.questions.items.map((item, i) => (
         <details open={i === 0}>
           <summary>{item.q}</summary>
           <p>{item.a}</p>

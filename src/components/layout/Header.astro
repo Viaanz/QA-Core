@@ -1,26 +1,27 @@
 ---
 import Logo from './Logo.astro';
-import { nav } from '../data/site';
-import { link } from '../lib/link';
+import { nav } from '../../data/site';
+import { link } from '../../lib/link';
+import { t } from '../../locales';
 ---
 
 <header class="blue">
   <div class="wrap bar">
     <Logo />
-    <button type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav id="site-nav" aria-label="Main">
+    <button type="button" aria-expanded="false" aria-controls="site-nav">{t.header.menu}</button>
+    <nav id="site-nav" aria-label={t.header.label}>
       <ul>
         {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-        <li class="guest"><a href={link('/login/')} data-testid="nav-login">Sign in</a></li>
-        <li class="guest"><a class="button solid" href={link('/signup/')} data-testid="nav-signup">Create account</a></li>
-        <li class="member" hidden><a class="button solid" href={link('/panel/')} data-testid="nav-panel">Open panel</a></li>
+        <li class="guest"><a href={link('/login/')} data-testid="nav-login">{t.header.signIn}</a></li>
+        <li class="guest"><a class="button solid" href={link('/signup/')} data-testid="nav-signup">{t.header.signUp}</a></li>
+        <li class="member" hidden><a class="button solid" href={link('/panel/')} data-testid="nav-panel">{t.header.panel}</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <script>
-  import { currentAccount } from '../lib/store';
+  import { currentAccount } from '../../lib/store';
 
   const header = document.querySelector('header')!;
   const button = header.querySelector('button')!;

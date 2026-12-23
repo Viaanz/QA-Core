@@ -1,6 +1,6 @@
 ---
-import { site } from '../data/site';
-import { link } from '../lib/link';
+import { siteName } from '../../data/site';
+import { link } from '../../lib/link';
 ---
 
 <a class="logo" href={link('/')}>
@@ -11,7 +11,7 @@ import { link } from '../lib/link';
       stroke-dasharray="60 15.4" transform="rotate(48 16 16)"></circle>
     <circle cx="16" cy="16" r="4" fill="var(--red)"></circle>
   </svg>
-  {site.name}
+  {siteName}
 </a>
 
 <style>

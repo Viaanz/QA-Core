@@ -1,22 +1,23 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import AuthCard from '../components/AuthCard.astro';
-import Field from '../components/Field.astro';
+import AuthCard from '../components/forms/AuthCard.astro';
+import Field from '../components/forms/Field.astro';
 import { demo } from '../data/catalog';
 import { link } from '../lib/link';
+import { t } from '../locales';
 ---
 
-<Layout title="Sign in">
-  <AuthCard title="Sign in" text={`To look around, use the demo account: ${demo.email}, password ${demo.password}.`}>
+<Layout title={t.signIn.title}>
+  <AuthCard title={t.signIn.title} text={t.signIn.text(demo.email, demo.password)}>
     <form id="login" action={link('/panel/')} novalidate data-testid="login-form">
-      <Field id="login-email" name="email" label="Email" type="email" autocomplete="username" />
-      <Field id="login-password" name="password" label="Password" type="password" autocomplete="current-password" />
+      <Field id="login-email" name="email" label={t.form.email} type="email" autocomplete="username" />
+      <Field id="login-password" name="password" label={t.form.password} type="password" autocomplete="current-password" />
       <p class="error" role="alert" data-testid="login-error"></p>
       <div class="actions">
-        <button class="button primary" data-testid="login-submit">Sign in</button>
-        <button type="button" class="button quiet" data-testid="login-demo" data-email={demo.email} data-password={demo.password}>Fill in demo account</button>
+        <button class="button primary" data-testid="login-submit">{t.signIn.submit}</button>
+        <button type="button" class="button quiet" data-testid="login-demo" data-email={demo.email} data-password={demo.password}>{t.signIn.fillDemo}</button>
       </div>
-      <p>No account yet? <a href={link('/signup/')}>Create one</a></p>
+      <p>{t.signIn.noAccount} <a href={link('/signup/')}>{t.signIn.signUp}</a></p>
     </form>
   </AuthCard>
 </Layout>
@@ -24,6 +25,7 @@ import { link } from '../lib/link';
 <script>
   import { signIn } from '../lib/store';
   import { $, check, isEmail, values } from '../lib/ui';
+  import { t } from '../locales';
 
   const form = $<HTMLFormElement>('#login');
   const message = form.querySelector('[role=alert]')!;
@@ -39,15 +41,15 @@ import { link } from '../lib/link';
     message.textContent = '';
     const data = values(form);
     const valid = check(form, {
-      email: !isEmail(data.email) && 'Enter an email address like name@example.com.',
-      password: !data.password && 'Enter your password.',
+      email: !isEmail(data.email) && t.form.emailInvalid,
+      password: !data.password && t.signIn.passwordMissing,
     });
     if (!valid) return;
     try {
       if (await signIn(data.email, data.password)) location.assign(form.action);
-      else message.textContent = 'The email or password is wrong.';
+      else message.textContent = t.signIn.wrong;
     } catch {
-      message.textContent = 'This browser blocks storage for the site, so signing in does not work here.';
+      message.textContent = t.signIn.blocked;
     }
   });
 </script>

@@ -1,12 +1,12 @@
 ---
-import { workflow } from '../data/site';
+import { t } from '../../locales';
 ---
 
 <section class="band">
   <div class="wrap">
-    <h2>{workflow.title}</h2>
+    <h2>{t.workflow.title}</h2>
     <ol>
-      {workflow.steps.map((step) => (
+      {t.workflow.steps.map((step) => (
         <li>
           <h3>{step.title}</h3>
           <p>{step.text}</p>

@@ -1,29 +1,30 @@
 ---
-import Field from './Field.astro';
-import { contact } from '../data/site';
+import Field from '../forms/Field.astro';
+import { t } from '../../locales';
 ---
 
 <section id="contact" class="band">
   <div class="wrap">
     <div>
-      <h2>{contact.title}</h2>
-      <p>{contact.text}</p>
+      <h2>{t.contact.title}</h2>
+      <p>{t.contact.text}</p>
     </div>
     <form novalidate data-testid="contact-form">
       <div class="pair">
-        <Field id="contact-name" name="name" label="Name" autocomplete="name" />
-        <Field id="contact-email" name="email" label="Email" type="email" autocomplete="email" />
+        <Field id="contact-name" name="name" label={t.form.name} autocomplete="name" />
+        <Field id="contact-email" name="email" label={t.form.email} type="email" autocomplete="email" />
       </div>
-      <Field id="contact-topic" name="topic" label="Topic" options={contact.topics} />
-      <Field id="contact-message" name="message" label="Message" rows={5} />
-      <button class="button primary" data-testid="contact-submit">Send message</button>
+      <Field id="contact-topic" name="topic" label={t.contact.topic} options={t.contact.topics} />
+      <Field id="contact-message" name="message" label={t.contact.message} rows={5} />
+      <button class="button primary" data-testid="contact-submit">{t.contact.submit}</button>
       <p class="result" role="status" data-testid="contact-result"></p>
     </form>
   </div>
 </section>
 
 <script>
-  import { check, isEmail, values } from '../lib/ui';
+  import { check, isEmail, values } from '../../lib/ui';
+  import { t } from '../../locales';
 
   const form = document.querySelector<HTMLFormElement>('#contact form')!;
   const result = form.querySelector('.result')!;
@@ -33,13 +34,13 @@ import { contact } from '../data/site';
     result.textContent = '';
     const data = values(form);
     const valid = check(form, {
-      name: !data.name.trim() && 'Enter your name.',
-      email: !isEmail(data.email) && 'Enter an email address like name@example.com.',
-      message: data.message.trim().length < 10 && 'Write at least 10 characters.',
+      name: !data.name.trim() && t.form.nameMissing,
+      email: !isEmail(data.email) && t.form.emailInvalid,
+      message: data.message.trim().length < 10 && t.form.messageShort,
     });
     if (!valid) return;
     form.reset();
-    result.textContent = 'The form is correct. This is a test site, so no message was sent.';
+    result.textContent = t.contact.done;
   });
 </script>
 

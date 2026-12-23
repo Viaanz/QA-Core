@@ -1,4 +1,6 @@
 ---
+import { t } from '../../locales';
+
 // Isometric drawing of a server room. Every shape is computed from the rack list below.
 type Point = [number, number, number];
 
@@ -35,7 +37,7 @@ const grid = [
 const cables = racks.map((r) => floor(r.x + W / 2 - 3, r.y + D, 6, P.y + P.d - r.y - D));
 ---
 
-<svg viewBox="-330 -330 720 760" role="img" aria-label="Six server racks in a server room, one server highlighted">
+<svg viewBox="-330 -330 720 760" role="img" aria-label={t.hero.picture}>
   <polygon class="edge-left" points={poly([P.x, P.y + P.d, 0], [P.x + P.w, P.y + P.d, 0], [P.x + P.w, P.y + P.d, -26], [P.x, P.y + P.d, -26])} />
   <polygon class="edge-right" points={poly([P.x + P.w, P.y, 0], [P.x + P.w, P.y + P.d, 0], [P.x + P.w, P.y + P.d, -26], [P.x + P.w, P.y, -26])} />
   <polygon class="plate" points={floor(P.x, P.y, P.w, P.d)} />

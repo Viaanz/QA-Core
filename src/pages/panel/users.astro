@@ -1,78 +1,79 @@
 ---
 import PanelLayout from '../../layouts/PanelLayout.astro';
-import Field from '../../components/Field.astro';
-import { roles } from '../../data/catalog';
+import Field from '../../components/forms/Field.astro';
+import { options } from '../../data/catalog';
+import { t } from '../../locales';
 ---
 
-<PanelLayout title="Users">
-  <button slot="action" class="button primary" id="invite" data-testid="invite-user">Invite user</button>
+<PanelLayout title={t.panel.nav.users}>
+  <button slot="action" class="button primary" id="invite" data-testid="invite-user">{t.users.invite}</button>
   <p class="limit" id="limit" data-testid="user-limit"></p>
   <table id="users" data-testid="user-table">
-    <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+    <thead><tr><th>{t.users.name}</th><th>{t.users.email}</th><th>{t.users.role}</th><th>{t.users.status}</th><th>{t.panel.actions}</th></tr></thead>
     <tbody></tbody>
   </table>
 
   <dialog id="invite-dialog" aria-labelledby="invite-title" data-testid="invite-dialog">
-    <h2 id="invite-title">Invite user</h2>
+    <h2 id="invite-title">{t.users.invite}</h2>
     <form novalidate>
-      <Field id="invite-name" name="name" label="Name" autocomplete="off" />
-      <Field id="invite-email" name="email" label="Email" type="email" autocomplete="off" hint="No email is sent from this test site." />
-      <Field id="invite-role" name="role" label="Role" options={roles} />
+      <Field id="invite-name" name="name" label={t.users.name} autocomplete="off" />
+      <Field id="invite-email" name="email" label={t.users.email} type="email" autocomplete="off" hint={t.users.emailHint} />
+      <Field id="invite-role" name="role" label={t.users.role} options={options(t.roles)} />
       <div class="actions">
-        <button class="button primary" data-testid="invite-submit">Invite</button>
-        <button type="button" class="button quiet" data-close>Cancel</button>
+        <button class="button primary" data-testid="invite-submit">{t.users.submit}</button>
+        <button type="button" class="button quiet" data-close>{t.form.cancel}</button>
       </div>
     </form>
   </dialog>
 </PanelLayout>
 
 <script>
-  import { planById, roles } from '../../data/catalog';
+  import { options, planById, type Role } from '../../data/catalog';
   import { currentAccount, newId, update, type User } from '../../lib/store';
   import { $, cell, check, confirmAction, el, isEmail, setUpDialog, statusTag, toast, values } from '../../lib/ui';
+  import { t } from '../../locales';
 
   const dialog = setUpDialog('#invite-dialog');
   const form = dialog.querySelector('form')!;
 
-  function changeRole(user: User, role: string) {
+  function changeRole(user: User, role: Role) {
     update((account) => {
       const saved = account.users.find((u) => u.id === user.id);
       if (saved) saved.role = role;
     });
-    toast(`${user.name} is now ${role}`);
+    toast(t.users.roleChanged(user.name, t.roles[role]));
   }
 
   async function remove(user: User) {
-    const sure = await confirmAction(`Remove ${user.name}?`, 'This person loses access to the panel.', 'Remove user');
+    const sure = await confirmAction(t.users.confirmTitle(user.name), t.users.confirmText, t.users.confirm);
     if (!sure) return;
     update((account) => { account.users = account.users.filter((u) => u.id !== user.id); });
-    toast(`${user.name} removed`);
+    toast(t.users.removed(user.name));
     render();
   }
 
   function row(user: User) {
-    const owner = user.status === 'Owner';
-    const role = el('select', { 'aria-label': `Role of ${user.name}`, 'data-testid': 'role', change: () => changeRole(user, role.value) },
-      ...roles.map((r) => el('option', {}, r)));
+    const owner = user.status === 'owner';
+    const role = el('select', { 'aria-label': t.users.roleLabel(user.name), 'data-testid': 'role', change: () => changeRole(user, role.value as Role) },
+      ...options(t.roles).map((r) => el('option', { value: r.value }, r.label)));
     role.value = user.role;
     return el('tr', { 'data-testid': `user-${user.email}` },
-      cell('Name', el('b', {}, user.name)),
-      cell('Email', el('span', { style: 'overflow-wrap:anywhere' }, user.email)),
-      cell('Role', owner ? user.role : role),
-      cell('Status', statusTag(user.status)),
-      cell('Actions', owner
-        ? 'None'
-        : el('button', { type: 'button', class: 'small remove', 'aria-label': `Remove ${user.name}`, 'data-testid': 'remove', click: () => remove(user) }, 'Remove')));
+      cell(t.users.name, el('b', {}, user.name)),
+      cell(t.users.email, el('span', { style: 'overflow-wrap:anywhere' }, user.email)),
+      cell(t.users.role, owner ? t.roles[user.role] : role),
+      cell(t.users.status, statusTag(user.status)),
+      cell(t.panel.actions, owner
+        ? t.panel.noActions
+        : el('button', { type: 'button', class: 'small remove', 'aria-label': t.users.removeLabel(user.name), 'data-testid': 'remove', click: () => remove(user) }, t.users.remove)));
   }
 
   function render() {
     const account = currentAccount();
     if (!account) return;
     const plan = planById(account.plan);
-    const full = account.users.length >= plan.users;
     $('#users tbody').replaceChildren(...account.users.map(row));
-    $('#limit').textContent = `${account.users.length} of ${plan.users} users on the ${plan.name} plan.${full ? ' To add more, change the plan in settings.' : ''}`;
-    $<HTMLButtonElement>('#invite').disabled = full;
+    $('#limit').textContent = t.users.limit(account.users.length, plan.users, t.plans[plan.id].name);
+    $<HTMLButtonElement>('#invite').disabled = account.users.length >= plan.users;
   }
 
   $('#invite').addEventListener('click', () => {
@@ -87,16 +88,16 @@ import { roles } from '../../data/catalog';
     const email = data.email.trim().toLowerCase();
     const taken = currentAccount()?.users.some((u) => u.email === email);
     const valid = check(form, {
-      name: !data.name.trim() && 'Enter a name.',
-      email: (!isEmail(email) && 'Enter an email address like name@example.com.') || (taken && 'This person already has access.'),
+      name: !data.name.trim() && t.users.nameMissing,
+      email: (!isEmail(email) && t.form.emailInvalid) || (taken && t.users.emailTaken),
     });
     if (!valid) return;
     update((account) => {
       if (account.users.length >= planById(account.plan).users) return;
-      account.users.push({ id: newId(), name: data.name.trim(), email, role: data.role, status: 'Invited' });
+      account.users.push({ id: newId(), name: data.name.trim(), email, role: data.role as Role, status: 'invited' });
     });
     dialog.close();
-    toast(`${data.name.trim()} invited`);
+    toast(t.users.invited(data.name.trim()));
     render();
   });
 

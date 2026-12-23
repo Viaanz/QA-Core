@@ -1,4 +1,5 @@
 // Small DOM helpers shared by the forms and the panel.
+import { t, type Locale } from '../locales';
 
 type Props = Record<string, string | boolean | ((event: Event) => void)>;
 
@@ -16,14 +17,13 @@ export function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Props =
 
 export const $ = <T extends Element = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 
-export const money = (amount: number) =>
-  amount.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
-
-/** Formats YYYY-MM-DD as, for example, "Mar 2, 2026". */
-export function longDate(date: string) {
+/** Reads YYYY-MM-DD as a local date. */
+export function toDate(date: string) {
   const [year, month, day] = date.split('-').map(Number);
-  return new Date(year, month - 1, day).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  return new Date(year, month - 1, day);
 }
+
+export const longDate = (date: string) => t.format.date(toDate(date));
 
 export const values = (form: HTMLFormElement) =>
   Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, String(value)]));
@@ -49,7 +49,7 @@ export function check(form: HTMLFormElement, errors: Errors) {
 
 export const isEmail = (text: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text.trim());
 
-export const passwordError = (text: string) => text.length < 8 && 'Use at least 8 characters.';
+export const passwordError = (text: string) => text.length < 8 && t.form.passwordShort;
 
 let toastTimer: ReturnType<typeof setTimeout>;
 
@@ -70,7 +70,7 @@ export function confirmAction(title: string, text: string, action: string) {
       el('p', {}, text),
       el('div', { class: 'actions' },
         el('button', { type: 'button', class: 'button danger', 'data-testid': 'confirm-yes', click: () => close(true) }, action),
-        el('button', { type: 'button', class: 'button quiet', 'data-testid': 'confirm-no', click: () => close(false) }, 'Cancel')));
+        el('button', { type: 'button', class: 'button quiet', 'data-testid': 'confirm-no', click: () => close(false) }, t.form.cancel)));
     document.body.append(dialog);
     dialog.showModal();
   });
@@ -79,7 +79,8 @@ export function confirmAction(title: string, text: string, action: string) {
 /** Table cell. The label is shown next to the value on phones. */
 export const cell = (label: string, ...children: (Node | string)[]) => el('td', { 'data-label': label }, ...children);
 
-export const statusTag = (status: string) => el('span', { class: `status ${status.toLowerCase()}`, 'data-testid': 'status' }, status);
+export const statusTag = (status: keyof Locale['status']) =>
+  el('span', { class: `status ${status}`, 'data-testid': 'status', 'data-status': status }, t.status[status]);
 
 /** Wires a dialog's cancel button. Returns the dialog. */
 export function setUpDialog(selector: string) {

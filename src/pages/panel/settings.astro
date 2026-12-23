@@ -1,54 +1,51 @@
 ---
 import PanelLayout from '../../layouts/PanelLayout.astro';
-import Field from '../../components/Field.astro';
-import { plans } from '../../data/catalog';
+import Field from '../../components/forms/Field.astro';
+import { billingOptions, plans } from '../../data/catalog';
 import { link } from '../../lib/link';
+import { t } from '../../locales';
 
 const planOptions = plans.map((plan) => ({
   value: plan.id,
-  label: `${plan.name}: ${plan.servers} servers, ${plan.users} ${plan.users === 1 ? 'user' : 'users'}`,
+  label: t.settings.planOption(t.plans[plan.id].name, plan.servers, plan.users),
 }));
-const billingOptions = [
-  { value: 'monthly', label: 'Monthly' },
-  { value: 'yearly', label: 'Yearly' },
-];
 ---
 
-<PanelLayout title="Settings">
+<PanelLayout title={t.panel.nav.settings}>
   <div class="settings">
     <form id="profile" novalidate data-testid="profile-form">
-      <h2>Profile</h2>
-      <Field id="profile-name" name="name" label="Name" autocomplete="name" />
-      <Field id="profile-company" name="company" label="Company" autocomplete="organization" />
-      <button class="button primary" data-testid="profile-save">Save profile</button>
+      <h2>{t.settings.profile}</h2>
+      <Field id="profile-name" name="name" label={t.form.name} autocomplete="name" />
+      <Field id="profile-company" name="company" label={t.settings.company} autocomplete="organization" />
+      <button class="button primary" data-testid="profile-save">{t.settings.saveProfile}</button>
     </form>
 
     <form id="plan" novalidate data-testid="plan-form">
-      <h2>Plan</h2>
-      <Field id="plan-id" name="plan" label="Plan" options={planOptions} />
-      <Field id="plan-billing" name="billing" label="Billing period" options={billingOptions} hint="The new price applies from your next invoice." />
-      <button class="button primary" data-testid="plan-save">Save plan</button>
+      <h2>{t.form.plan}</h2>
+      <Field id="plan-id" name="plan" label={t.form.plan} options={planOptions} />
+      <Field id="plan-billing" name="billing" label={t.form.billing} options={billingOptions} hint={t.settings.planHint} />
+      <button class="button primary" data-testid="plan-save">{t.settings.savePlan}</button>
     </form>
 
     <form id="password" novalidate data-testid="password-form">
-      <h2>Password</h2>
-      <Field id="password-current" name="current" label="Current password" type="password" autocomplete="current-password" />
-      <Field id="password-next" name="next" label="New password" type="password" autocomplete="new-password" hint="At least 8 characters." />
-      <Field id="password-repeat" name="repeat" label="Repeat new password" type="password" autocomplete="new-password" />
-      <button class="button primary" data-testid="password-save">Change password</button>
+      <h2>{t.form.password}</h2>
+      <Field id="password-current" name="current" label={t.settings.currentPassword} type="password" autocomplete="current-password" />
+      <Field id="password-next" name="next" label={t.settings.newPassword} type="password" autocomplete="new-password" hint={t.form.passwordHint} />
+      <Field id="password-repeat" name="repeat" label={t.settings.repeatPassword} type="password" autocomplete="new-password" />
+      <button class="button primary" data-testid="password-save">{t.settings.changePassword}</button>
     </form>
 
     <div>
       <form id="notify" data-testid="notify-form">
-        <h2>Notifications</h2>
-        <label class="option"><input type="checkbox" id="notify-usage" name="usage" data-testid="notify-usage" /> High processor load</label>
-        <label class="option"><input type="checkbox" id="notify-invoices" name="invoices" data-testid="notify-invoices" /> New invoices</label>
-        <p class="hint">Changes are saved right away.</p>
+        <h2>{t.settings.notifications}</h2>
+        <label class="option"><input type="checkbox" id="notify-usage" name="usage" data-testid="notify-usage" /> {t.settings.notifyUsage}</label>
+        <label class="option"><input type="checkbox" id="notify-invoices" name="invoices" data-testid="notify-invoices" /> {t.settings.notifyInvoices}</label>
+        <p class="hint">{t.settings.notifyHint}</p>
       </form>
       <section>
-        <h2>Delete account</h2>
-        <p class="hint">Removes your servers, users and invoices from this browser. The demo account comes back with its original data the next time you sign in.</p>
-        <a class="button danger" role="button" href={link('/')} id="delete-account" data-testid="delete-account">Delete account</a>
+        <h2>{t.settings.delete}</h2>
+        <p class="hint">{t.settings.deleteHint}</p>
+        <a class="button danger" role="button" href={link('/')} id="delete-account" data-testid="delete-account">{t.settings.delete}</a>
       </section>
     </div>
   </div>
@@ -58,6 +55,7 @@ const billingOptions = [
   import { planById, type Billing, type PlanId } from '../../data/catalog';
   import { changePassword, currentAccount, deleteAccount, update } from '../../lib/store';
   import { $, check, confirmAction, passwordError, toast, values } from '../../lib/ui';
+  import { t } from '../../locales';
 
   const forms = {
     profile: $<HTMLFormElement>('#profile'),
@@ -79,14 +77,14 @@ const billingOptions = [
   forms.profile.addEventListener('submit', (event) => {
     event.preventDefault();
     const data = values(forms.profile);
-    if (!check(forms.profile, { name: !data.name.trim() && 'Enter your name.' })) return;
+    if (!check(forms.profile, { name: !data.name.trim() && t.form.nameMissing })) return;
     const saved = update((a) => {
       a.name = data.name.trim();
       a.company = data.company.trim();
-      a.users.find((u) => u.status === 'Owner')!.name = a.name;
+      a.users.find((u) => u.status === 'owner')!.name = a.name;
     });
     $('#account-name').textContent = saved.name;
-    toast('Profile saved');
+    toast(t.settings.profileSaved);
   });
 
   forms.plan.addEventListener('submit', (event) => {
@@ -95,44 +93,44 @@ const billingOptions = [
     const plan = planById(data.plan);
     const { servers, users } = currentAccount() ?? { servers: [], users: [] };
     const valid = check(forms.plan, {
-      plan: (servers.length > plan.servers && `This plan allows ${plan.servers} servers and you have ${servers.length}. Delete some first.`)
-        || (users.length > plan.users && `This plan allows ${plan.users} ${plan.users === 1 ? 'user' : 'users'} and you have ${users.length}. Remove some first.`),
+      plan: (servers.length > plan.servers && t.settings.tooManyServers(plan.servers, servers.length))
+        || (users.length > plan.users && t.settings.tooManyUsers(plan.users, users.length)),
     });
     if (!valid) return;
     update((a) => {
       a.plan = data.plan as PlanId;
       a.billing = data.billing as Billing;
     });
-    toast(`${plan.name} plan saved`);
+    toast(t.settings.planSaved(t.plans[plan.id].name));
   });
 
   forms.password.addEventListener('submit', async (event) => {
     event.preventDefault();
     const data = values(forms.password);
     const valid = check(forms.password, {
-      current: !data.current && 'Enter your current password.',
+      current: !data.current && t.settings.currentMissing,
       next: passwordError(data.next),
-      repeat: data.repeat !== data.next && 'The passwords do not match.',
+      repeat: data.repeat !== data.next && t.settings.passwordMismatch,
     });
     if (!valid) return;
     if (await changePassword(data.current, data.next)) {
       forms.password.reset();
-      toast('Password changed');
+      toast(t.settings.passwordChanged);
     } else {
-      check(forms.password, { current: 'The current password is wrong.' });
+      check(forms.password, { current: t.settings.currentWrong });
     }
   });
 
   forms.notify.addEventListener('change', () => {
     const data = values(forms.notify);
     update((a) => { a.notify = { usage: 'usage' in data, invoices: 'invoices' in data }; });
-    toast('Notifications saved');
+    toast(t.settings.notifySaved);
   });
 
   const remove = $<HTMLAnchorElement>('#delete-account');
   remove.addEventListener('click', async (event) => {
     event.preventDefault();
-    if (!(await confirmAction('Delete your account?', 'Your servers, users and invoices are removed. You cannot undo this.', 'Delete account'))) return;
+    if (!(await confirmAction(t.settings.confirmTitle, t.settings.confirmText, t.settings.delete))) return;
     deleteAccount();
     location.assign(remove.href);
   });

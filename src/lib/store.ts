@@ -1,11 +1,11 @@
 // Browser-only data layer. Accounts live in localStorage, there is no server.
-import { demo, planById, type Billing, type PlanId } from '../data/catalog';
+import { demo, planById, type Billing, type PlanId, type Region, type Role, type Size } from '../data/catalog';
 
 export interface Server {
   id: string;
   name: string;
-  region: string;
-  size: string;
+  region: Region;
+  size: Size;
   stopped: boolean;
   /** Time in milliseconds when a starting server becomes ready. */
   readyAt: number;
@@ -16,7 +16,8 @@ export interface Server {
 export interface Invoice {
   id: string;
   date: string;
-  item: string;
+  plan: PlanId;
+  billing: Billing;
   amount: number;
   paid: boolean;
 }
@@ -25,8 +26,8 @@ export interface User {
   id: string;
   name: string;
   email: string;
-  role: string;
-  status: 'Owner' | 'Active' | 'Invited';
+  role: Role;
+  status: 'owner' | 'active' | 'invited';
 }
 
 export interface Account {
@@ -44,8 +45,8 @@ export interface Account {
 
 type Accounts = Record<string, Account>;
 
-const ACCOUNTS = 'qa-core:accounts';
-const SESSION = 'qa-core:session';
+const ACCOUNTS = 'qa-core:v2:accounts';
+const SESSION = 'qa-core:v2:session';
 export const START_TIME = 1500;
 
 const readAccounts = (): Accounts => JSON.parse(localStorage.getItem(ACCOUNTS) ?? '{}');
@@ -65,11 +66,9 @@ async function hash(email: string, password: string) {
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-const planItem = (plan: PlanId, billing: Billing) => `${planById(plan).name} plan, ${billing}`;
-
 async function demoAccount(): Promise<Account> {
   const today = new Date();
-  const server = (id: string, name: string, region: string, size: string, created: string, stopped = false): Server => ({
+  const server = (id: string, name: string, region: Region, size: Size, created: string, stopped = false): Server => ({
     id, name, region, size, stopped, readyAt: 0, created,
   });
   return {
@@ -81,27 +80,28 @@ async function demoAccount(): Promise<Account> {
     billing: 'monthly',
     notify: { usage: true, invoices: true },
     servers: [
-      server('web1', 'web-01', 'Warsaw', 'Medium: 2 CPU, 4 GB', '2026-03-02'),
-      server('web2', 'web-02', 'Warsaw', 'Medium: 2 CPU, 4 GB', '2026-03-02'),
-      server('api1', 'api-01', 'Frankfurt', 'Large: 4 CPU, 8 GB', '2026-03-09'),
-      server('data', 'database', 'Frankfurt', 'Extra large: 8 CPU, 16 GB', '2026-03-09'),
-      server('mail', 'mail-queue', 'Dublin', 'Small: 1 CPU, 2 GB', '2026-05-18'),
-      server('stag', 'staging', 'Virginia', 'Small: 1 CPU, 2 GB', '2026-06-01', true),
+      server('web1', 'web-01', 'warsaw', 'medium', '2026-03-02'),
+      server('web2', 'web-02', 'warsaw', 'medium', '2026-03-02'),
+      server('api1', 'api-01', 'frankfurt', 'large', '2026-03-09'),
+      server('data', 'database', 'frankfurt', 'xlarge', '2026-03-09'),
+      server('mail', 'mail-queue', 'dublin', 'small', '2026-05-18'),
+      server('stag', 'staging', 'virginia', 'small', '2026-06-01', true),
     ],
     invoices: Array.from({ length: 6 }, (_, i) => {
       const date = isoDate(new Date(today.getFullYear(), today.getMonth() - i, 1));
       return {
         id: `QC-${date.slice(0, 7).replace('-', '')}`,
         date,
-        item: planItem('team', 'monthly'),
+        plan: 'team' as const,
+        billing: 'monthly' as const,
         amount: planById('team').price.monthly,
         paid: i > 0,
       };
     }),
     users: [
-      { id: 'alex', name: 'Alex Morgan', email: demo.email, role: 'Admin', status: 'Owner' },
-      { id: 'sam', name: 'Sam Rivera', email: 'sam@example.com', role: 'Developer', status: 'Active' },
-      { id: 'kim', name: 'Kim Novak', email: 'kim@example.com', role: 'Viewer', status: 'Active' },
+      { id: 'alex', name: 'Alex Morgan', email: demo.email, role: 'admin', status: 'owner' },
+      { id: 'sam', name: 'Sam Rivera', email: 'sam@example.com', role: 'developer', status: 'active' },
+      { id: 'kim', name: 'Kim Novak', email: 'kim@example.com', role: 'viewer', status: 'active' },
     ],
   };
 }
@@ -134,11 +134,12 @@ export async function signUp(data: { name: string; email: string; password: stri
     invoices: [{
       id: `QC-${date.slice(0, 7).replace('-', '')}`,
       date,
-      item: planItem(data.plan, data.billing),
+      plan: data.plan,
+      billing: data.billing,
       amount: planById(data.plan).price[data.billing],
       paid: false,
     }],
-    users: [{ id: newId(), name: data.name.trim(), email, role: 'Admin', status: 'Owner' }],
+    users: [{ id: newId(), name: data.name.trim(), email, role: 'admin', status: 'owner' }],
   };
   writeAccounts(accounts);
   localStorage.setItem(SESSION, email);
@@ -192,8 +193,8 @@ export function deleteAccount() {
 }
 
 export function serverStatus(server: Server) {
-  if (server.stopped) return 'Stopped';
-  return Date.now() < server.readyAt ? 'Starting' : 'Running';
+  if (server.stopped) return 'stopped';
+  return Date.now() < server.readyAt ? 'starting' : 'running';
 }
 
 /** Repeatable number from 0 to 1 for a text key. */

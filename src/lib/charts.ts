@@ -1,8 +1,9 @@
 // Two small SVG charts with a tooltip for pointer and keyboard.
-import { el, longDate } from './ui';
+import { t } from '../locales';
+import { el, longDate, toDate } from './ui';
 
 interface Point { date: string; value: number }
-interface Options { unit: string; label: string; max?: number }
+interface Options { format: (value: number) => string; label: string; max?: number }
 
 const HEIGHT = 240;
 const PAD = { top: 38, right: 8, bottom: 28, left: 52 };
@@ -20,23 +21,23 @@ function niceMax(value: number) {
   return [1, 2, 4, 5, 10].map((n) => n * power).find((n) => n >= value)!;
 }
 
-function frame(box: HTMLElement, points: Point[], { unit, label, max }: Options) {
+function frame(box: HTMLElement, points: Point[], { format, label, max }: Options) {
   const width = box.clientWidth;
   const top = max ?? niceMax(Math.max(...points.map((p) => p.value)));
   const band = (width - PAD.left - PAD.right) / points.length;
   const x = (i: number) => PAD.left + band * (i + 0.5);
   const y = (value: number) => HEIGHT - PAD.bottom - (value / top) * (HEIGHT - PAD.top - PAD.bottom);
 
-  const root = svg('svg', { viewBox: `0 0 ${width} ${HEIGHT}`, height: HEIGHT, role: 'img', tabindex: 0, 'aria-label': `${label}. Use the left and right arrow keys to read each day.` });
+  const root = svg('svg', { viewBox: `0 0 ${width} ${HEIGHT}`, height: HEIGHT, role: 'img', tabindex: 0, 'aria-label': t.usage.keys(label) });
   for (const value of [0, top / 2, top]) {
     root.append(
       svg('line', { class: 'rule', x1: PAD.left, x2: width - PAD.right, y1: y(value), y2: y(value) }),
-      svg('text', { x: PAD.left - 8, y: y(value) + 4, 'text-anchor': 'end' }, `${value}${unit}`));
+      svg('text', { x: PAD.left - 8, y: y(value) + 4, 'text-anchor': 'end' }, format(value)));
   }
   const every = Math.ceil(points.length / Math.max(2, Math.floor(width / 90)));
   points.forEach((point, i) => {
     if (i % every === 0) {
-      root.append(svg('text', { x: x(i), y: HEIGHT - 6, 'text-anchor': 'middle' }, longDate(point.date).split(',')[0]));
+      root.append(svg('text', { x: x(i), y: HEIGHT - 6, 'text-anchor': 'middle' }, t.format.shortDate(toDate(point.date))));
     }
   });
 
@@ -50,7 +51,7 @@ function frame(box: HTMLElement, points: Point[], { unit, label, max }: Options)
       current = i;
       tip.hidden = i < 0;
       if (i >= 0) {
-        tip.textContent = `${longDate(points[i].date)}: ${points[i].value}${unit}`;
+        tip.textContent = `${longDate(points[i].date)}: ${format(points[i].value)}`;
         const half = tip.offsetWidth / 2;
         tip.style.left = `${Math.min(Math.max(x(i), half), width - half)}px`;
       }

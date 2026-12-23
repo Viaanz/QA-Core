@@ -1,59 +1,65 @@
 ---
 import PanelLayout from '../../layouts/PanelLayout.astro';
-import Field from '../../components/Field.astro';
+import Field from '../../components/forms/Field.astro';
+import { options } from '../../data/catalog';
+import { t } from '../../locales';
 
-const statuses = [{ value: '', label: 'All invoices' }, { value: 'Due', label: 'Due' }, { value: 'Paid', label: 'Paid' }];
+const { due, paid } = t.status;
+const statuses = [{ value: '', label: t.invoices.all }, ...options({ due, paid })];
 ---
 
-<PanelLayout title="Invoices">
+<PanelLayout title={t.panel.nav.invoices}>
   <p class="limit" id="due" data-testid="invoice-due"></p>
   <div class="toolbar">
-    <Field id="invoice-status" name="status" label="Status" options={statuses} />
+    <Field id="invoice-status" name="status" label={t.invoices.status} options={statuses} />
   </div>
   <table id="invoices" data-testid="invoice-table">
-    <thead><tr><th>Number</th><th>Date</th><th>Item</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+    <thead><tr><th>{t.invoices.number}</th><th>{t.invoices.date}</th><th>{t.invoices.item}</th><th>{t.invoices.amount}</th><th>{t.invoices.status}</th><th>{t.panel.actions}</th></tr></thead>
     <tbody></tbody>
   </table>
-  <p class="empty" id="empty" data-testid="invoice-empty">No invoices with this status.</p>
+  <p class="empty" id="empty" data-testid="invoice-empty">{t.invoices.empty}</p>
 </PanelLayout>
 
 <script>
   import { currentAccount, update, type Invoice } from '../../lib/store';
-  import { $, cell, confirmAction, el, longDate, money, statusTag, toast } from '../../lib/ui';
+  import { $, cell, confirmAction, el, longDate, statusTag, toast } from '../../lib/ui';
+  import { t } from '../../locales';
+
+  const { money } = t.format;
 
   const status = $<HTMLSelectElement>('#invoice-status');
 
   async function pay(invoice: Invoice) {
-    const sure = await confirmAction(`Pay ${money(invoice.amount)}?`, `Invoice ${invoice.id} will be marked as paid. No money is taken.`, 'Pay invoice');
+    const sure = await confirmAction(t.invoices.confirmTitle(money(invoice.amount)), t.invoices.confirmText(invoice.id), t.invoices.confirm);
     if (!sure) return;
     update((account) => {
       const saved = account.invoices.find((i) => i.id === invoice.id);
       if (saved) saved.paid = true;
     });
-    toast(`Invoice ${invoice.id} paid`);
+    toast(t.invoices.paid(invoice.id));
     render();
   }
 
   function row(invoice: Invoice) {
     return el('tr', { 'data-testid': `invoice-${invoice.id}` },
-      cell('Number', el('b', {}, invoice.id)),
-      cell('Date', longDate(invoice.date)),
-      cell('Item', invoice.item),
-      cell('Amount', money(invoice.amount)),
-      cell('Status', statusTag(invoice.paid ? 'Paid' : 'Due')),
-      cell('Actions', invoice.paid
-        ? 'None'
-        : el('button', { type: 'button', class: 'small', 'aria-label': `Pay ${invoice.id}`, 'data-testid': 'pay', click: () => pay(invoice) }, 'Pay')));
+      cell(t.invoices.number, el('b', {}, invoice.id)),
+      cell(t.invoices.date, longDate(invoice.date)),
+      cell(t.invoices.item, t.invoices.items[invoice.billing](t.plans[invoice.plan].name)),
+      cell(t.invoices.amount, money(invoice.amount)),
+      cell(t.invoices.status, statusTag(invoice.paid ? 'paid' : 'due')),
+      cell(t.panel.actions, invoice.paid
+        ? t.panel.noActions
+        : el('button', { type: 'button', class: 'small', 'aria-label': t.invoices.payLabel(invoice.id), 'data-testid': 'pay', click: () => pay(invoice) }, t.invoices.pay)));
   }
 
   function render() {
     const invoices = currentAccount()?.invoices ?? [];
-    const shown = invoices.filter((i) => !status.value || (i.paid ? 'Paid' : 'Due') === status.value);
+    const shown = invoices.filter((i) => !status.value || (i.paid ? 'paid' : 'due') === status.value);
     const due = invoices.filter((i) => !i.paid).reduce((sum, i) => sum + i.amount, 0);
     $('#invoices tbody').replaceChildren(...shown.map(row));
     $('#invoices').hidden = !shown.length;
     $('#empty').hidden = shown.length > 0;
-    $('#due').textContent = due ? `${money(due)} to pay` : 'Everything is paid.';
+    $('#due').textContent = due ? t.invoices.due(money(due)) : t.invoices.allPaid;
   }
 
   status.addEventListener('change', render);

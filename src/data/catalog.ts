@@ -1,55 +1,32 @@
-// Plans, regions and sizes. Used by the pricing section and by the panel.
+// Plans, regions, sizes and roles. Their names are in src/locales, under the same ids.
+import { t, type Locale } from '../locales';
 
-export type PlanId = 'starter' | 'team' | 'business';
-export type Billing = 'monthly' | 'yearly';
+export type PlanId = keyof Locale['plans'];
+export type Billing = keyof Locale['billing'];
+export type Region = keyof Locale['regions'];
+export type Size = keyof Locale['sizes'];
+export type Role = keyof Locale['roles'];
 
 export interface Plan {
   id: PlanId;
-  name: string;
-  text: string;
   /** Price in US dollars for each billing period. */
   price: Record<Billing, number>;
   servers: number;
   users: number;
-  support: string;
 }
 
 export const plans: Plan[] = [
-  {
-    id: 'starter',
-    name: 'Starter',
-    text: 'For a first project or a side project.',
-    price: { monthly: 9, yearly: 90 },
-    servers: 2,
-    users: 1,
-    support: 'Email support',
-  },
-  {
-    id: 'team',
-    name: 'Team',
-    text: 'For a product with a few people behind it.',
-    price: { monthly: 49, yearly: 490 },
-    servers: 10,
-    users: 5,
-    support: 'Email and chat support',
-  },
-  {
-    id: 'business',
-    name: 'Business',
-    text: 'For several products and larger teams.',
-    price: { monthly: 199, yearly: 1990 },
-    servers: 50,
-    users: 25,
-    support: 'Phone support, day and night',
-  },
+  { id: 'starter', price: { monthly: 9, yearly: 90 }, servers: 2, users: 1 },
+  { id: 'team', price: { monthly: 49, yearly: 490 }, servers: 10, users: 5 },
+  { id: 'business', price: { monthly: 199, yearly: 1990 }, servers: 50, users: 25 },
 ];
 
 export const planById = (id: string) => plans.find((plan) => plan.id === id) ?? plans[0];
 
-export const regions = ['Warsaw', 'Frankfurt', 'Dublin', 'Virginia', 'Singapore'];
+/** Turns a group of names from the locale into options for a select. */
+export const options = (names: Record<string, string>) =>
+  Object.entries(names).map(([value, label]) => ({ value, label }));
 
-export const sizes = ['Small: 1 CPU, 2 GB', 'Medium: 2 CPU, 4 GB', 'Large: 4 CPU, 8 GB', 'Extra large: 8 CPU, 16 GB'];
-
-export const roles = ['Admin', 'Developer', 'Viewer'];
+export const billingOptions = options(t.billing);
 
 export const demo = { email: 'demo@example.com', password: 'demo1234' };

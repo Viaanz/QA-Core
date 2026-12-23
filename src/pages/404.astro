@@ -1,14 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { link } from '../lib/link';
+import { t } from '../locales';
 ---
 
-<Layout title="Page not found">
+<Layout title={t.notFound.title}>
   <section class="band">
     <div class="wrap">
-      <h1>This page does not exist</h1>
-      <p>The address may be mistyped, or the page may have moved.</p>
-      <a href={link('/')}>Go to the home page</a>
+      <h1>{t.notFound.heading}</h1>
+      <p>{t.notFound.text}</p>
+      <a href={link('/')}>{t.notFound.home}</a>
     </div>
   </section>
 </Layout>

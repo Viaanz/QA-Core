@@ -1,34 +1,36 @@
 ---
-import { services } from '../data/site';
+import { t } from '../../locales';
+
+const { title, lead, items } = t.services;
 
 // Static excerpt of the server list in the panel.
 const sample = [
-  { name: 'web-01', region: 'Warsaw', status: 'Running' },
-  { name: 'api-01', region: 'Frankfurt', status: 'Running' },
-  { name: 'staging', region: 'Virginia', status: 'Stopped' },
+  { name: 'web-01', region: t.regions.warsaw, status: 'running' as const },
+  { name: 'api-01', region: t.regions.frankfurt, status: 'running' as const },
+  { name: 'staging', region: t.regions.virginia, status: 'stopped' as const },
 ];
 ---
 
 <section id="services" class="band">
   <div class="wrap">
-    <h2>{services.title}</h2>
+    <h2>{title}</h2>
     <div class="lead">
       <div>
-        <h3>{services.lead.title}</h3>
-        <p>{services.lead.text}</p>
+        <h3>{lead.title}</h3>
+        <p>{lead.text}</p>
       </div>
-      <ul class="sample" aria-label="Sample server list">
+      <ul class="sample" aria-label={lead.sample}>
         {sample.map((server) => (
           <li>
             <b>{server.name}</b>
             <span>{server.region}</span>
-            <span class={`status ${server.status.toLowerCase()}`}>{server.status}</span>
+            <span class={`status ${server.status}`}>{t.status[server.status]}</span>
           </li>
         ))}
       </ul>
     </div>
     <ul class="items">
-      {services.items.map((item) => (
+      {items.map((item) => (
         <li>
           <h3>{item.title}</h3>
           <p>{item.text}</p>
