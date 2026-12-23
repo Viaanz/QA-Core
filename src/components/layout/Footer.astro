@@ -7,7 +7,6 @@ import { languages, t } from '../../locales';
 ---
 
 <footer>
-  <Newsletter />
   <div class="wrap links">
     {footer.map((group, i) => (
       <nav aria-label={group.title}>
@@ -31,6 +30,9 @@ import { languages, t } from '../../locales';
         </a>
       </div>
     </div>
+  </div>
+  <Newsletter />
+  <div class="wrap">
     <p class="legal">© {new Date().getFullYear()} {siteName}. {t.site.notice}</p>
   </div>
 </footer>
@@ -113,7 +115,6 @@ import { languages, t } from '../../locales';
   }
 
   .legal {
-    grid-column: 1 / -1;
     padding-top: 20px;
     border-top: 1px solid var(--line);
     color: var(--muted);
