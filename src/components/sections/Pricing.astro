@@ -299,16 +299,14 @@ import { t } from '../../locales';
     color: inherit;
   }
 
-  /* The plan under the pointer or with keyboard focus stands out. Otherwise the middle one does. */
+  /* The plan under the pointer or with keyboard focus stands out. */
   .plans > li:hover,
-  .plans > li:has(:focus-visible),
-  .plans:not(:has(> li:hover, :focus-visible)) > li:nth-child(2) {
+  .plans > li:has(:focus-visible) {
     background: #35549c;
   }
 
   .plans > li:hover > a,
-  .plans > li:has(:focus-visible) > a,
-  .plans:not(:has(> li:hover, :focus-visible)) > li:nth-child(2) > a {
+  .plans > li:has(:focus-visible) > a {
     border-color: transparent;
     background: var(--action);
     color: var(--on-action);
