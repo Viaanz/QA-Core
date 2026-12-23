@@ -1,5 +1,29 @@
 # Changelog
 
+## Merge pull request #7 from Viaanz/feature/topic-pages
+
+2026-12-24 00:51 · Vianz · [`e7e87b7`](https://github.com/Viaanz/QA-Core/commit/e7e87b7dd3c3d463c7d49b2903a928c8ce88dd45)
+
+Give every service and plan its own page
+
+**Files:**
+
+- modified: `README.md`
+- modified: `src/components/layout/Header.astro`
+- added: `src/components/sections/Accordion.astro`
+- modified: `src/components/sections/Faq.astro`
+- modified: `src/components/sections/Pricing.astro`
+- modified: `src/components/sections/Services.astro`
+- added: `src/components/topics/Racks.astro`
+- added: `src/components/topics/ServicePicture.astro`
+- added: `src/components/topics/Topic.astro`
+- modified: `src/data/site.ts`
+- modified: `src/layouts/Base.astro`
+- modified: `src/layouts/Layout.astro`
+- modified: `src/locales/en.ts`
+- added: `src/pages/pricing/[plan].astro`
+- added: `src/pages/services/[service].astro`
+
 ## Merge pull request #6 from Viaanz/feature/back-to-top
 
 2026-12-24 00:50 · Vianz · [`08a29da`](https://github.com/Viaanz/QA-Core/commit/08a29dab9d1c075f58159fe1092c41477f99276f)
