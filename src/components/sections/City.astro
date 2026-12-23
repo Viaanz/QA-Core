@@ -30,7 +30,7 @@ function units([x, width, height]: Tower, share: number) {
     y: GROUND - height + 14 + row * UNIT,
     lights: [0, 1, 2]
       .filter((n) => (x * 7 + row * 13 + n * 29 + row * row * 3 + 1000) % 10 < share)
-      .map((n) => ({ cx: x + width - 20 - n * 11, blue: (row + n + width) % 3 === 0 })),
+      .map((n) => ({ cx: x + width - 20 - n * 11, cool: (row + n + width) % 3 === 0 })),
   }));
 }
 ---
@@ -46,7 +46,7 @@ function units([x, width, height]: Tower, share: number) {
         {units(tower, share).map(({ y, lights }) => (
           <Fragment>
             <rect x={x + 10} y={y} width={width - 20} height="13" rx="3" fill={slot} />
-            {lights.map(({ cx, blue }) => <circle cx={cx} cy={y + 6.5} r="3" fill={blue ? '#66e3d0' : '#ffd98a'} />)}
+            {lights.map(({ cx, cool }) => <circle cx={cx} cy={y + 6.5} r="3" fill={cool ? '#66e3d0' : '#ffd98a'} />)}
           </Fragment>
         ))}
       </g>

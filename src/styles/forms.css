@@ -55,7 +55,7 @@ select[aria-invalid='true'] {
   border-color: var(--red-ink);
 }
 
-/* One thin blue line that stays inside the field's own space. */
+/* One thin line that stays inside the field's own space. */
 input:not([type='checkbox'], [type='radio']):focus-visible,
 textarea:focus-visible,
 select:focus-visible {
