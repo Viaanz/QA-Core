@@ -5,9 +5,11 @@ const { title, lead, items } = t.services;
 
 // Static excerpt of the server list in the panel.
 const sample = [
-  { name: 'web-01', region: t.regions.warsaw, status: 'running' as const },
-  { name: 'api-01', region: t.regions.frankfurt, status: 'running' as const },
-  { name: 'staging', region: t.regions.virginia, status: 'stopped' as const },
+  { name: 'web-01', region: t.regions.warsaw, size: t.sizes.medium, status: 'running' as const },
+  { name: 'web-02', region: t.regions.warsaw, size: t.sizes.medium, status: 'running' as const },
+  { name: 'api-01', region: t.regions.frankfurt, size: t.sizes.large, status: 'running' as const },
+  { name: 'database', region: t.regions.frankfurt, size: t.sizes.xlarge, status: 'running' as const },
+  { name: 'staging', region: t.regions.virginia, size: t.sizes.small, status: 'stopped' as const },
 ];
 
 // Heights of the bars in the usage picture.
@@ -28,15 +30,28 @@ const people = [
         <h3>{lead.title}</h3>
         <p>{lead.text}</p>
       </div>
-      <ul class="sample" aria-label={lead.sample}>
-        {sample.map((server) => (
-          <li>
-            <b>{server.name}</b>
-            <span>{server.region}</span>
-            <span class={`status ${server.status}`}>{t.status[server.status]}</span>
-          </li>
-        ))}
-      </ul>
+      <div class="sample">
+        <table aria-label={lead.sample}>
+          <thead>
+            <tr>
+              <th scope="col">{t.servers.name}</th>
+              <th scope="col">{t.servers.region}</th>
+              <th scope="col" class="size">{t.servers.size}</th>
+              <th scope="col">{t.servers.status}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sample.map((server) => (
+              <tr>
+                <td><b>{server.name}</b></td>
+                <td>{server.region}</td>
+                <td class="size">{server.size}</td>
+                <td><span class={`status ${server.status}`}>{t.status[server.status]}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
     <ul class="items">
       {Object.entries(items).map(([id, item]) => (
@@ -82,11 +97,7 @@ const people = [
 
 <style>
   .lead {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-    align-items: center;
-    gap: clamp(28px, 5vw, 80px);
-    margin-block: clamp(32px, 5vw, 64px);
+    margin-block: clamp(28px, 4vw, 48px) 20px;
   }
 
   .lead h3 {
@@ -98,25 +109,53 @@ const people = [
     color: var(--muted);
   }
 
+  .lead h3 + p {
+    max-width: 44em;
+    font-size: 1.125rem;
+  }
+
   .sample {
-    padding: clamp(12px, 2vw, 24px) clamp(20px, 3vw, 36px);
+    margin-top: clamp(20px, 3vw, 32px);
+    padding: clamp(12px, 2vw, 24px);
     border-radius: var(--round);
     background: var(--tint);
   }
 
-  .sample li {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr auto;
-    gap: 12px;
-    padding-block: 20px;
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(1.0625rem, 1.6vw, 1.3125rem);
   }
 
-  .sample li + li {
+  th,
+  td {
+    padding: clamp(16px, 2vw, 24px) clamp(8px, 1.6vw, 24px);
+    text-align: left;
+  }
+
+  th {
+    padding-block: 8px 14px;
+    color: var(--muted);
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  td {
     border-top: 1px solid var(--line);
   }
 
-  .sample b {
-    font-size: 1.1875rem;
+  td b {
+    font-weight: 650;
+  }
+
+  tbody tr:hover {
+    background: #2a4178;
+  }
+
+  @media (max-width: 760px) {
+    .size {
+      display: none;
+    }
   }
 
   .items {
@@ -214,7 +253,6 @@ const people = [
   }
 
   @media (max-width: 760px) {
-    .lead,
     .items {
       grid-template-columns: minmax(0, 1fr);
     }
