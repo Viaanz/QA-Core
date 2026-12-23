@@ -1,5 +1,37 @@
 # Changelog
 
+## Give the site a dark glass look (#4)
+
+2026-12-24 00:20 · Vianz · [`22476a0`](https://github.com/Viaanz/QA-Core/commit/22476a0789aa7d8088a2180446dd2e131c3e2760)
+
+Changes: The home page, sign-in and panel have a dark glass look with mint and orange accents. The footer shows a large site name on a flat background, and the language list is in the header.
+
+Introduces: A home page picture that follows the pointer, and a round button that leads back to the top from anywhere on the page.
+
+**Files:**
+
+- modified: `public/favicon.svg`
+- modified: `src/components/forms/AuthCard.astro`
+- modified: `src/components/layout/Footer.astro`
+- modified: `src/components/layout/Header.astro`
+- modified: `src/components/layout/Newsletter.astro`
+- modified: `src/components/sections/City.astro`
+- modified: `src/components/sections/Contact.astro`
+- modified: `src/components/sections/Faq.astro`
+- modified: `src/components/sections/Hero.astro`
+- modified: `src/components/sections/Pricing.astro`
+- modified: `src/components/sections/Services.astro`
+- modified: `src/components/sections/Testimonials.astro`
+- modified: `src/components/sections/Workflow.astro`
+- modified: `src/layouts/Base.astro`
+- modified: `src/layouts/PanelLayout.astro`
+- modified: `src/locales/en.ts`
+- modified: `src/pages/404.astro`
+- modified: `src/pages/panel/index.astro`
+- modified: `src/pages/panel/invoices.astro`
+- modified: `src/pages/panel/settings.astro`
+- …and 5 more
+
 ## Polish the design of the whole site (#3)
 
 2026-12-23 23:39 · Vianz · [`e7cae90`](https://github.com/Viaanz/QA-Core/commit/e7cae903763ab1d88547376c42dec7f518ea943b)
