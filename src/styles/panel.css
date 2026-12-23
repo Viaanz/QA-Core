@@ -1,0 +1,262 @@
+/* Global on purpose: most of the panel is created in the browser. */
+.panel {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.panel aside {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 24px 20px;
+}
+
+.panel aside nav {
+  margin-block: 32px auto;
+}
+
+.panel aside nav a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding-inline: 14px;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.panel aside nav a:hover {
+  background: var(--blue-deep);
+}
+
+.panel aside nav a[aria-current] {
+  background: #fff;
+  color: var(--blue);
+}
+
+.account p {
+  margin-bottom: 10px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.account .button {
+  width: 100%;
+}
+
+.panel main {
+  padding: clamp(24px, 4vw, 56px) clamp(16px, 4vw, 56px);
+}
+
+.panel h1 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.panel h2 {
+  font-size: 1.35rem;
+  font-stretch: 100%;
+  letter-spacing: 0;
+}
+
+.head,
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.toolbar {
+  justify-content: flex-start;
+  margin-block: 24px 16px;
+}
+
+.toolbar .field {
+  flex: 1 1 200px;
+  max-width: 320px;
+  margin: 0;
+}
+
+.toolbar .error:empty {
+  display: none;
+}
+
+.limit {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.notice {
+  margin-top: 56px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.empty {
+  padding: 40px 24px;
+  border-radius: 10px;
+  background: var(--tint);
+  text-align: center;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th {
+  padding: 12px 12px 12px 0;
+  border-bottom: 2px solid var(--ink);
+  text-align: left;
+}
+
+td {
+  padding: 12px 12px 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+td b {
+  overflow-wrap: anywhere;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.small {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--field);
+  border-radius: 6px;
+  background: none;
+  font-weight: 600;
+}
+
+.small:hover:enabled {
+  border-color: var(--link);
+}
+
+.small.remove {
+  color: var(--red-ink);
+}
+
+td select {
+  max-width: 160px;
+  min-height: 44px;
+}
+
+dialog {
+  width: min(500px, 100% - 32px);
+  padding: clamp(22px, 4vw, 36px);
+  border: 0;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+dialog::backdrop {
+  background: #0d0e18b3;
+}
+
+dialog h2 {
+  margin-bottom: 14px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+#toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 30;
+  max-width: calc(100vw - 40px);
+  padding: 14px 20px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  visibility: hidden;
+}
+
+#toast.visible {
+  visibility: visible;
+}
+
+@media (max-width: 900px) {
+  .panel {
+    display: block;
+  }
+
+  .panel aside {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    height: auto;
+    padding: 12px 16px;
+  }
+
+  .panel aside nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 8px 0 0;
+    overflow-x: auto;
+  }
+
+  .panel aside nav ul {
+    display: flex;
+    gap: 4px;
+  }
+
+  .panel aside nav li {
+    flex: none;
+  }
+
+  .panel aside nav a {
+    min-height: 44px;
+  }
+
+  .account p {
+    display: none;
+  }
+}
+
+/* On phones each table row becomes a block with labelled values. */
+@media (max-width: 700px) {
+  thead {
+    display: none;
+  }
+
+  tr {
+    display: block;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  td {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    padding: 5px 0;
+    border: 0;
+  }
+
+  td::before {
+    content: attr(data-label);
+    color: var(--muted);
+  }
+}

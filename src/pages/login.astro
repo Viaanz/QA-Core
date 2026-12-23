@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AuthCard from '../components/forms/AuthCard.astro';
+import Field from '../components/forms/Field.astro';
+import { demo } from '../data/catalog';
+import { link } from '../lib/link';
+import { t } from '../locales';
+---
+
+<Layout title={t.signIn.title}>
+  <AuthCard title={t.signIn.title} text={t.signIn.text(demo.email, demo.password)}>
+    <form id="login" action={link('/panel/')} novalidate data-testid="login-form">
+      <Field id="login-email" name="email" label={t.form.email} type="email" autocomplete="username" />
+      <Field id="login-password" name="password" label={t.form.password} type="password" autocomplete="current-password" />
+      <p class="error" role="alert" data-testid="login-error"></p>
+      <div class="actions">
+        <button class="button primary" data-testid="login-submit">{t.signIn.submit}</button>
+        <button type="button" class="button quiet" data-testid="login-demo" data-email={demo.email} data-password={demo.password}>{t.signIn.fillDemo}</button>
+      </div>
+      <p>{t.signIn.noAccount} <a href={link('/signup/')}>{t.signIn.signUp}</a></p>
+    </form>
+  </AuthCard>
+</Layout>
+
+<script>
+  import { signIn } from '../lib/store';
+  import { $, check, isEmail, values } from '../lib/ui';
+  import { t } from '../locales';
+
+  const form = $<HTMLFormElement>('#login');
+  const message = form.querySelector('[role=alert]')!;
+  const fill = $<HTMLButtonElement>('[data-testid=login-demo]');
+
+  fill.addEventListener('click', () => {
+    $<HTMLInputElement>('#login-email').value = fill.dataset.email!;
+    $<HTMLInputElement>('#login-password').value = fill.dataset.password!;
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    message.textContent = '';
+    const data = values(form);
+    const valid = check(form, {
+      email: !isEmail(data.email) && t.form.emailInvalid,
+      password: !data.password && t.signIn.passwordMissing,
+    });
+    if (!valid) return;
+    try {
+      if (await signIn(data.email, data.password)) location.assign(form.action);
+      else message.textContent = t.signIn.wrong;
+    } catch {
+      message.textContent = t.signIn.blocked;
+    }
+  });
+</script>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block: 20px;
+  }
+</style>

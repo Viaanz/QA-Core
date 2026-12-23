@@ -1,0 +1,172 @@
+---
+import { plans } from '../../data/catalog';
+import { link } from '../../lib/link';
+import { t } from '../../locales';
+---
+
+<section id="pricing" class="band">
+  <div class="wrap">
+    <div class="top">
+      <h2>{t.pricing.title}</h2>
+      <fieldset>
+        <legend>{t.pricing.period}</legend>
+        <label><input type="radio" name="billing" value="monthly" checked data-testid="billing-monthly" /> {t.pricing.monthly}</label>
+        <label><input type="radio" name="billing" value="yearly" data-testid="billing-yearly" /> {t.pricing.yearly}</label>
+      </fieldset>
+    </div>
+    <ul>
+      {plans.map((plan) => (
+        <li data-testid={`plan-${plan.id}`}>
+          <h3>{t.plans[plan.id].name}</h3>
+          <p>{t.plans[plan.id].text}</p>
+          <p class="price">
+            <b data-monthly={plan.price.monthly} data-yearly={plan.price.yearly} data-testid={`price-${plan.id}`}>{t.format.price(plan.price.monthly)}</b>
+            <span class="period">{t.pricing.per.monthly}</span>
+          </p>
+          <ul>
+            <li>{t.pricing.servers(plan.servers)}</li>
+            <li>{t.pricing.users(plan.users)}</li>
+            <li>{t.plans[plan.id].support}</li>
+          </ul>
+          <a
+            class="button"
+            href={`${link('/signup/')}?plan=${plan.id}&billing=monthly`}
+            data-testid={`choose-${plan.id}`}>{t.pricing.choose(t.plans[plan.id].name)}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import type { Billing } from '../../data/catalog';
+  import { t } from '../../locales';
+
+  const section = document.querySelector('#pricing')!;
+
+  function render() {
+    const billing = section.querySelector<HTMLInputElement>('input:checked')!.value as Billing;
+    for (const price of section.querySelectorAll<HTMLElement>('.price b')) {
+      price.textContent = t.format.price(Number(price.dataset[billing]));
+    }
+    for (const period of section.querySelectorAll('.period')) {
+      period.textContent = t.pricing.per[billing];
+    }
+    for (const button of section.querySelectorAll<HTMLAnchorElement>('a.button')) {
+      const url = new URL(button.href);
+      url.searchParams.set('billing', billing);
+      button.href = url.href;
+    }
+  }
+
+  section.addEventListener('change', render);
+  render();
+</script>
+
+<style>
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 40px;
+  }
+
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .wrap > ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: clamp(28px, 4vw, 48px);
+    border-radius: 12px;
+    background: var(--tint);
+    overflow: clip;
+  }
+
+  .wrap > ul > li {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(24px, 3vw, 44px);
+  }
+
+  .wrap > ul > li:nth-child(2) {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  h3 + p {
+    margin-top: 6px;
+  }
+
+  .price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin-block: 24px;
+  }
+
+  .price b {
+    font-size: clamp(2.8rem, 4.6vw, 4rem);
+    font-stretch: 112%;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  li li {
+    padding-block: 10px;
+    border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  }
+
+  a {
+    margin-top: 28px;
+    border-color: currentColor;
+    color: inherit;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  li:nth-child(2) > a {
+    border-color: #fff;
+    background: #fff;
+    color: var(--blue);
+  }
+
+  @media (max-width: 760px) {
+    .wrap > ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

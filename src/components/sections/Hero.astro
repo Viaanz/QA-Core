@@ -1,0 +1,65 @@
+---
+import Racks from './Racks.astro';
+import { link } from '../../lib/link';
+import { t } from '../../locales';
+---
+
+<section class="blue">
+  <div class="wrap">
+    <div>
+      <h1>{t.hero.title}</h1>
+      <p>{t.hero.text}</p>
+      <div class="actions">
+        <a class="button solid" href={link('/signup/')} data-testid="hero-signup">{t.hero.signUp}</a>
+        <a class="button outline" href={link('/login/')} data-testid="hero-demo">{t.hero.demo}</a>
+      </div>
+    </div>
+    <div class="art"><Racks /></div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-block: clamp(24px, 3vw, 40px) clamp(40px, 5vw, 72px);
+  }
+
+  .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 56px);
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+  }
+
+  p {
+    max-width: 32em;
+    margin-block: 24px 32px;
+    font-size: 1.1875rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .art {
+    width: 100%;
+    max-width: 660px;
+    justify-self: end;
+  }
+
+  @media (max-width: 760px) {
+    .wrap {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .art {
+      max-width: 480px;
+      justify-self: center;
+    }
+  }
+</style>

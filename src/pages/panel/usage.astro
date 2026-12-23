@@ -1,0 +1,149 @@
+---
+import PanelLayout from '../../layouts/PanelLayout.astro';
+import Field from '../../components/forms/Field.astro';
+import { t } from '../../locales';
+
+const ranges = [7, 30].map((days) => ({ value: String(days), label: t.usage.days(days) }));
+---
+
+<PanelLayout title={t.panel.nav.usage}>
+  <div class="toolbar" id="filters">
+    <Field id="usage-server" name="server" label={t.usage.server} options={[{ value: '', label: t.usage.allServers }]} />
+    <Field id="usage-range" name="range" label={t.usage.period} options={ranges} />
+  </div>
+  <div id="charts">
+    <section class="chart" data-testid="chart-cpu">
+      <h2>{t.usage.cpuTitle}</h2>
+      <p class="figure"><b id="cpu-figure" data-testid="cpu-figure"></b> {t.usage.cpuNote}</p>
+      <div class="plot" id="cpu"></div>
+    </section>
+    <section class="chart" data-testid="chart-traffic">
+      <h2>{t.usage.trafficTitle}</h2>
+      <p class="figure"><b id="traffic-figure" data-testid="traffic-figure"></b> {t.usage.trafficNote}</p>
+      <div class="plot" id="traffic"></div>
+    </section>
+    <details>
+      <summary>{t.usage.showTable}</summary>
+      <table data-testid="usage-table">
+        <thead><tr><th>{t.usage.day}</th><th>{t.usage.cpu}</th><th>{t.usage.traffic}</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </details>
+    <p class="limit">{t.usage.sample}</p>
+  </div>
+  <p class="empty" id="empty" data-testid="usage-empty" hidden>{t.usage.empty}</p>
+</PanelLayout>
+
+<script>
+  import { barChart, lineChart } from '../../lib/charts';
+  import { currentAccount, usage } from '../../lib/store';
+  import { $, cell, el, longDate } from '../../lib/ui';
+  import { t } from '../../locales';
+
+  const { percent, gigabytes } = t.format;
+
+  const picker = $<HTMLSelectElement>('#usage-server');
+  const range = $<HTMLSelectElement>('#usage-range');
+  const servers = currentAccount()?.servers ?? [];
+  picker.append(...servers.map((s) => el('option', { value: s.id }, s.name)));
+
+  function render() {
+    const selected = servers.filter((s) => !picker.value || s.id === picker.value);
+    const days = usage(selected, Number(range.value));
+    $('#charts').hidden = !days.length;
+    $('#empty').hidden = days.length > 0;
+    if (!days.length) return;
+
+    $('#cpu-figure').textContent = percent(Math.round(days.reduce((sum, d) => sum + d.cpu, 0) / days.length));
+    $('#traffic-figure').textContent = gigabytes(days.reduce((sum, d) => sum + d.traffic, 0));
+    lineChart($('#cpu'), days.map((d) => ({ date: d.date, value: d.cpu })), { format: percent, max: 100, label: t.usage.cpuChart });
+    barChart($('#traffic'), days.map((d) => ({ date: d.date, value: d.traffic })), { format: gigabytes, label: t.usage.trafficTitle });
+    $('#charts tbody').replaceChildren(...days.map((d) => el('tr', {},
+      cell(t.usage.day, longDate(d.date)), cell(t.usage.cpu, percent(d.cpu)), cell(t.usage.traffic, gigabytes(d.traffic)))));
+  }
+
+  $('#filters').addEventListener('change', render);
+  new ResizeObserver(render).observe($('#main'));
+</script>
+
+<style is:global>
+  .chart {
+    margin-block: 32px 48px;
+  }
+
+  .chart .figure {
+    color: var(--muted);
+  }
+
+  .chart .figure b {
+    color: var(--ink);
+    font-size: 2.6rem;
+    font-stretch: 112%;
+    line-height: 1.2;
+  }
+
+  .plot {
+    position: relative;
+    margin-top: 12px;
+  }
+
+  .plot svg {
+    display: block;
+    width: 100%;
+  }
+
+  .plot text {
+    fill: var(--muted);
+    font-size: 13px;
+  }
+
+  .plot .rule {
+    stroke: var(--line);
+  }
+
+  .plot .line {
+    fill: none;
+    stroke: var(--link);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  .plot .dot {
+    fill: var(--link);
+    stroke: var(--bg);
+    stroke-width: 2;
+  }
+
+  .plot .bar {
+    fill: var(--link);
+  }
+
+  .plot .bar.on {
+    fill: var(--ink);
+  }
+
+  .plot .cross {
+    stroke: var(--muted);
+  }
+
+  .tip {
+    position: absolute;
+    top: 0;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 0.875rem;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translateX(-50%);
+  }
+
+  #charts summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>

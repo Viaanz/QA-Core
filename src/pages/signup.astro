@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AuthCard from '../components/forms/AuthCard.astro';
+import Field from '../components/forms/Field.astro';
+import { billingOptions, plans } from '../data/catalog';
+import { link } from '../lib/link';
+import { t } from '../locales';
+
+const planOptions = plans.map((plan) => ({ value: plan.id, label: t.plans[plan.id].name }));
+---
+
+<Layout title={t.signUp.title}>
+  <AuthCard title={t.signUp.title} text={t.signUp.text}>
+    <form id="signup" action={link('/panel/')} novalidate data-testid="signup-form">
+      <Field id="signup-name" name="name" label={t.form.name} autocomplete="name" />
+      <Field id="signup-email" name="email" label={t.form.email} type="email" autocomplete="username" />
+      <Field id="signup-password" name="password" label={t.form.password} type="password" autocomplete="new-password" hint={t.form.passwordHint} />
+      <Field id="signup-plan" name="plan" label={t.form.plan} options={planOptions} />
+      <Field id="signup-billing" name="billing" label={t.form.billing} options={billingOptions} />
+      <p id="signup-price" class="price" data-testid="signup-price"></p>
+      <label class="option">
+        <input type="checkbox" id="signup-terms" name="terms" aria-describedby="signup-terms-error" data-testid="signup-terms" />
+        {t.signUp.terms}
+      </label>
+      <p class="error" id="signup-terms-error" data-testid="signup-terms-error"></p>
+      <p class="error" role="alert" data-testid="signup-error"></p>
+      <button class="button primary" data-testid="signup-submit">{t.signUp.submit}</button>
+      <p class="other">{t.signUp.hasAccount} <a href={link('/login/')}>{t.signUp.signIn}</a></p>
+    </form>
+  </AuthCard>
+</Layout>
+
+<script>
+  import { planById, plans, type Billing, type PlanId } from '../data/catalog';
+  import { signUp } from '../lib/store';
+  import { $, check, isEmail, passwordError, values } from '../lib/ui';
+  import { t } from '../locales';
+
+  const form = $<HTMLFormElement>('#signup');
+  const plan = $<HTMLSelectElement>('#signup-plan');
+  const billing = $<HTMLSelectElement>('#signup-billing');
+  const message = form.querySelector('[role=alert]')!;
+
+  // The pricing section links here with the chosen plan and billing period.
+  const query = new URLSearchParams(location.search);
+  if (plans.some((p) => p.id === query.get('plan'))) plan.value = query.get('plan')!;
+  if (query.get('billing') === 'yearly') billing.value = 'yearly';
+
+  function showPrice() {
+    const period = billing.value as Billing;
+    const price = t.format.money(planById(plan.value).price[period]);
+    $('#signup-price').textContent = t.signUp.price[period](price);
+  }
+  plan.addEventListener('change', showPrice);
+  billing.addEventListener('change', showPrice);
+  showPrice();
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    message.textContent = '';
+    const data = values(form);
+    const valid = check(form, {
+      name: !data.name.trim() && t.form.nameMissing,
+      email: !isEmail(data.email) && t.form.emailInvalid,
+      password: passwordError(data.password),
+      terms: !data.terms && t.signUp.termsMissing,
+    });
+    if (!valid) return;
+    try {
+      const created = await signUp({
+        name: data.name,
+        email: data.email,
+        password: data.password,
+        plan: data.plan as PlanId,
+        billing: data.billing as Billing,
+      });
+      if (created) location.assign(form.action);
+      else check(form, { email: t.signUp.emailTaken });
+    } catch {
+      message.textContent = t.signUp.blocked;
+    }
+  });
+</script>
+
+<style>
+  .price {
+    margin-bottom: 12px;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .button {
+    margin-block: 16px 20px;
+  }
+</style>

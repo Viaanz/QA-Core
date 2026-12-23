@@ -1,0 +1,90 @@
+---
+import { t } from '../../locales';
+---
+
+<section class="band">
+  <div class="wrap">
+    <h2>{t.workflow.title}</h2>
+    <ol>
+      {t.workflow.steps.map((step) => (
+        <li>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  section {
+    background: var(--tint);
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: clamp(32px, 5vw, 64px);
+  }
+
+  li {
+    position: relative;
+    padding: 36px 28px 0 0;
+  }
+
+  /* The line that joins the steps, and the stop on it. */
+  li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--link);
+  }
+
+  li::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--link);
+  }
+
+  li:last-child::after {
+    background: var(--red);
+  }
+
+  p {
+    margin-top: 8px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 760px) {
+    ol {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    li {
+      padding: 0 0 32px 44px;
+    }
+
+    li:last-child {
+      padding-bottom: 0;
+    }
+
+    li:not(:last-child)::before {
+      top: 4px;
+      left: 8px;
+      width: 4px;
+      height: 100%;
+    }
+
+    li::after {
+      top: 3px;
+    }
+  }
+</style>

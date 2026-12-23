@@ -1,0 +1,18 @@
+---
+// Public pages: header, content, footer.
+import Base from './Base.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+
+interface Props {
+  title?: string;
+}
+---
+
+<Base title={Astro.props.title}>
+  <Header />
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+  <Footer />
+</Base>

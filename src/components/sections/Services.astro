@@ -1,0 +1,99 @@
+---
+import { t } from '../../locales';
+
+const { title, lead, items } = t.services;
+
+// Static excerpt of the server list in the panel.
+const sample = [
+  { name: 'web-01', region: t.regions.warsaw, status: 'running' as const },
+  { name: 'api-01', region: t.regions.frankfurt, status: 'running' as const },
+  { name: 'staging', region: t.regions.virginia, status: 'stopped' as const },
+];
+---
+
+<section id="services" class="band">
+  <div class="wrap">
+    <h2>{title}</h2>
+    <div class="lead">
+      <div>
+        <h3>{lead.title}</h3>
+        <p>{lead.text}</p>
+      </div>
+      <ul class="sample" aria-label={lead.sample}>
+        {sample.map((server) => (
+          <li>
+            <b>{server.name}</b>
+            <span>{server.region}</span>
+            <span class={`status ${server.status}`}>{t.status[server.status]}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <ul class="items">
+      {items.map((item) => (
+        <li>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 80px);
+    margin-block: clamp(32px, 5vw, 64px);
+  }
+
+  .lead h3 {
+    font-size: 1.6rem;
+  }
+
+  h3 + p {
+    margin-top: 10px;
+    color: var(--muted);
+  }
+
+  .sample {
+    padding: clamp(12px, 2vw, 24px) clamp(20px, 3vw, 36px);
+    border-radius: 10px;
+    background: var(--tint);
+  }
+
+  .sample li {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr auto;
+    gap: 12px;
+    padding-block: 20px;
+  }
+
+  .sample li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .sample b {
+    font-size: 1.1875rem;
+  }
+
+  .items {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px clamp(24px, 4vw, 56px);
+  }
+
+  .items li {
+    padding-top: 20px;
+    border-top: 2px solid var(--ink);
+  }
+
+  @media (max-width: 760px) {
+    .lead,
+    .items {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

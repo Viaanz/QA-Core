@@ -1,0 +1,82 @@
+---
+import Logo from './Logo.astro';
+import { footer, siteName } from '../../data/site';
+import { t } from '../../locales';
+---
+
+<footer>
+  <div class="wrap">
+    <div class="about">
+      <Logo />
+      <p>{t.site.description}</p>
+    </div>
+    {footer.map((group) => (
+      <nav aria-label={group.title}>
+        <h2>{group.title}</h2>
+        <ul>
+          {group.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+        </ul>
+      </nav>
+    ))}
+    <p class="legal">© {new Date().getFullYear()} {siteName}. {t.site.notice}</p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding-block: clamp(40px, 5vw, 72px) 28px;
+    background: #0d0e18;
+    color: #fff;
+  }
+
+  .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+    gap: 36px clamp(24px, 5vw, 72px);
+  }
+
+  .about p {
+    max-width: 26em;
+    margin-top: 12px;
+    color: #b0b2c2;
+  }
+
+  h2 {
+    margin-block: 10px 8px;
+    font-size: 1.0625rem;
+    font-stretch: 100%;
+    letter-spacing: 0;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #dadbe6;
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .legal {
+    grid-column: 1 / -1;
+    padding-top: 20px;
+    border-top: 1px solid #333649;
+    color: #b0b2c2;
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 760px) {
+    .wrap {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
