@@ -21,6 +21,7 @@
 .panel aside nav a {
   display: flex;
   align-items: center;
+  gap: 12px;
   min-height: 48px;
   padding-inline: 18px;
   border-radius: 99px;
@@ -29,7 +30,16 @@
   text-decoration: none;
 }
 
-.panel aside nav a:hover {
+.panel aside nav svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.panel aside nav a:hover:not([aria-current]) {
   background: var(--blue-deep);
 }
 
@@ -110,14 +120,18 @@ table {
 }
 
 th {
-  padding: 12px 12px 12px 0;
+  padding: 12px;
   border-bottom: 2px solid var(--field);
   text-align: left;
 }
 
 td {
-  padding: 12px 12px 12px 0;
+  padding: 12px;
   border-bottom: 1px solid var(--line);
+}
+
+tbody tr:hover {
+  background: var(--tint);
 }
 
 td b {
@@ -241,7 +255,7 @@ dialog h2 {
 
   tr {
     display: block;
-    padding-block: 14px;
+    padding: 14px 12px;
     border-bottom: 1px solid var(--line);
   }
 

@@ -64,10 +64,11 @@ export const footer = [
   },
 ];
 
+/** Icons are line drawings on a 24 by 24 grid. */
 export const panelNav = [
-  { label: t.panel.nav.servers, href: link('/panel/') },
-  { label: t.panel.nav.usage, href: link('/panel/usage/') },
-  { label: t.panel.nav.invoices, href: link('/panel/invoices/') },
-  { label: t.panel.nav.users, href: link('/panel/users/') },
-  { label: t.panel.nav.settings, href: link('/panel/settings/') },
+  { label: t.panel.nav.servers, icon: 'M4 5h16v6H4ZM4 14h16v6H4ZM7.5 8h.01M7.5 17h.01', href: link('/panel/') },
+  { label: t.panel.nav.usage, icon: 'M4 19V5M4 19h16M7.5 15l4-4 3 2.5L20 7.5', href: link('/panel/usage/') },
+  { label: t.panel.nav.invoices, icon: 'M6 3h12v18l-3-2-3 2-3-2-3 2ZM9.5 8h5M9.5 12h5', href: link('/panel/invoices/') },
+  { label: t.panel.nav.users, icon: 'M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM5 20a7 7 0 0 1 14 0', href: link('/panel/users/') },
+  { label: t.panel.nav.settings, icon: 'M4 7h8M18 7h2M4 17h2M12 17h8M15 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM9 14.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z', href: link('/panel/settings/') },
 ];

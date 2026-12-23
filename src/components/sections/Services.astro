@@ -9,6 +9,15 @@ const sample = [
   { name: 'api-01', region: t.regions.frankfurt, status: 'running' as const },
   { name: 'staging', region: t.regions.virginia, status: 'stopped' as const },
 ];
+
+// Heights of the bars in the usage picture.
+const bars = [38, 54, 46, 70, 62, 96, 58];
+
+const people = [
+  { x: 64, tone: 'cool' },
+  { x: 160, tone: 'paper' },
+  { x: 256, tone: 'warm' },
+];
 ---
 
 <section id="services" class="band">
@@ -32,6 +41,37 @@ const sample = [
     <ul class="items">
       {Object.entries(items).map(([id, item]) => (
         <li id={`service-${id}`}>
+          <svg viewBox="0 0 320 150" aria-hidden="true">
+            {id === 'usage' && (
+              <>
+                <path class="grid" d="M24 40h272M24 80h272M24 120h272"></path>
+                {bars.map((height, i) => (
+                  <rect class={i === 5 ? 'warm' : 'cool'} x={34 + i * 37} y={120 - height} width="22" height={height} rx="5"></rect>
+                ))}
+              </>
+            )}
+            {id === 'invoices' && (
+              <>
+                <rect class="back" x="126" y="20" width="106" height="110" rx="12" transform="rotate(7 180 75)"></rect>
+                <rect class="paper" x="92" y="14" width="116" height="122" rx="12"></rect>
+                <path class="ink" d="M110 40h44M110 64h80M110 82h80M110 100h52"></path>
+                <circle class="warm" cx="204" cy="108" r="23"></circle>
+                <path class="tick" d="m194 109 7 7 13-15"></path>
+              </>
+            )}
+            {id === 'team' && (
+              <>
+                <path class="link" d="M64 80h192"></path>
+                {people.map(({ x, tone }) => (
+                  <g transform={`translate(${x} 80)`}>
+                    <circle class="disc" r="34"></circle>
+                    <circle class={tone} cy="-10" r="11"></circle>
+                    <path class={tone} d="M-20 21a20 17 0 0 1 40 0Z"></path>
+                  </g>
+                ))}
+              </>
+            )}
+          </svg>
           <h3>{item.title}</h3>
           <p>{item.text}</p>
         </li>
@@ -82,17 +122,95 @@ const sample = [
   .items {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px clamp(24px, 4vw, 56px);
+    gap: 20px;
   }
 
   .items li {
-    padding-top: 20px;
-    border-top: 2px solid var(--line);
+    padding: 14px 14px 28px;
+    border-radius: var(--round);
+    background: var(--tint);
+  }
+
+  .items h3,
+  .items p {
+    padding-inline: 14px;
+  }
+
+  .items h3 {
+    font-size: 1.375rem;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    background: var(--blue);
+  }
+
+  .items li:hover {
+    background: #2a4178;
+  }
+
+  .items li:hover p {
+    color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .items li {
+      transition: background-color 0.18s;
+    }
+  }
+
+  .cool {
+    fill: var(--action);
+  }
+
+  .warm {
+    fill: #f3bd9a;
+  }
+
+  .paper {
+    fill: #dfe7f8;
+  }
+
+  .back {
+    fill: #7f98d3;
+  }
+
+  .disc {
+    fill: #3b59a3;
+  }
+
+  .grid,
+  .link,
+  .ink,
+  .tick {
+    fill: none;
+    stroke: #4d67a4;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .link {
+    stroke: #7f98d3;
+    stroke-width: 3;
+  }
+
+  .ink {
+    stroke: #8fa3d0;
+    stroke-width: 6;
+  }
+
+  .tick {
+    stroke: var(--on-action);
+    stroke-width: 5;
+    stroke-linejoin: round;
   }
 
   /* The item chosen in the header menu. */
   .items li:target {
-    border-color: var(--action);
+    outline: 3px solid var(--action);
   }
 
   @media (max-width: 760px) {

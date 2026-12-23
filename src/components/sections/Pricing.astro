@@ -10,8 +10,8 @@ import { t } from '../../locales';
       <h2>{t.pricing.title}</h2>
       <fieldset>
         <legend>{t.pricing.period}</legend>
-        <label><input type="radio" name="billing" value="monthly" checked data-testid="billing-monthly" /> {t.pricing.monthly}</label>
-        <label><input type="radio" name="billing" value="yearly" data-testid="billing-yearly" /> {t.pricing.yearly}</label>
+        <label><input type="radio" name="billing" value="monthly" checked data-testid="billing-monthly" /><span>{t.pricing.monthly}</span></label>
+        <label><input type="radio" name="billing" value="yearly" data-testid="billing-yearly" /><span>{t.pricing.yearly}</span></label>
       </fieldset>
     </div>
     <ul>
@@ -74,11 +74,12 @@ import { t } from '../../locales';
 
   fieldset {
     display: flex;
-    flex-wrap: wrap;
-    gap: 4px 28px;
+    gap: 4px;
     margin: 0;
-    padding: 0;
+    padding: 5px;
     border: 0;
+    border-radius: 99px;
+    background: var(--tint);
   }
 
   legend {
@@ -90,12 +91,42 @@ import { t } from '../../locales';
   }
 
   label {
+    position: relative;
+  }
+
+  /* The radio button covers its label, which is drawn as one half of a switch. */
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  label span {
     display: flex;
     align-items: center;
-    gap: 10px;
+    height: 100%;
     min-height: 44px;
+    padding: 6px 18px;
+    border-radius: 99px;
     font-weight: 600;
-    cursor: pointer;
+    line-height: 1.25;
+  }
+
+  label:hover span {
+    background: #35549c;
+  }
+
+  input:checked + span {
+    background: var(--action);
+    color: var(--on-action);
+  }
+
+  input:focus-visible + span {
+    outline: 3px solid var(--red);
+    outline-offset: 3px;
   }
 
   .wrap > ul {

@@ -21,7 +21,12 @@ const { title } = Astro.props;
       <nav aria-label={t.panel.label}>
         <ul>
           {panelNav.map((item) => (
-            <li><a href={item.href} aria-current={item.label === title ? 'page' : undefined}>{item.label}</a></li>
+            <li>
+              <a href={item.href} aria-current={item.label === title ? 'page' : undefined}>
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d={item.icon}></path></svg>
+                {item.label}
+              </a>
+            </li>
           ))}
         </ul>
       </nav>
