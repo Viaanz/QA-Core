@@ -16,7 +16,7 @@ import { t } from '../../locales';
     </div>
     <div class="row">
       <button type="button" class="previous" aria-label={t.pricing.previous} data-step="-1" data-testid="plans-previous">
-        <svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><path d="m14 6-6 6 6 6"></path></svg>
+        <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="m14 6-6 6 6 6"></path></svg>
       </button>
       <ul class="plans" tabindex="0" aria-label={t.pricing.title} data-testid="plans">
         {plans.map((plan) => (
@@ -40,7 +40,7 @@ import { t } from '../../locales';
         ))}
       </ul>
       <button type="button" class="next" aria-label={t.pricing.next} data-step="1" data-testid="plans-next">
-        <svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><path d="m10 6 6 6-6 6"></path></svg>
+        <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="m10 6 6 6-6 6"></path></svg>
       </button>
     </div>
   </div>
@@ -119,13 +119,13 @@ import { t } from '../../locales';
     z-index: 1;
     display: grid;
     place-items: center;
-    width: 88px;
-    height: 240px;
-    margin-top: -120px;
+    width: 56px;
+    height: 120px;
+    margin-top: -60px;
     padding: 0;
     /* Frosted glass: the plan behind it shows through, blurred. */
     border: 1px solid #e6ecfa59;
-    border-radius: 36px;
+    border-radius: 28px;
     background: linear-gradient(145deg, #e6ecfa47, #93bdff1f 55%, #e6ecfa2e);
     color: var(--ink);
     box-shadow: 0 12px 32px #060b1880, inset 0 1px 0 #e6ecfa66;
