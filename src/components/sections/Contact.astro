@@ -24,8 +24,8 @@ import { t } from '../../locales';
     </div>
     <form novalidate data-testid="contact-form">
       <div class="pair">
-        <Field id="contact-name" name="name" label={t.form.name} autocomplete="name" />
-        <Field id="contact-email" name="email" label={t.form.email} type="email" autocomplete="email" />
+        <Field id="contact-name" name="name" label={t.form.name} autocomplete="name" placeholder={t.contact.nameExample} />
+        <Field id="contact-email" name="email" label={t.form.email} type="email" autocomplete="email" placeholder={t.form.emailExample} />
       </div>
       <fieldset>
         <legend>{t.contact.topic}</legend>
@@ -36,7 +36,7 @@ import { t } from '../../locales';
           </label>
         ))}
       </fieldset>
-      <Field id="contact-message" name="message" label={t.contact.message} rows={5} />
+      <Field id="contact-message" name="message" label={t.contact.message} placeholder={t.contact.messageExample} rows={5} />
       <button class="button primary" data-testid="contact-submit">{t.contact.submit}</button>
       <p class="result" role="status" data-testid="contact-result"></p>
     </form>
