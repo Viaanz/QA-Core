@@ -20,8 +20,9 @@ import { t } from '../../locales';
       </svg>
     </div>
     <div>
+      {/* Items that share a name close each other. */}
       {t.questions.items.map((item, i) => (
-        <details open={i === 0}>
+        <details name="questions" open={i === 0}>
           <summary>{item.q}</summary>
           <p>{item.a}</p>
         </details>
