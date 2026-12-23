@@ -1,5 +1,37 @@
 # Changelog
 
+## Polish the design of the whole site (#3)
+
+2026-12-23 23:39 · Vianz · [`e7cae90`](https://github.com/Viaanz/QA-Core/commit/e7cae903763ab1d88547376c42dec7f518ea943b)
+
+Changes: the header menu opens as one block across the whole header, with the account buttons at the right edge. Services, pricing, questions, sign-in and the panel have a new look. The three plans stand side by side and only the one under the pointer is highlighted. One question is open at a time. Quotes open from the footer.
+
+Introduces: a city of server towers at the top of the page, a newsletter card, a language list and a back to top button in the footer, and a sign out button in the header.
+
+**Files:**
+
+- modified: `src/components/forms/AuthCard.astro`
+- modified: `src/components/layout/Footer.astro`
+- modified: `src/components/layout/Header.astro`
+- added: `src/components/layout/Newsletter.astro`
+- added: `src/components/sections/City.astro`
+- modified: `src/components/sections/Contact.astro`
+- modified: `src/components/sections/Faq.astro`
+- modified: `src/components/sections/Hero.astro`
+- modified: `src/components/sections/Pricing.astro`
+- deleted: `src/components/sections/Racks.astro`
+- modified: `src/components/sections/Services.astro`
+- modified: `src/components/sections/Testimonials.astro`
+- modified: `src/components/sections/Workflow.astro`
+- modified: `src/data/site.ts`
+- modified: `src/layouts/Base.astro`
+- modified: `src/layouts/PanelLayout.astro`
+- modified: `src/locales/en.ts`
+- modified: `src/locales/index.ts`
+- modified: `src/pages/index.astro`
+- modified: `src/styles/forms.css`
+- …and 1 more
+
 ## Redesign the site as an evening sky with clouds (#2)
 
 2026-12-23 22:51 · Vianz · [`7ee9789`](https://github.com/Viaanz/QA-Core/commit/7ee97893242f3ddb2628c07d8bb8de09fccd32ae)
