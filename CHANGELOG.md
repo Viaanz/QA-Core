@@ -1,5 +1,18 @@
 # Changelog
 
+## Stretch the header across the page (#5)
+
+2026-12-24 00:38 · Vianz · [`0b5717c`](https://github.com/Viaanz/QA-Core/commit/0b5717c32a8735dce1c5388c70638b564b617762)
+
+Changes: The header lies at the top edge, stays clear over the picture and turns to glass after scrolling or with an open menu.
+
+Introduces: A line in the menu marks the section in view.
+
+**Files:**
+
+- modified: `src/components/layout/Header.astro`
+- modified: `src/styles/global.css`
+
 ## Give the site a dark glass look (#4)
 
 2026-12-24 00:20 · Vianz · [`22476a0`](https://github.com/Viaanz/QA-Core/commit/22476a0789aa7d8088a2180446dd2e131c3e2760)
