@@ -14,7 +14,7 @@ const sample = [
 <section id="services" class="band">
   <div class="wrap">
     <h2>{title}</h2>
-    <div class="lead">
+    <div class="lead" id="service-servers">
       <div>
         <h3>{lead.title}</h3>
         <p>{lead.text}</p>
@@ -30,8 +30,8 @@ const sample = [
       </ul>
     </div>
     <ul class="items">
-      {items.map((item) => (
-        <li>
+      {Object.entries(items).map(([id, item]) => (
+        <li id={`service-${id}`}>
           <h3>{item.title}</h3>
           <p>{item.text}</p>
         </li>
@@ -88,6 +88,11 @@ const sample = [
   .items li {
     padding-top: 20px;
     border-top: 2px solid var(--line);
+  }
+
+  /* The item chosen in the header menu. */
+  .items li:target {
+    border-color: var(--action);
   }
 
   @media (max-width: 760px) {

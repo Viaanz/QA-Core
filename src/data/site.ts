@@ -1,16 +1,47 @@
 // Site name and links. The texts are in src/locales.
 import { link } from '../lib/link';
 import { t } from '../locales';
+import { plans } from './catalog';
 
 const repo = 'https://github.com/Viaanz/QA-Core';
 
 export const siteName = 'QA-Core';
 
-export const nav = [
-  { label: t.nav.services, href: link('/#services') },
-  { label: t.nav.pricing, href: link('/#pricing') },
-  { label: t.nav.questions, href: link('/#questions') },
-  { label: t.nav.contact, href: link('/#contact') },
+interface NavItem {
+  id: string;
+  label: string;
+  href: string;
+  /** Items with a list open a dropdown menu in the header. */
+  menu?: { id: string; label: string; hint: string; href: string }[];
+}
+
+const { lead, items } = t.services;
+
+export const nav: NavItem[] = [
+  {
+    id: 'services',
+    label: t.nav.services,
+    href: link('/#services'),
+    menu: [
+      { id: 'servers', label: lead.title, hint: t.nav.hints.servers, href: link('/#service-servers') },
+      { id: 'usage', label: items.usage.title, hint: t.nav.hints.usage, href: link('/#service-usage') },
+      { id: 'invoices', label: items.invoices.title, hint: t.nav.hints.invoices, href: link('/#service-invoices') },
+      { id: 'team', label: items.team.title, hint: t.nav.hints.team, href: link('/#service-team') },
+    ],
+  },
+  {
+    id: 'pricing',
+    label: t.nav.pricing,
+    href: link('/#pricing'),
+    menu: plans.map((plan) => ({
+      id: plan.id,
+      label: t.plans[plan.id].name,
+      hint: t.nav.hints.plan(plan.servers, t.format.price(plan.price.monthly)),
+      href: link(`/#plan-${plan.id}`),
+    })),
+  },
+  { id: 'questions', label: t.nav.questions, href: link('/#questions') },
+  { id: 'contact', label: t.nav.contact, href: link('/#contact') },
 ];
 
 export const footer = [

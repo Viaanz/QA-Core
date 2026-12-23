@@ -16,7 +16,7 @@ import { t } from '../../locales';
     </div>
     <ul>
       {plans.map((plan) => (
-        <li data-testid={`plan-${plan.id}`}>
+        <li id={`plan-${plan.id}`} data-testid={`plan-${plan.id}`}>
           <h3>{t.plans[plan.id].name}</h3>
           <p>{t.plans[plan.id].text}</p>
           <p class="price">
@@ -117,6 +117,11 @@ import { t } from '../../locales';
     background: #35549c;
   }
 
+  /* The plan chosen in the header menu. */
+  .wrap > ul > li:target {
+    outline: 3px solid var(--action);
+  }
+
   h3 {
     font-size: 1.5rem;
   }
@@ -146,8 +151,22 @@ import { t } from '../../locales';
     border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
   }
 
+  /* Keeps the prices and buttons of the three plans on one line. */
+  @media (min-width: 761px) {
+    h3 + p {
+      min-height: 3.2em;
+    }
+
+    a.button {
+      margin-top: auto;
+    }
+  }
+
+  li li:last-child {
+    margin-bottom: 28px;
+  }
+
   a {
-    margin-top: 28px;
     border-color: currentColor;
     color: inherit;
   }

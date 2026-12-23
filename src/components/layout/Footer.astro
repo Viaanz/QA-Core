@@ -6,10 +6,6 @@ import { t } from '../../locales';
 
 <footer>
   <div class="wrap">
-    <div class="about">
-      <Logo />
-      <p>{t.site.description}</p>
-    </div>
     {footer.map((group) => (
       <nav aria-label={group.title}>
         <h2>{group.title}</h2>
@@ -18,6 +14,10 @@ import { t } from '../../locales';
         </ul>
       </nav>
     ))}
+    <div class="about">
+      <Logo />
+      <p>{t.site.description}</p>
+    </div>
     <p class="legal">© {new Date().getFullYear()} {siteName}. {t.site.notice}</p>
   </div>
 </footer>
@@ -31,12 +31,19 @@ import { t } from '../../locales';
 
   .wrap {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 2fr);
     gap: 36px clamp(24px, 5vw, 72px);
   }
 
+  /* Bottom right corner. */
+  .about {
+    align-self: end;
+    justify-self: end;
+    text-align: right;
+  }
+
   .about p {
-    max-width: 26em;
+    max-width: 24em;
     margin-top: 12px;
     color: var(--muted);
   }

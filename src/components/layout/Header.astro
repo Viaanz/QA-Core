@@ -8,11 +8,30 @@ import { t } from '../../locales';
 <header>
   <div class="wrap bar">
     <Logo />
-    <button type="button" aria-expanded="false" aria-controls="site-nav">{t.header.menu}</button>
+    <button type="button" class="toggle" aria-expanded="false" aria-controls="site-nav" data-testid="nav-toggle">{t.header.menu}</button>
     <nav id="site-nav" aria-label={t.header.label}>
-      <ul>
-        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-        <li class="guest"><a href={link('/login/')} data-testid="nav-login">{t.header.signIn}</a></li>
+      <ul class="items">
+        {nav.map((item) => item.menu ? (
+          <li class="group">
+            <button type="button" class="item" aria-expanded="false" aria-controls={`menu-${item.id}`} data-testid={`nav-${item.id}`}>
+              {item.label}
+              <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"></path></svg>
+            </button>
+            <ul class="menu" id={`menu-${item.id}`} data-testid={`menu-${item.id}`}>
+              {item.menu.map((entry) => (
+                <li>
+                  <a href={entry.href} data-testid={`menu-${item.id}-${entry.id}`}>
+                    <b>{entry.label}</b>
+                    <span>{entry.hint}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ) : (
+          <li><a class="item" href={item.href} data-testid={`nav-${item.id}`}>{item.label}</a></li>
+        ))}
+        <li class="guest"><a class="item" href={link('/login/')} data-testid="nav-login">{t.header.signIn}</a></li>
         <li class="guest"><a class="button primary" href={link('/signup/')} data-testid="nav-signup">{t.header.signUp}</a></li>
         <li class="member" hidden><a class="button primary" href={link('/panel/')} data-testid="nav-panel">{t.header.panel}</a></li>
       </ul>
@@ -24,22 +43,49 @@ import { t } from '../../locales';
   import { currentAccount } from '../../lib/store';
 
   const header = document.querySelector('header')!;
-  const button = header.querySelector('button')!;
-  const setOpen = (open: boolean) => button.setAttribute('aria-expanded', String(open));
+  const toggle = header.querySelector<HTMLElement>('.toggle')!;
+  const groups = [...header.querySelectorAll<HTMLElement>('.group > button')];
 
-  button.addEventListener('click', () => {
-    setOpen(button.getAttribute('aria-expanded') !== 'true');
+  const isOpen = (button: HTMLElement) => button.getAttribute('aria-expanded') === 'true';
+  const setOpen = (button: HTMLElement, open: boolean) => button.setAttribute('aria-expanded', String(open));
+
+  /** Closes every dropdown except the given one. */
+  function closeGroups(except?: HTMLElement) {
+    for (const button of groups) if (button !== except) setOpen(button, false);
+  }
+
+  toggle.addEventListener('click', () => {
+    setOpen(toggle, !isOpen(toggle));
+    closeGroups();
   });
 
+  for (const button of groups) {
+    button.addEventListener('click', () => {
+      closeGroups(button);
+      setOpen(button, !isOpen(button));
+    });
+    button.parentElement!.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget as Node | null;
+      if (next && !button.parentElement!.contains(next)) setOpen(button, false);
+    });
+  }
+
   header.querySelector('nav')!.addEventListener('click', (event) => {
-    if ((event.target as Element).closest('a')) setOpen(false);
+    if (!(event.target as Element).closest('a')) return;
+    closeGroups();
+    setOpen(toggle, false);
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target as Element).closest('.group')) closeGroups();
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
-      setOpen(false);
-      button.focus();
-    }
+    if (event.key !== 'Escape') return;
+    const open = groups.find(isOpen) ?? (isOpen(toggle) ? toggle : undefined);
+    if (!open) return;
+    setOpen(open, false);
+    open.focus();
   });
 
   if (currentAccount()) {
@@ -65,76 +111,159 @@ import { t } from '../../locales';
     padding-block: 10px;
   }
 
-  ul {
+  .items {
     display: flex;
     align-items: center;
     gap: 28px;
   }
 
-  nav a:not(.button) {
+  .group {
+    position: relative;
+  }
+
+  .item {
     display: flex;
     align-items: center;
+    gap: 8px;
     min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
     color: var(--ink);
+    font: inherit;
     font-weight: 550;
     text-decoration: none;
   }
 
-  nav a:not(.button):hover {
-    text-decoration: underline;
-    text-underline-offset: 5px;
+  .item:hover,
+  .item[aria-expanded='true'] {
+    color: var(--action);
   }
 
-  button {
+  .item svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+
+  .item[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: -20px;
+    width: 300px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--round);
+    background: var(--tint);
+    box-shadow: 0 18px 40px #080e1d99;
+  }
+
+  [aria-expanded='true'] + .menu {
+    display: block;
+  }
+
+  .menu a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 16px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .menu a:hover {
+    background: var(--blue);
+  }
+
+  .menu b,
+  .menu span {
+    display: block;
+  }
+
+  .menu span {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  .toggle {
     display: none;
     min-height: 44px;
-    padding: 8px 16px;
+    padding: 8px 18px;
     border: 2px solid var(--field);
     border-radius: 99px;
     background: none;
     color: var(--ink);
-    font: inherit;
     font-weight: 650;
-    cursor: pointer;
   }
 
-  @media (max-width: 860px) {
-    button {
+  @media (max-width: 1000px) {
+    .toggle {
       display: block;
     }
 
     nav {
       display: none;
       flex-basis: 100%;
-      padding-bottom: 16px;
+      max-height: calc(100dvh - 72px);
+      padding-block: 8px;
+      overflow-y: auto;
     }
 
-    button[aria-expanded='true'] + nav {
+    .toggle[aria-expanded='true'] + nav {
       display: block;
     }
 
-    ul {
+    .items {
       display: block;
     }
 
-    nav a:not(.button) {
-      min-height: 48px;
+    .item {
+      justify-content: space-between;
+      width: 100%;
+      min-height: 50px;
+    }
+
+    .items > li + li:not(.member) {
       border-top: 1px solid var(--line);
+    }
+
+    /* Inside the phone menu a dropdown unfolds in place. */
+    .menu {
+      position: static;
+      width: auto;
+      margin-bottom: 12px;
+      padding: 4px;
+      border: 0;
+      box-shadow: none;
     }
 
     .button {
       width: 100%;
-      margin-top: 8px;
+      margin-top: 10px;
     }
   }
 
   @media (scripting: none) {
-    button {
+    .toggle {
       display: none;
     }
 
     nav {
       display: block;
+    }
+
+    .menu {
+      display: block;
+      position: static;
+    }
+
+    .items {
+      flex-wrap: wrap;
     }
   }
 </style>

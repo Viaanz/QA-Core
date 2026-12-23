@@ -1,20 +1,41 @@
 ---
+import Cloud from './Cloud.astro';
 import Field from '../forms/Field.astro';
 import { t } from '../../locales';
 ---
 
 <section id="contact" class="band">
-  <div class="wrap">
-    <div>
+  <div class="wrap card">
+    <div class="sky">
       <h2>{t.contact.title}</h2>
       <p>{t.contact.text}</p>
+      <svg viewBox="0 0 420 330" aria-hidden="true">
+        <circle cx="318" cy="92" r="58" fill="#f3d3b4"></circle>
+        <Cloud x={352} y={150} scale={0.42} fill="#4a63a0" rim="#7f98d3" />
+        <path class="trail" d="M-10 300C90 300 60 190 128 196s34 74-8 62 10-92 88-108"></path>
+        <g transform="translate(206 96) rotate(-8)">
+          <path fill="#e6ecfa" d="M0 44 104 0 62 88 44 58Z"></path>
+          <path fill="#9fb3de" d="M44 58 104 0 40 80Z"></path>
+          <path fill="#c9d6f2" d="M0 44 104 0 44 58Z"></path>
+        </g>
+        <Cloud x={70} y={352} scale={0.85} fill="#33497f" rim="#6f89c6" />
+        <Cloud x={330} y={350} fill="#283d70" rim="#4d67a4" />
+      </svg>
     </div>
     <form novalidate data-testid="contact-form">
       <div class="pair">
         <Field id="contact-name" name="name" label={t.form.name} autocomplete="name" />
         <Field id="contact-email" name="email" label={t.form.email} type="email" autocomplete="email" />
       </div>
-      <Field id="contact-topic" name="topic" label={t.contact.topic} options={t.contact.topics} />
+      <fieldset>
+        <legend>{t.contact.topic}</legend>
+        {t.contact.topics.map((topic, i) => (
+          <label>
+            <input type="radio" name="topic" value={topic} checked={i === 0} data-testid={`contact-topic-${i + 1}`} />
+            <span>{topic}</span>
+          </label>
+        ))}
+      </fieldset>
       <Field id="contact-message" name="message" label={t.contact.message} rows={5} />
       <button class="button primary" data-testid="contact-submit">{t.contact.submit}</button>
       <p class="result" role="status" data-testid="contact-result"></p>
@@ -46,18 +67,52 @@ import { t } from '../../locales';
 
 <style>
   section {
-    background: var(--tint);
+    padding-top: 0;
   }
 
-  .wrap {
+  .card {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 28px clamp(32px, 5vw, 72px);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    border-radius: 32px;
+    background: var(--tint);
+    overflow: clip;
   }
 
-  h2 + p {
-    margin-top: 16px;
-    color: var(--muted);
+  .sky {
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(#22386d, #3a5596 60%, #7d73a3);
+  }
+
+  .sky h2,
+  .sky p {
+    padding-inline: clamp(24px, 3.5vw, 48px);
+  }
+
+  .sky h2 {
+    padding-top: clamp(28px, 4vw, 52px);
+  }
+
+  .sky p {
+    margin-top: 14px;
+  }
+
+  .sky svg {
+    display: block;
+    width: 100%;
+    margin-top: auto;
+  }
+
+  .trail {
+    fill: none;
+    stroke: #c9d6f2;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 1 10;
+  }
+
+  form {
+    padding: clamp(24px, 4vw, 52px);
   }
 
   .pair {
@@ -66,15 +121,75 @@ import { t } from '../../locales';
     column-gap: 20px;
   }
 
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 22px;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-bottom: 8px;
+    padding: 0;
+    font-weight: 600;
+  }
+
+  label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  /* The radio button covers its label, which is drawn as a chip. */
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  label span {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 18px;
+    border: 2px solid var(--field);
+    border-radius: 99px;
+    font-weight: 600;
+  }
+
+  label:hover span {
+    border-color: var(--action);
+  }
+
+  input:checked + span {
+    border-color: var(--action);
+    background: var(--action);
+    color: var(--on-action);
+  }
+
+  input:focus-visible + span {
+    outline: 3px solid var(--red);
+    outline-offset: 3px;
+  }
+
   .result {
     min-height: 1.6em;
     margin-top: 16px;
     font-weight: 600;
   }
 
-  @media (max-width: 760px) {
-    .wrap,
+  @media (max-width: 860px) {
     .pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 620px) {
+    .card {
       grid-template-columns: minmax(0, 1fr);
     }
   }
