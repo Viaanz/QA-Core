@@ -1,5 +1,36 @@
 # Changelog
 
+## Redesign the site as an evening sky with clouds (#2)
+
+2026-12-23 22:51 · Vianz · [`7ee9789`](https://github.com/Viaanz/QA-Core/commit/7ee97893242f3ddb2628c07d8bb8de09fccd32ae)
+
+Changes: the whole site and the panel move to a dark blue evening palette with clouds. The logo, contact block, footer, form fields and pricing cards have a new look.
+Introduces: a header with drop-down menus, a sign-in button in the hero, a new steps section, and highlighting of the pricing card and button under the pointer.
+
+**Files:**
+
+- modified: `package-lock.json`
+- modified: `package.json`
+- modified: `public/favicon.svg`
+- modified: `src/components/forms/AuthCard.astro`
+- modified: `src/components/layout/Footer.astro`
+- modified: `src/components/layout/Header.astro`
+- modified: `src/components/layout/Logo.astro`
+- added: `src/components/sections/Cloud.astro`
+- modified: `src/components/sections/Contact.astro`
+- modified: `src/components/sections/Hero.astro`
+- modified: `src/components/sections/Pricing.astro`
+- modified: `src/components/sections/Racks.astro`
+- modified: `src/components/sections/Services.astro`
+- modified: `src/components/sections/Testimonials.astro`
+- modified: `src/components/sections/Workflow.astro`
+- modified: `src/data/site.ts`
+- modified: `src/layouts/Base.astro`
+- modified: `src/layouts/PanelLayout.astro`
+- modified: `src/locales/en.ts`
+- modified: `src/pages/panel/settings.astro`
+- …and 4 more
+
 ## Add the QA-Core website
 
 2026-12-23 22:24 · Vianz · [`f6fc301`](https://github.com/Viaanz/QA-Core/commit/f6fc30156f34b0ef6d75bc86f8544a8c4a6f8b16)
