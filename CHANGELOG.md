@@ -1,5 +1,15 @@
 # Changelog
 
+## Merge pull request #6 from Viaanz/feature/back-to-top
+
+2026-12-24 00:50 · Vianz · [`08a29da`](https://github.com/Viaanz/QA-Core/commit/08a29dab9d1c075f58159fe1092c41477f99276f)
+
+Give the back to top button more room
+
+**Files:**
+
+- modified: `src/components/layout/Footer.astro`
+
 ## Stretch the header across the page (#5)
 
 2026-12-24 00:38 · Vianz · [`0b5717c`](https://github.com/Viaanz/QA-Core/commit/0b5717c32a8735dce1c5388c70638b564b617762)
