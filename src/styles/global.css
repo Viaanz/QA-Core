@@ -1,30 +1,46 @@
 @import './forms.css';
 
 :root {
-  /* One dark palette for every visitor: graphite with a teal and an orange glow behind glass. */
-  color-scheme: dark;
-  --bg: #15181b;
-  --tint: #22272b;
-  --night: #0b0d0f;
-  --ink: #f7f9fa;
-  --muted: #d3dadd;
-  --line: #ffffff2b;
-  --field: #8b989d;
-  --link: #66e3d0;
-  --action: #66e3d0;
-  --action-hover: #97f0e2;
-  --on-action: #08211e;
-  --inset: #2b3a3d;
-  --red: #ff8a5e;
-  --red-ink: #ffc0aa;
-  --sky-top: #15181b;
-  /* Glass: a light pane for the page and a dark one that stays readable over pictures. */
-  --glass: #ffffff17;
-  --glass-hover: #ffffff2b;
-  --glass-dark: #15181bcc;
-  --glass-edge: #ffffff47;
+  /* A warm morning: white sheets on a light page, brown pictures and one orange for everything that can be pressed. */
+  color-scheme: light;
+  --bg: #f8f7f6;
+  --ink: #2b2320;
+  --muted: #5d524d;
+  --hint: #756b66;
+  --line: #2b232024;
+  --field: #8b807b;
+  --link: #a33a04;
+  --action: #c2470a;
+  --action-hover: #973605;
+  --on-action: #ffffff;
+  --inset: #f1e8e2;
+  --focus: #4a3b35;
+  --error: #b3261e;
+  --error-hover: #8a1a14;
+  --on-error: #ffffff;
+  --ok: #1a7f4b;
+  --shade: #2b2320a6;
+  /* A sheet holds a group of things: a card, a table, a menu. */
+  --sheet: #ffffff;
+  --sheet-hover: #fbf0e9;
+  --sheet-edge: #2b23202e;
+  --input: #ffffff;
+  --footer: #3a2e29;
+  /* Pictures: the sky, the towers and the clouds. */
+  --sky: #f3e4da;
+  --sky-low: #f7cdb0;
+  --sun: #ef6c1f;
+  --far: #b79a8c;
+  --far-slot: #a5887a;
+  --near: #6e5a52;
+  --near-slot: #574640;
+  --lamp: #ffe3cd;
+  --cloud: #f3dccd;
+  --strong: #4a3b35;
+  --on-strong: #ffffff;
   --header: 76px;
-  --round: 24px;
+  --round: 12px;
+  --round-small: 8px;
 }
 
 * {
@@ -46,30 +62,10 @@ body {
   overflow-x: clip;
 }
 
-/* The glow stays in place while the glass moves over it. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(46vmax 40vmax at 98% 10%, #6f3220, transparent 70%),
-    radial-gradient(52vmax 46vmax at 0% 48%, #0b4f4d, transparent 70%),
-    radial-gradient(48vmax 40vmax at 100% 92%, #0b4f4d, transparent 70%),
-    radial-gradient(38vmax 32vmax at 12% 104%, #65301f, transparent 70%);
-}
-
-/* A pane of glass: see-through, with a lit edge and a shadow that lifts it off the page. */
-.glass {
-  border: 1px solid var(--glass-edge);
-  background: var(--glass);
-  box-shadow: 0 16px 24px -14px #000000b3, inset 0 1px 0 #ffffff40;
-  -webkit-backdrop-filter: blur(18px) saturate(1.3);
-  backdrop-filter: blur(18px) saturate(1.3);
-}
-
-.glass.dark {
-  background: var(--glass-dark);
+.sheet {
+  border: 1px solid var(--sheet-edge);
+  background: var(--sheet);
+  box-shadow: 0 1px 2px #2b23201f;
 }
 
 h1,
@@ -117,7 +113,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--red);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -141,7 +137,7 @@ main:focus {
   min-height: 48px;
   padding: 10px 22px;
   border: 2px solid transparent;
-  border-radius: 99px;
+  border-radius: var(--round-small);
   font: inherit;
   font-weight: 650;
   text-align: center;
@@ -177,12 +173,12 @@ main:focus {
 }
 
 .button.danger {
-  background: var(--red);
-  color: var(--on-action);
+  background: var(--error);
+  color: var(--on-error);
 }
 
 .button.danger:hover {
-  background: var(--red-ink);
+  background: var(--error-hover);
 }
 
 [hidden] {
@@ -230,7 +226,8 @@ main:focus {
 .status.paid::before,
 .status.active::before,
 .status.owner::before {
-  background: var(--link);
+  border-color: var(--ok);
+  background: var(--ok);
 }
 
 .status.starting::before {
@@ -242,6 +239,6 @@ main:focus {
 }
 
 .status.due::before {
-  border-color: var(--red);
-  background: var(--red);
+  border-color: var(--error);
+  background: var(--error);
 }

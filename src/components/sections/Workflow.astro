@@ -13,7 +13,7 @@ const icons = [
 <section class="band">
   <div class="wrap">
     <h2>{t.workflow.title}</h2>
-    <ol class="glass">
+    <ol class="sheet">
       {t.workflow.steps.map((step, i) => (
         <li>
           <svg class="badge" viewBox="0 0 120 86" width="120" height="86" aria-hidden="true">
@@ -69,11 +69,11 @@ const icons = [
   }
 
   .rim {
-    fill: #96a8ab;
+    fill: var(--far-slot);
   }
 
   .cloud {
-    fill: #405559;
+    fill: var(--cloud);
   }
 
   .icon {
@@ -84,17 +84,17 @@ const icons = [
     stroke-linejoin: round;
   }
 
-  /* The last cloud is lit by the moon. */
+  /* The last cloud stands out. */
   li:last-child .rim {
-    fill: #ffdcbd;
+    fill: var(--far-slot);
   }
 
   li:last-child .cloud {
-    fill: #ffa26e;
+    fill: var(--strong);
   }
 
   li:last-child .icon {
-    stroke: var(--on-action);
+    stroke: var(--on-strong);
   }
 
   h3 {

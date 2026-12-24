@@ -18,7 +18,7 @@ const bars = [38, 54, 46, 70, 62, 96, 58];
 
 const people = [
   { x: 64, tone: 'cool' },
-  { x: 160, tone: 'paper' },
+  { x: 160, tone: 'mid' },
   { x: 256, tone: 'warm' },
 ];
 ---
@@ -34,7 +34,7 @@ const people = [
         </div>
         <a class="button primary" href={link('/login/')} data-testid="servers-demo">{lead.demo}</a>
       </div>
-      <div class="sample glass">
+      <div class="sample sheet">
         <p class="caption">{lead.caption}</p>
         <table aria-label={lead.sample}>
           <thead>
@@ -60,7 +60,7 @@ const people = [
     </div>
     <ul class="items">
       {Object.entries(items).map(([id, item]) => (
-        <li class="glass" id={`service-${id}`}>
+        <li class="sheet" id={`service-${id}`}>
           <svg viewBox="0 0 320 150" aria-hidden="true">
             {id === 'usage' && (
               <>
@@ -174,7 +174,7 @@ const people = [
   }
 
   tbody tr:hover {
-    background: var(--glass);
+    background: var(--sheet-hover);
   }
 
   @media (max-width: 760px) {
@@ -207,13 +207,13 @@ const people = [
     display: block;
     width: 100%;
     margin-bottom: 20px;
-    border-radius: 14px;
+    border-radius: var(--round-small);
     background: var(--inset);
   }
 
   .items li:hover {
     border-color: var(--action);
-    background: var(--glass-hover);
+    background: var(--sheet-hover);
   }
 
   .items li:hover p {
@@ -231,19 +231,23 @@ const people = [
   }
 
   .warm {
-    fill: #ffa26e;
+    fill: var(--strong);
   }
 
   .paper {
-    fill: #f3f6f7;
+    fill: #ffffff;
   }
 
   .back {
-    fill: #96a8ab;
+    fill: var(--far-slot);
+  }
+
+  .mid {
+    fill: var(--hint);
   }
 
   .disc {
-    fill: #405559;
+    fill: var(--cloud);
   }
 
   .grid,
@@ -251,23 +255,23 @@ const people = [
   .ink,
   .tick {
     fill: none;
-    stroke: #4b6468;
+    stroke: var(--line);
     stroke-width: 2;
     stroke-linecap: round;
   }
 
   .link {
-    stroke: #96a8ab;
+    stroke: var(--far-slot);
     stroke-width: 3;
   }
 
   .ink {
-    stroke: #9bb0b3;
+    stroke: var(--far-slot);
     stroke-width: 6;
   }
 
   .tick {
-    stroke: var(--on-action);
+    stroke: var(--on-strong);
     stroke-width: 5;
     stroke-linejoin: round;
   }

@@ -26,7 +26,7 @@ import { t } from '../../locales';
     <Logo testId="footer-logo" />
   </div>
 </footer>
-<a class="up glass dark" href="#top" aria-label={t.footer.top} data-testid="back-to-top">
+<a class="up sheet" href="#top" aria-label={t.footer.top} data-testid="back-to-top">
   <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
 </a>
 <Testimonials />
@@ -38,11 +38,24 @@ import { t } from '../../locales';
     --corner: clamp(16px, 2.5vw, 44px);
   }
 
-  /* One flat colour: the glow of the page ends here. */
+  /* The footer is dark, so it brings its own light text and buttons. */
   footer {
+    --bg: var(--footer);
+    --ink: #ffffff;
+    --muted: #d9cdc7;
+    --hint: #c4b6af;
+    --line: #ffffff33;
+    --field: #ab9b93;
+    --action: #ffffff;
+    --action-hover: #f3e8e1;
+    --on-action: #3a2e29;
+    --input: #ffffff14;
+    --focus: #ffffff;
+    --error: #ffc9b8;
     padding-block: clamp(40px, 5vw, 72px) var(--corner);
     border-top: 1px solid var(--line);
     background: var(--bg);
+    color: var(--ink);
     overflow: clip;
   }
 

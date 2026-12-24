@@ -31,7 +31,7 @@ const initials = (name: string) => name.split(' ').map((part) => part[0]).join('
 ---
 
 {id === 'servers' && (
-  <div class="pane glass dark">
+  <div class="pane sheet">
     <p class="caption">{t.topics.example}</p>
     <ul>
       {servers.map((server) => (
@@ -42,7 +42,7 @@ const initials = (name: string) => name.split(' ').map((part) => part[0]).join('
 )}
 
 {id === 'usage' && (
-  <div class="pane glass dark">
+  <div class="pane sheet">
     <p class="caption">{usage.chart}</p>
     <svg viewBox="0 0 460 260" role="img" aria-label={usage.chartLabel}>
       {[0, 50, 100].map((value) => (
@@ -76,7 +76,7 @@ const initials = (name: string) => name.split(' ').map((part) => part[0]).join('
 )}
 
 {id === 'team' && (
-  <div class="pane glass dark">
+  <div class="pane sheet">
     <p class="caption">{team.list}</p>
     <ul>
       {people.map((person) => (
@@ -144,11 +144,13 @@ const initials = (name: string) => name.split(' ').map((part) => part[0]).join('
   }
 
   li:nth-child(2) i {
-    background: #ffa26e;
+    background: var(--strong);
+    color: var(--on-strong);
   }
 
   li:nth-child(3) i {
-    background: #f3f6f7;
+    background: var(--cloud);
+    color: var(--ink);
   }
 
   svg {
@@ -157,7 +159,7 @@ const initials = (name: string) => name.split(' ').map((part) => part[0]).join('
   }
 
   .rule {
-    stroke: #ffffff2b;
+    stroke: var(--line);
   }
 
   .line {
@@ -168,7 +170,7 @@ const initials = (name: string) => name.split(' ').map((part) => part[0]).join('
   }
 
   .area {
-    fill: #66e3d026;
+    fill: color-mix(in srgb, var(--action) 17%, transparent);
   }
 
   circle {
@@ -185,14 +187,14 @@ const initials = (name: string) => name.split(' ').map((part) => part[0]).join('
     font-weight: 700;
   }
 
-  /* A sheet of paper, the only light surface on the page. */
+  /* A sheet of paper. It stays white in every palette. */
   .paper {
     width: min(400px, 100%);
     margin-inline: auto;
-    border-radius: 14px;
-    background: #f3f6f7;
-    color: #15181b;
-    box-shadow: 0 28px 48px -16px #000000b3;
+    border-radius: var(--round-small);
+    background: #ffffff;
+    color: #2b2320;
+    box-shadow: 0 20px 40px -18px #2b232080;
     transform: rotate(-2deg);
   }
 
@@ -207,20 +209,20 @@ const initials = (name: string) => name.split(' ').map((part) => part[0]).join('
 
   .paper p:not(.caption) {
     padding-block: 10px;
-    border-top: 1px solid #15181b2e;
+    border-top: 1px solid #2b23202e;
   }
 
   .total {
     margin: 10px 0 0;
     padding-top: 16px;
-    border-top: 3px solid #15181b;
+    border-top: 3px solid #2b2320;
   }
 
   .stamp {
     padding: 2px 14px;
-    border: 2px solid #0b5a50;
-    border-radius: 8px;
-    color: #0b5a50;
+    border: 2px solid #1a7f4b;
+    border-radius: var(--round-small);
+    color: #1a7f4b;
     font-size: 1.0625rem;
     font-weight: 700;
     transform: rotate(5deg);

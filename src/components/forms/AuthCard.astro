@@ -8,25 +8,21 @@ interface Props {
 }
 
 const { title, text } = Astro.props;
-const stars = [[120, 120, 3], [260, 260, 2], [380, 90, 2], [70, 330, 2], [960, 110, 2], [1080, 60, 3], [1290, 130, 2], [1370, 270, 3], [330, 380, 2]];
 ---
 
 <section>
   <svg class="sky" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <g fill="#f7f9fa">
-      {stars.map(([x, y, r]) => <circle cx={x} cy={y} r={r}></circle>)}
-    </g>
-    <circle cx="1140" cy="400" r="100" fill="#ffcf9e"></circle>
-    <Cloud x={1200} y={520} scale={0.72} fill="#486064" rim="#96a8ab" />
-    <Cloud x={210} y={540} scale={0.65} fill="#486064" rim="#96a8ab" />
-    <Cloud x={40} y={690} scale={1.1} fill="#3a4348" rim="#8e9da1" />
-    <Cloud x={1400} y={680} scale={1.1} fill="#3a4348" rim="#8e9da1" />
-    <Cloud x={390} y={760} fill="#2f353a" rim="#4b6468" />
-    <Cloud x={1050} y={750} fill="#2f353a" rim="#4b6468" />
-    <Cloud x={720} y={780} fill="#2f353a" rim="#4b6468" />
-    <rect y="742" width="1440" height="18" fill="#2f353a"></rect>
+    <circle cx="1140" cy="400" r="100" fill="var(--sun)"></circle>
+    <Cloud x={1200} y={520} scale={0.72} fill="var(--far)" rim="var(--far-slot)" />
+    <Cloud x={210} y={540} scale={0.65} fill="var(--far)" rim="var(--far-slot)" />
+    <Cloud x={40} y={690} scale={1.1} fill="var(--near)" rim="var(--far-slot)" />
+    <Cloud x={1400} y={680} scale={1.1} fill="var(--near)" rim="var(--far-slot)" />
+    <Cloud x={390} y={760} fill="var(--near)" rim="var(--far-slot)" />
+    <Cloud x={1050} y={750} fill="var(--near)" rim="var(--far-slot)" />
+    <Cloud x={720} y={780} fill="var(--near)" rim="var(--far-slot)" />
+    <rect y="742" width="1440" height="18" fill="var(--near)"></rect>
   </svg>
-  <div class="card glass dark">
+  <div class="card sheet">
     <h1>{title}</h1>
     <p>{text}</p>
     <slot />
@@ -38,8 +34,7 @@ const stars = [[120, 120, 3], [260, 260, 2], [380, 90, 2], [70, 330, 2], [960, 1
     position: relative;
     overflow: clip;
     padding: calc(var(--header) + clamp(24px, 4vw, 56px)) 16px 88px;
-    mask: linear-gradient(#000 calc(100% - 64px), transparent);
-    background: linear-gradient(var(--sky-top), #1f4a4c 60%, #d9704a);
+    background: linear-gradient(var(--sky), var(--sky-low));
   }
 
   .sky {

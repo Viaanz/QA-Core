@@ -45,7 +45,7 @@ const parent = nav.find((item) => item.id === section)!;
   <section class="band">
     <div class="wrap">
       <h2>{pointsTitle}</h2>
-      <ul class="points glass">
+      <ul class="points sheet">
         {points.map((point) => (
           <li>
             <h3>{point.title}</h3>
@@ -60,7 +60,7 @@ const parent = nav.find((item) => item.id === section)!;
     <div class="wrap">
       <h2>{table.title}</h2>
       <p class="under">{table.text}</p>
-      <div class="scroll glass" role="region" aria-label={table.title} tabindex="0">
+      <div class="scroll sheet" role="region" aria-label={table.title} tabindex="0">
         <table data-testid="topic-table">
           <thead>
             <tr>{table.head.map((cell, i) => <th scope="col" class:list={{ mark: i === table.mark }}>{cell}</th>)}</tr>
@@ -91,7 +91,7 @@ const parent = nav.find((item) => item.id === section)!;
       <ul class="more">
         {others(section, id).map((entry) => (
           <li>
-            <a class="glass" href={entry.href} data-testid={`more-${entry.id}`}>
+            <a class="sheet" href={entry.href} data-testid={`more-${entry.id}`}>
               <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d={entry.icon}></path></svg>
               <b>{entry.label}</b>
               <span>{entry.hint}</span>
@@ -112,11 +112,10 @@ const parent = nav.find((item) => item.id === section)!;
     padding-bottom: clamp(64px, 8vw, 112px);
   }
 
-  /* The evening sky of the home page, without the city. */
+  /* The sky of the home page, without the city. */
   .intro {
     padding-block: calc(var(--header) + clamp(32px, 5vw, 72px)) clamp(64px, 8vw, 120px);
-    background: linear-gradient(var(--sky-top), #1f4a4c 70%, #35595a);
-    mask: linear-gradient(#000 calc(100% - 96px), transparent);
+    background: linear-gradient(var(--sky), var(--sky-low));
   }
 
   .intro .wrap {
@@ -157,7 +156,7 @@ const parent = nav.find((item) => item.id === section)!;
     margin-top: 32px;
   }
 
-  /* The moon stands behind the picture. */
+  /* The sun stands behind the picture. */
   .picture {
     position: relative;
   }
@@ -170,7 +169,7 @@ const parent = nav.find((item) => item.id === section)!;
     width: min(230px, 46%);
     aspect-ratio: 1;
     border-radius: 50%;
-    background: #ffcf9e;
+    background: var(--sun);
   }
 
   .picture > :global(*) {
@@ -258,7 +257,7 @@ const parent = nav.find((item) => item.id === section)!;
 
   .more a:hover {
     border-color: var(--action);
-    background: var(--glass-hover);
+    background: var(--sheet-hover);
   }
 
   .more svg {

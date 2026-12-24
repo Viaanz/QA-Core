@@ -24,9 +24,7 @@ import { t } from '../../locales';
     min-height: max(690px, 50vw);
     /* The low houses of the city are 13vw tall. */
     padding-block: calc(var(--header) + 32px) 14vw;
-    background: linear-gradient(var(--sky-top), #1f4a4c 55%, #d9704a 88%);
-    /* The clouds dissolve into the glow of the page. */
-    mask: linear-gradient(#000 calc(100% - 72px), transparent);
+    background: linear-gradient(var(--sky), var(--sky-low));
     overflow: clip;
   }
 
@@ -53,7 +51,7 @@ import { t } from '../../locales';
   }
 
   .actions .outline {
-    background: var(--glass-dark);
+    background: var(--sheet);
   }
 
   @media (max-width: 1080px) {

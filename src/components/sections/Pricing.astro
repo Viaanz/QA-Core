@@ -8,7 +8,7 @@ import { t } from '../../locales';
   <div class="wrap">
     <div class="top">
       <h2>{t.pricing.title}</h2>
-      <fieldset class="glass">
+      <fieldset class="sheet">
         <legend>{t.pricing.period}</legend>
         <label><input type="radio" name="billing" value="monthly" checked data-testid="billing-monthly" /><span>{t.pricing.monthly}</span></label>
         <label><input type="radio" name="billing" value="yearly" data-testid="billing-yearly" /><span>{t.pricing.yearly}</span></label>
@@ -20,7 +20,7 @@ import { t } from '../../locales';
       </button>
       <ul class="plans" tabindex="0" aria-label={t.pricing.title} data-testid="plans">
         {plans.map((plan) => (
-          <li class="glass" id={`plan-${plan.id}`} data-testid={`plan-${plan.id}`}>
+          <li class="sheet" id={`plan-${plan.id}`} data-testid={`plan-${plan.id}`}>
             <h3>{t.plans[plan.id].name}</h3>
             <p>{t.plans[plan.id].text}</p>
             <p class="price">
@@ -129,11 +129,10 @@ import { t } from '../../locales';
     height: 120px;
     margin-top: -60px;
     padding: 0;
-    border: 1px solid #f7f9fa59;
-    border-radius: 24px;
-    background: linear-gradient(145deg, #f7f9fa47, #66e3d01f 55%, #f7f9fa2e);
+    border: 1px solid var(--sheet-edge);
+    border-radius: var(--round-small);
+    background: var(--sheet);
     color: var(--ink);
-    box-shadow: 0 8px 20px #00000066, inset 0 1px 0 #f7f9fa66;
   }
 
   .previous {
@@ -145,8 +144,8 @@ import { t } from '../../locales';
   }
 
   .row > button:enabled:hover {
-    border-color: #f7f9faa6;
-    background: linear-gradient(145deg, #f7f9fa73, #66e3d052 55%, #f7f9fa59);
+    border-color: var(--action);
+    background: var(--sheet-hover);
   }
 
   /* Nothing more on this side. */
@@ -173,7 +172,7 @@ import { t } from '../../locales';
     gap: 4px;
     margin: 0;
     padding: 5px;
-    border-radius: 99px;
+    border-radius: var(--round-small);
   }
 
   legend {
@@ -204,13 +203,13 @@ import { t } from '../../locales';
     height: 100%;
     min-height: 44px;
     padding: 6px 18px;
-    border-radius: 99px;
+    border-radius: var(--round-small);
     font-weight: 600;
     line-height: 1.25;
   }
 
   label:hover span {
-    background: var(--glass-hover);
+    background: var(--sheet-hover);
   }
 
   input:checked + span {
@@ -219,7 +218,7 @@ import { t } from '../../locales';
   }
 
   input:focus-visible + span {
-    outline: 3px solid var(--red);
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
   }
 
@@ -301,7 +300,7 @@ import { t } from '../../locales';
   .plans > li:hover,
   .plans > li:has(:focus-visible) {
     border-color: var(--action);
-    background: var(--glass-hover);
+    background: var(--sheet-hover);
     outline: 1px solid var(--action);
   }
 
@@ -317,9 +316,9 @@ import { t } from '../../locales';
     transform: scale(1.02);
   }
 
-  /* The button itself turns the colour of the moon. */
+  /* The button itself turns darker. */
   .plans > li:hover > a:hover {
-    background: #ffb27d;
+    background: var(--action-hover);
   }
 
   @media (prefers-reduced-motion: no-preference) {

@@ -2,7 +2,7 @@
 import Cloud from './Cloud.astro';
 import { t } from '../../locales';
 
-// A city at night whose towers are server racks. The low houses on the left leave room for the text.
+// A city in the morning whose towers are server racks. The low houses on the left leave room for the text.
 type Tower = [x: number, width: number, height: number];
 
 const GROUND = 760;
@@ -18,11 +18,8 @@ const near: Tower[] = [
 ];
 // Depth is how far a layer moves with the pointer: the sky follows it, the towers move the other way.
 const layers = [
-  { towers: far, wall: '#486064', slot: '#3c4d52', share: 3, depth: -10 },
-  { towers: near, wall: '#3a4348', slot: '#212629', share: 6, depth: -24 },
-];
-const stars = [
-  [700, 130], [752, 168], [806, 116], [850, 190], [905, 142], [960, 206], [1296, 120], [1342, 176], [1402, 134], [1268, 236], [1386, 262], [724, 236],
+  { towers: far, wall: 'var(--far)', slot: 'var(--far-slot)', share: 3, depth: -10 },
+  { towers: near, wall: 'var(--near)', slot: 'var(--near-slot)', share: 6, depth: -24 },
 ];
 
 /** The servers of one tower. The lights are picked by a fixed rule, so every build draws the same city. */
@@ -37,10 +34,7 @@ function units([x, width, height]: Tower, share: number) {
 ---
 
 <svg viewBox="0 0 1440 760" role="img" aria-label={t.hero.picture} data-city>
-  <g class="layer" style="--depth: 8">
-    {stars.map(([x, y], i) => <circle cx={x} cy={y} r={i % 3 ? 2 : 3} fill="#f7f9fa" />)}
-  </g>
-  <circle class="layer" style="--depth: 20" cx="1120" cy="250" r="110" fill="#ffcf9e"></circle>
+  <circle class="layer" style="--depth: 20" cx="1120" cy="250" r="110" fill="var(--sun)"></circle>
   {layers.map(({ towers, wall, slot, share, depth }) => (
     <g class="layer" style={`--depth: ${depth}`}>
       {towers.map((tower) => {
@@ -51,7 +45,7 @@ function units([x, width, height]: Tower, share: number) {
             {units(tower, share).map(({ y, lights }) => (
               <Fragment>
                 <rect x={x + 10} y={y} width={width - 20} height="13" rx="3" fill={slot} />
-                {lights.map(({ cx, cool }) => <circle cx={cx} cy={y + 6.5} r="3" fill={cool ? '#66e3d0' : '#ffd98a'} />)}
+                {lights.map(({ cx, cool }) => <circle cx={cx} cy={y + 6.5} r="3" fill={cool ? '#ffffff' : 'var(--lamp)'} />)}
               </Fragment>
             ))}
           </g>
@@ -60,8 +54,8 @@ function units([x, width, height]: Tower, share: number) {
     </g>
   ))}
   {/* Clouds in the page colour, so the city runs into the next section. */}
-  {[[70, 0.7], [480, 0.7], [900, 0.7], [1330, 0.8]].map(([x, scale]) => <Cloud x={x} y={778} scale={scale} fill="#14171a" rim="#3f5256" />)}
-  <rect y="744" width="1440" height="17" fill="#14171a"></rect>
+  {[[70, 0.7], [480, 0.7], [900, 0.7], [1330, 0.8]].map(([x, scale]) => <Cloud x={x} y={778} scale={scale} fill="var(--bg)" rim="var(--bg)" />)}
+  <rect y="744" width="1440" height="17" fill="var(--bg)"></rect>
 </svg>
 
 <style>
