@@ -328,6 +328,7 @@ export default {
 
   questions: {
     title: 'Questions',
+    show: 'Show answer',
     items: [
       { q: 'Can I change my plan later?', a: 'Yes. Open settings in the panel and choose another plan. The new price applies from your next invoice.' },
       { q: 'What happens when I reach the server limit?', a: 'Your servers keep running. To add another one, delete a server or move to a larger plan.' },
