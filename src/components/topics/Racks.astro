@@ -45,32 +45,32 @@ const width = racks.length * 150 + 10;
   }
 
   .frame {
-    fill: #22292d;
-    stroke: #6d8489;
+    fill: var(--near);
+    stroke: var(--near-slot);
     stroke-width: 2;
   }
 
   .full {
-    fill: #486064;
+    fill: var(--near-slot);
   }
 
   .empty {
     fill: none;
-    stroke: #50636a;
+    stroke: var(--far-slot);
     stroke-dasharray: 5 5;
   }
 
   path {
-    stroke: #9bb0b3;
+    stroke: var(--far);
     stroke-width: 4;
     stroke-linecap: round;
   }
 
   .cool {
-    fill: var(--action);
+    fill: var(--sun);
   }
 
   .warm {
-    fill: #ffd98a;
+    fill: var(--lamp);
   }
 </style>

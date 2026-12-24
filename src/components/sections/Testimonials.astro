@@ -41,14 +41,14 @@ import { t } from '../../locales';
   dialog {
     width: min(1120px, 100% - 32px);
     padding: 0;
-    border: 1px solid var(--glass-edge);
-    border-radius: 32px;
-    background: var(--tint);
+    border: 1px solid var(--sheet-edge);
+    border-radius: var(--round);
+    background: var(--sheet);
     color: var(--ink);
   }
 
   dialog::backdrop {
-    background: #000000cc;
+    background: var(--shade);
   }
 
   .top {
@@ -112,15 +112,15 @@ import { t } from '../../locales';
 
   figcaption svg {
     flex: none;
-    fill: #96a8ab;
+    fill: var(--far-slot);
   }
 
   figure:nth-child(2) svg {
-    fill: #ffa26e;
+    fill: var(--action);
   }
 
   figure:nth-child(3) svg {
-    fill: #f3f6f7;
+    fill: var(--strong);
   }
 
   @media (max-width: 760px) {

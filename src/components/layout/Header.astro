@@ -8,8 +8,7 @@ import { languages, t } from '../../locales';
 const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 'true' : undefined;
 ---
 
-<header>
-  <div class="pane glass dark"></div>
+<header class="sheet">
   <div class="wrap bar">
     <Logo />
     <button type="button" class="toggle" aria-expanded="false" aria-controls="site-nav" data-testid="nav-toggle">{t.header.menu}</button>
@@ -21,7 +20,7 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
               {item.label}
               <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"></path></svg>
             </button>
-            <div class="menu glass dark" id={`menu-${item.id}`} data-testid={`menu-${item.id}`}>
+            <div class="menu sheet" id={`menu-${item.id}`} data-testid={`menu-${item.id}`}>
               <ul class="entries" style={`--columns: ${item.menu.length}`}>
                 {item.menu.map((entry) => (
                   <li>
@@ -111,9 +110,8 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     return section ? [{ item, section }] : [];
   });
 
-  /** The bar turns to glass once the page moves, and a line marks the section in view. */
+  /** A line marks the section in view. */
   function follow() {
-    header.classList.toggle('lifted', window.scrollY > 4);
     const current = sections.findLast(({ section }) => section.getBoundingClientRect().top < window.innerHeight * 0.45);
     for (const { item } of sections) {
       if (item === current?.item) item.setAttribute('aria-current', 'true');
@@ -143,23 +141,8 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     right: 0;
     left: 0;
     z-index: 10;
-  }
-
-  /* The pane lies behind the bar as its own layer, so the open menu can be glass as well.
-     It shows after scrolling or with an open menu. At the top the picture runs behind the bar. */
-  .pane {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
     border-width: 0 0 1px;
-    box-shadow: 0 10px 26px #00000080;
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-
-  header.lifted .pane,
-  header:has([aria-expanded='true']) .pane {
-    opacity: 1;
+    box-shadow: none;
   }
 
   /* The logo and the account buttons go to the edges. */
@@ -194,7 +177,7 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     min-height: 44px;
     padding: 0 30px 0 12px;
     border-color: transparent;
-    border-radius: 99px;
+    border-radius: var(--round-small);
     background-color: transparent;
     background-position: right 10px center;
     font-weight: 550;
@@ -205,7 +188,7 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
   }
 
   .language option {
-    background: var(--tint);
+    background: var(--sheet);
   }
 
   .items .button {
@@ -238,7 +221,7 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     min-height: 44px;
     padding: 0 16px;
     border: 0;
-    border-radius: 99px;
+    border-radius: var(--round-small);
     background: none;
     color: var(--ink);
     font: inherit;
@@ -295,7 +278,7 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     width: 100%;
     padding: 28px var(--edge) 36px;
     border-width: 0 0 1px;
-    border-radius: 0 0 32px 32px;
+    border-radius: 0 0 var(--round) var(--round);
   }
 
   [aria-expanded='true'] + .menu {
@@ -313,14 +296,14 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     height: 100%;
     padding: 24px;
     border: 1px solid var(--line);
-    border-radius: 20px;
-    background: var(--glass);
+    border-radius: var(--round-small);
+    background: var(--sheet);
     color: var(--ink);
     text-decoration: none;
   }
 
   .entries a:hover {
-    background: var(--glass-hover);
+    background: var(--sheet-hover);
   }
 
   .entries svg {
@@ -356,7 +339,7 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     min-height: 44px;
     padding: 8px 18px;
     border: 2px solid var(--field);
-    border-radius: 99px;
+    border-radius: var(--round-small);
     background: none;
     color: var(--ink);
     font-weight: 650;
@@ -416,8 +399,6 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
       border: 0;
       background: none;
       box-shadow: none;
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
     }
 
     .entries {

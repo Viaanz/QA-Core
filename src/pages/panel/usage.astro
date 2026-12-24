@@ -12,26 +12,26 @@ const ranges = [7, 30].map((days) => ({ value: String(days), label: t.usage.days
     <Field id="usage-range" name="range" label={t.usage.period} options={ranges} />
   </div>
   <div id="charts">
-    <section class="chart glass" data-testid="chart-cpu">
+    <section class="chart sheet" data-testid="chart-cpu">
       <h2>{t.usage.cpuTitle}</h2>
       <p class="figure"><b id="cpu-figure" data-testid="cpu-figure"></b> {t.usage.cpuNote}</p>
       <div class="plot" id="cpu"></div>
     </section>
-    <section class="chart glass" data-testid="chart-traffic">
+    <section class="chart sheet" data-testid="chart-traffic">
       <h2>{t.usage.trafficTitle}</h2>
       <p class="figure"><b id="traffic-figure" data-testid="traffic-figure"></b> {t.usage.trafficNote}</p>
       <div class="plot" id="traffic"></div>
     </section>
     <details>
       <summary>{t.usage.showTable}</summary>
-      <table class="glass" data-testid="usage-table">
+      <table class="sheet" data-testid="usage-table">
         <thead><tr><th>{t.usage.day}</th><th>{t.usage.cpu}</th><th>{t.usage.traffic}</th></tr></thead>
         <tbody></tbody>
       </table>
     </details>
     <p class="limit">{t.usage.sample}</p>
   </div>
-  <p class="empty glass" id="empty" data-testid="usage-empty" hidden>{t.usage.empty}</p>
+  <p class="empty sheet" id="empty" data-testid="usage-empty" hidden>{t.usage.empty}</p>
 </PanelLayout>
 
 <script>
@@ -142,7 +142,7 @@ const ranges = [7, 30].map((days) => ({ value: String(days), label: t.usage.days
     position: absolute;
     top: 0;
     padding: 6px 12px;
-    border-radius: 99px;
+    border-radius: var(--round-small);
     background: var(--ink);
     color: var(--on-action);
     font-size: 0.875rem;

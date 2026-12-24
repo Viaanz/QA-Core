@@ -80,7 +80,7 @@ export default {
     text: 'Pick a plan, name your server and start it. One panel shows what is running, how much it uses and what it costs.',
     signUp: 'Create an account',
     signIn: 'Sign in',
-    picture: 'A city at night whose towers are server racks, with the moon behind them',
+    picture: 'A city in the morning whose towers are server racks, with the sun behind them',
   },
 
   services: {
