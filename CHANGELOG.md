@@ -1,5 +1,17 @@
 # Changelog
 
+## Merge pull request #9 from Viaanz/feature/footer-logo
+
+2026-12-24 01:06 · Vianz · [`845c113`](https://github.com/Viaanz/QA-Core/commit/845c1137f562e5fea15d50e608534cc4fe27e44a)
+
+Move the site name into the last line of the footer
+Changes: The large name is gone. The regular logo stands in the lower right corner, level with the back to top button, and leads to the home page.
+
+**Files:**
+
+- modified: `src/components/layout/Footer.astro`
+- modified: `src/components/layout/Logo.astro`
+
 ## Merge pull request #8 from Viaanz/feature/field-examples
 
 2026-12-24 00:59 · Vianz · [`5020291`](https://github.com/Viaanz/QA-Core/commit/5020291268ab278e2f07d5b1bc208880b6a7f627)
