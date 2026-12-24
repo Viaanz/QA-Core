@@ -1,5 +1,19 @@
 # Changelog
 
+## Merge pull request #10 from Viaanz/feature/question-cards
+
+2026-12-24 01:25 · Vianz · [`6f967c0`](https://github.com/Viaanz/QA-Core/commit/6f967c09d4cd77386c53da3bc5075827fb417559)
+
+Turn the questions into cards that flip
+
+**Files:**
+
+- deleted: `src/components/sections/Accordion.astro`
+- modified: `src/components/sections/Faq.astro`
+- added: `src/components/sections/QuestionCards.astro`
+- modified: `src/components/topics/Topic.astro`
+- modified: `src/locales/en.ts`
+
 ## Merge pull request #9 from Viaanz/feature/footer-logo
 
 2026-12-24 01:06 · Vianz · [`845c113`](https://github.com/Viaanz/QA-Core/commit/845c1137f562e5fea15d50e608534cc4fe27e44a)
