@@ -1,10 +1,9 @@
 ---
+import Logo from './Logo.astro';
 import Newsletter from './Newsletter.astro';
 import Testimonials from '../sections/Testimonials.astro';
 import { footer, siteName } from '../../data/site';
 import { t } from '../../locales';
-
-const [first, second] = siteName.split('-');
 ---
 
 <footer>
@@ -22,9 +21,9 @@ const [first, second] = siteName.split('-');
       ))}
     </div>
   </div>
-  <p class="name" aria-hidden="true"><b>{first}</b>{second}</p>
   <div class="wrap base">
     <p>© {new Date().getFullYear()} {siteName}. {t.site.notice}</p>
+    <Logo testId="footer-logo" />
   </div>
 </footer>
 <a class="up glass dark" href="#top" aria-label={t.footer.top} data-testid="back-to-top">
@@ -33,9 +32,15 @@ const [first, second] = siteName.split('-');
 <Testimonials />
 
 <style>
+  /* Distance of the round button from the corner of the window. */
+  footer,
+  .up {
+    --corner: clamp(16px, 2.5vw, 44px);
+  }
+
   /* One flat colour: the glow of the page ends here. */
   footer {
-    padding-block: clamp(40px, 5vw, 72px) 28px;
+    padding-block: clamp(40px, 5vw, 72px) var(--corner);
     border-top: 1px solid var(--line);
     background: var(--bg);
     overflow: clip;
@@ -53,17 +58,31 @@ const [first, second] = siteName.split('-');
     gap: 32px 24px;
   }
 
-  /* Plain text at the very end of the page. */
+  /* The last line is as tall as the round button, so the logo stands level with it. */
   .base {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 40px;
+    min-height: 85px;
+    margin-top: clamp(28px, 3vw, 44px);
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
     color: var(--muted);
     font-size: 0.9375rem;
+  }
+
+  /* Leaves room for the button where the margin of the page is too narrow for it. */
+  .base :global(.logo) {
+    flex: none;
+    margin-right: max(0px, var(--corner) + 84px - max((100vw - 1240px) / 2, clamp(20px, 5vw, 64px)));
   }
 
   /* Stays near the lower right corner, with room on both sides. */
   .up {
     position: fixed;
-    right: clamp(16px, 2.5vw, 44px);
-    bottom: clamp(20px, 2.5vw, 44px);
+    right: var(--corner);
+    bottom: var(--corner);
     z-index: 5;
     display: grid;
     place-items: center;
@@ -120,34 +139,6 @@ const [first, second] = siteName.split('-');
     text-underline-offset: 4px;
   }
 
-  /* The site name in letters as wide as the page content. */
-  .name {
-    margin-block: 0.06em 0.02em;
-    padding-bottom: 0.1em;
-    background: linear-gradient(#ffffff73 20%, #ffffff14 90%) text;
-    color: transparent;
-    font: 400 min(24.6vw, 334px) / 0.95 'Outfit Variable', Arial, sans-serif;
-    letter-spacing: -0.04em;
-    text-align: center;
-    white-space: nowrap;
-    pointer-events: none;
-    user-select: none;
-  }
-
-  .name b {
-    /* Padding, so the colour also reaches the foot of the last letter. */
-    padding-right: 0.16em;
-    background: linear-gradient(var(--red) 20%, #ff8a5e33 90%) text;
-    font-weight: 800;
-  }
-
-  /* The margin is too narrow for the button here, so the last line ends above it. */
-  @media (max-width: 1120px) {
-    footer {
-      padding-bottom: 84px;
-    }
-  }
-
   @media (max-width: 900px) {
     .top {
       grid-template-columns: minmax(0, 1fr);
@@ -159,8 +150,14 @@ const [first, second] = siteName.split('-');
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .name {
-      margin-block: 0.2em 0.1em;
+    .base {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .base :global(.logo) {
+      align-self: end;
+      min-height: 48px;
     }
   }
 </style>
