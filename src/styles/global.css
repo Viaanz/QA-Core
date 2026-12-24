@@ -43,6 +43,44 @@
   --round-small: 8px;
 }
 
+/* The same place in the evening. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1a1715;
+  --ink: #f7f3f0;
+  --muted: #cbc1bb;
+  --hint: #a3978f;
+  --line: #ffffff1f;
+  --field: #8d827c;
+  --link: #ff9d5c;
+  --action: #ff8f45;
+  --action-hover: #ffab73;
+  --on-action: #231003;
+  --inset: #38302c;
+  --focus: #ffd9bd;
+  --error: #ffb4a5;
+  --error-hover: #ffd0c6;
+  --on-error: #3a0d06;
+  --ok: #5cc98a;
+  --shade: #000000b3;
+  --sheet: #26211f;
+  --sheet-hover: #332c29;
+  --sheet-edge: #ffffff26;
+  --input: #141110;
+  --footer: #120f0e;
+  --sky: #211b18;
+  --sky-low: #5a3423;
+  --sun: #ff8f45;
+  --far: #6b5950;
+  --far-slot: #56473f;
+  --near: #3d332e;
+  --near-slot: #2a2320;
+  --lamp: #ffc08f;
+  --cloud: #4a3e38;
+  --strong: #f3dccd;
+  --on-strong: #2b2320;
+}
+
 * {
   box-sizing: border-box;
   min-width: 0;

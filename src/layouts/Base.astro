@@ -26,7 +26,13 @@ const description = Astro.props.description ?? t.site.description;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#26211f" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // Runs before the page is drawn, so a dark page never flashes white.
+      document.documentElement.dataset.theme =
+        localStorage.getItem('qa-core:theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script>
     <link rel="icon" type="image/svg+xml" href={link('/favicon.svg')} />
   </head>
   <body id="top">
