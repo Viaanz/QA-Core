@@ -1,5 +1,28 @@
 # Changelog
 
+## Merge pull request #13 from Viaanz/feature/dark-mode
+
+2026-12-24 12:41 · Vianz · [`24e99f1`](https://github.com/Viaanz/QA-Core/commit/24e99f173ce7826c00a3d88ec1cec4c2f41fe498)
+
+Add a dark mode
+
+**Files:**
+
+- modified: `src/components/forms/AuthCard.astro`
+- modified: `src/components/layout/Header.astro`
+- added: `src/components/layout/ThemeSwitch.astro`
+- modified: `src/components/sections/City.astro`
+- modified: `src/components/sections/Hero.astro`
+- added: `src/components/sections/Stars.astro`
+- added: `src/components/sections/Sun.astro`
+- modified: `src/components/topics/Topic.astro`
+- modified: `src/layouts/Base.astro`
+- modified: `src/layouts/PanelLayout.astro`
+- modified: `src/locales/en.ts`
+- modified: `src/styles/forms.css`
+- modified: `src/styles/global.css`
+- modified: `src/styles/panel.css`
+
 ## Merge pull request #12 from Viaanz/feature/morning-colors
 
 2026-12-24 12:33 · Vianz · [`7486f25`](https://github.com/Viaanz/QA-Core/commit/7486f25c5eb70989cc12f39dd83abb14d3d02f68)
