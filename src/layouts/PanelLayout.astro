@@ -3,6 +3,7 @@
 import '../styles/panel.css';
 import Base from './Base.astro';
 import Logo from '../components/layout/Logo.astro';
+import ThemeSwitch from '../components/layout/ThemeSwitch.astro';
 import { panelNav } from '../data/site';
 import { link } from '../lib/link';
 import { t } from '../locales';
@@ -31,6 +32,7 @@ const { title } = Astro.props;
         </ul>
       </nav>
       <div class="account">
+        <ThemeSwitch />
         <p id="account-name" data-testid="account-name"></p>
         <a id="sign-out" class="button outline" href={link('/login/')} data-testid="sign-out">{t.panel.signOut}</a>
       </div>

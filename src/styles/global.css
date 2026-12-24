@@ -30,6 +30,7 @@
   --sky: #f3e4da;
   --sky-low: #f7cdb0;
   --sun: #ef6c1f;
+  --moon: #ffecd2;
   --far: #b79a8c;
   --far-slot: #a5887a;
   --near: #6e5a52;
@@ -41,6 +42,45 @@
   --header: 76px;
   --round: 12px;
   --round-small: 8px;
+}
+
+/* The same place at night. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1a1715;
+  --ink: #f7f3f0;
+  --muted: #cbc1bb;
+  --hint: #a3978f;
+  --line: #ffffff1f;
+  --field: #8d827c;
+  --link: #ff9d5c;
+  --action: #ff8f45;
+  --action-hover: #ffab73;
+  --on-action: #231003;
+  --inset: #38302c;
+  --focus: #ffd9bd;
+  --error: #ffb4a5;
+  --error-hover: #ffd0c6;
+  --on-error: #3a0d06;
+  --ok: #5cc98a;
+  --shade: #000000b3;
+  --sheet: #26211f;
+  --sheet-hover: #332c29;
+  --sheet-edge: #ffffff26;
+  --input: #141110;
+  --footer: #120f0e;
+  --sky: #16110f;
+  --sky-low: #49301f;
+  --sun: #ff8f45;
+  --moon: #ffecd2;
+  --far: #6b5950;
+  --far-slot: #56473f;
+  --near: #3d332e;
+  --near-slot: #2a2320;
+  --lamp: #ffc08f;
+  --cloud: #4a3e38;
+  --strong: #f3dccd;
+  --on-strong: #2b2320;
 }
 
 * {

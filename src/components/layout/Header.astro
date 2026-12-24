@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import ThemeSwitch from './ThemeSwitch.astro';
 import { icons, nav } from '../../data/site';
 import { link } from '../../lib/link';
 import { languages, t } from '../../locales';
@@ -42,6 +43,7 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
             {languages.map((language) => <option value={language.id} selected={language.current}>{language.name}</option>)}
           </select>
         </li>
+        <li class="theme-item"><ThemeSwitch /></li>
         <li class="guest">
           <a class="button outline" href={link('/login/')} data-testid="nav-login">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d={icons.users}></path></svg>
@@ -189,6 +191,17 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
 
   .language option {
     background: var(--sheet);
+  }
+
+  /* Only the icon on a wide screen. The phone menu has room for the name. */
+  @media (min-width: 1181px) {
+    .theme-item :global(span) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
   }
 
   .items .button {
@@ -378,6 +391,13 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
 
     .item::after {
       display: none;
+    }
+
+    .theme-item :global(button) {
+      justify-content: flex-start;
+      width: 100%;
+      min-height: 50px;
+      padding-inline: 16px;
     }
 
     .language select {

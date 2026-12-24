@@ -34,6 +34,7 @@ export default {
     label: 'Main',
     menu: 'Menu',
     language: 'Language',
+    dark: 'Dark mode',
     signIn: 'Sign in',
     signUp: 'Create account',
     panel: 'Open panel',
@@ -80,7 +81,7 @@ export default {
     text: 'Pick a plan, name your server and start it. One panel shows what is running, how much it uses and what it costs.',
     signUp: 'Create an account',
     signIn: 'Sign in',
-    picture: 'A city in the morning whose towers are server racks, with the sun behind them',
+    picture: 'A city whose towers are server racks, with clouds in front of it',
   },
 
   services: {
