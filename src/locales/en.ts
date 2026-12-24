@@ -340,6 +340,7 @@ export default {
   contact: {
     title: 'Contact us',
     text: 'Ask about plans, invoices or anything that does not work as you expect.',
+    when: 'We answer within one working day.',
     topic: 'Topic',
     topics: ['Plans and pricing', 'Technical problem', 'Invoices', 'Something else'],
     message: 'Message',
