@@ -1,6 +1,8 @@
 ---
 // Shared layout of a service or plan page. The picture and the buttons come from the page.
 import QuestionCards from '../sections/QuestionCards.astro';
+import Stars from '../sections/Stars.astro';
+import Sun from '../sections/Sun.astro';
 import Layout from '../../layouts/Layout.astro';
 import { nav, others } from '../../data/site';
 import { t } from '../../locales';
@@ -25,6 +27,7 @@ const parent = nav.find((item) => item.id === section)!;
 
 <Layout title={title} description={text}>
   <section class="intro">
+    <Stars />
     <div class="wrap">
       <div>
         <nav aria-label={t.topics.path}>
@@ -38,7 +41,7 @@ const parent = nav.find((item) => item.id === section)!;
         <slot name="price" />
         <div class="actions"><slot name="actions" /></div>
       </div>
-      <div class="picture"><slot name="picture" /></div>
+      <div class="picture"><Sun /><slot name="picture" /></div>
     </div>
   </section>
 
@@ -114,11 +117,19 @@ const parent = nav.find((item) => item.id === section)!;
 
   /* The sky of the home page, without the city. */
   .intro {
+    position: relative;
+    overflow: clip;
     padding-block: calc(var(--header) + clamp(32px, 5vw, 72px)) clamp(64px, 8vw, 120px);
     background: linear-gradient(var(--sky), var(--sky-low));
   }
 
+  /* No stars behind the text, where they would look like punctuation. */
+  .intro > :global(.stars) {
+    mask-image: linear-gradient(to right, transparent 48%, #000 62%);
+  }
+
   .intro .wrap {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
@@ -161,19 +172,15 @@ const parent = nav.find((item) => item.id === section)!;
     position: relative;
   }
 
-  .picture::before {
-    content: '';
+  .picture > :global(*) {
+    position: relative;
+  }
+
+  .picture > :global(.sun) {
     position: absolute;
     top: -44px;
     right: -28px;
     width: min(230px, 46%);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--sun);
-  }
-
-  .picture > :global(*) {
-    position: relative;
   }
 
   .points {
@@ -280,6 +287,10 @@ const parent = nav.find((item) => item.id === section)!;
   }
 
   @media (max-width: 860px) {
+    .intro > :global(.stars) {
+      mask-image: linear-gradient(transparent 52%, #000 66%);
+    }
+
     .intro .wrap {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -288,7 +299,7 @@ const parent = nav.find((item) => item.id === section)!;
       margin-top: 36px;
     }
 
-    .picture::before {
+    .picture > :global(.sun) {
       right: 0;
     }
 

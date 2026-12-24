@@ -1,5 +1,5 @@
 ---
-// Switches between the light and the dark palette. Base.astro picks the first one before the page is drawn.
+// Switches between the light and the dark palette. The site starts light, and Base.astro restores the last choice.
 import { t } from '../../locales';
 ---
 
@@ -14,11 +14,13 @@ import { t } from '../../locales';
 <script>
   const root = document.documentElement;
   const button = document.querySelector<HTMLButtonElement>('.theme')!;
-  const system = matchMedia('(prefers-color-scheme: dark)');
 
   function show(theme: string) {
     root.dataset.theme = theme;
     button.setAttribute('aria-pressed', String(theme === 'dark'));
+    // The bar of a phone browser takes the colour of the header.
+    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content =
+      getComputedStyle(root).getPropertyValue('--sheet').trim();
   }
   show(root.dataset.theme ?? 'light');
 
@@ -26,11 +28,6 @@ import { t } from '../../locales';
     const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     localStorage.setItem('qa-core:theme', theme);
     show(theme);
-  });
-
-  // Until somebody presses the button, the page follows the device.
-  system.addEventListener('change', () => {
-    if (!localStorage.getItem('qa-core:theme')) show(system.matches ? 'dark' : 'light');
   });
 </script>
 

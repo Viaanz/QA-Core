@@ -30,6 +30,7 @@
   --sky: #f3e4da;
   --sky-low: #f7cdb0;
   --sun: #ef6c1f;
+  --moon: #ffecd2;
   --far: #b79a8c;
   --far-slot: #a5887a;
   --near: #6e5a52;
@@ -43,7 +44,7 @@
   --round-small: 8px;
 }
 
-/* The same place in the evening. */
+/* The same place at night. */
 [data-theme='dark'] {
   color-scheme: dark;
   --bg: #1a1715;
@@ -68,9 +69,10 @@
   --sheet-edge: #ffffff26;
   --input: #141110;
   --footer: #120f0e;
-  --sky: #211b18;
-  --sky-low: #5a3423;
+  --sky: #16110f;
+  --sky-low: #49301f;
   --sun: #ff8f45;
+  --moon: #ffecd2;
   --far: #6b5950;
   --far-slot: #56473f;
   --near: #3d332e;

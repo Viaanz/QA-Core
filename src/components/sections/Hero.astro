@@ -1,10 +1,12 @@
 ---
 import City from './City.astro';
+import Stars from './Stars.astro';
 import { link } from '../../lib/link';
 import { t } from '../../locales';
 ---
 
 <section>
+  <Stars />
   <City />
   <div class="wrap">
     <h1>{t.hero.title}</h1>
@@ -26,6 +28,11 @@ import { t } from '../../locales';
     padding-block: calc(var(--header) + 32px) 14vw;
     background: linear-gradient(var(--sky), var(--sky-low));
     overflow: clip;
+  }
+
+  /* No stars behind the text, where they would look like punctuation. */
+  section > :global(.stars) {
+    mask-image: linear-gradient(to right, transparent 48%, #000 62%);
   }
 
   .wrap {
@@ -58,6 +65,10 @@ import { t } from '../../locales';
     section {
       min-height: 0;
       padding-bottom: 58vw;
+    }
+
+    section > :global(.stars) {
+      mask-image: linear-gradient(transparent 52%, #000 66%);
     }
   }
 
