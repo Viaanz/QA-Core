@@ -1,42 +1,25 @@
 ---
-import Cloud from './Cloud.astro';
 import Field from '../forms/Field.astro';
 import { t } from '../../locales';
 ---
 
 <section id="contact" class="band">
-  <div class="wrap card glass">
-    <div class="sky">
+  <div class="wrap">
+    <div class="side">
       <h2>{t.contact.title}</h2>
       <p>{t.contact.text}</p>
-      <svg viewBox="0 0 420 330" aria-hidden="true">
-        <circle cx="318" cy="92" r="58" fill="#ffcf9e"></circle>
-        <Cloud x={352} y={150} scale={0.42} fill="#486064" rim="#96a8ab" />
-        <path class="trail" d="M-10 300C90 300 60 190 128 196s34 74-8 62 10-92 88-108"></path>
-        <g transform="translate(206 96) rotate(-8)">
-          <path fill="#f7f9fa" d="M0 44 104 0 62 88 44 58Z"></path>
-          <path fill="#b7c4c7" d="M44 58 104 0 40 80Z"></path>
-          <path fill="#e2e7e9" d="M0 44 104 0 44 58Z"></path>
-        </g>
-        <Cloud x={70} y={352} scale={0.85} fill="#3a4348" rim="#8e9da1" />
-        <Cloud x={330} y={350} fill="#2f353a" rim="#4b6468" />
-      </svg>
+      <p class="when">
+        <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7v5l3.5 2"></path></svg>
+        {t.contact.when}
+      </p>
     </div>
     <form novalidate data-testid="contact-form">
       <div class="pair">
         <Field id="contact-name" name="name" label={t.form.name} autocomplete="name" placeholder={t.contact.nameExample} />
         <Field id="contact-email" name="email" label={t.form.email} type="email" autocomplete="email" placeholder={t.form.emailExample} />
       </div>
-      <fieldset>
-        <legend>{t.contact.topic}</legend>
-        {t.contact.topics.map((topic, i) => (
-          <label>
-            <input type="radio" name="topic" value={topic} checked={i === 0} data-testid={`contact-topic-${i + 1}`} />
-            <span>{topic}</span>
-          </label>
-        ))}
-      </fieldset>
-      <Field id="contact-message" name="message" label={t.contact.message} placeholder={t.contact.messageExample} rows={5} />
+      <Field id="contact-topic" name="topic" label={t.contact.topic} options={t.contact.topics} />
+      <Field id="contact-message" name="message" label={t.contact.message} placeholder={t.contact.messageExample} rows={3} />
       <button class="button primary" data-testid="contact-submit">{t.contact.submit}</button>
       <p class="result" role="status" data-testid="contact-result"></p>
     </form>
@@ -66,131 +49,77 @@ import { t } from '../../locales';
 </script>
 
 <style>
-  section {
-    padding-top: 0;
-  }
-
-  .card {
+  .wrap {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    border-radius: 32px;
-    overflow: clip;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px clamp(40px, 7vw, 88px);
   }
 
-  .sky {
+  h2 {
+    font-size: clamp(2.75rem, 5.6vw, 4.25rem);
+  }
+
+  .side p {
+    max-width: 26em;
+    margin-top: 18px;
+    font-size: 1.1875rem;
+  }
+
+  .side .when {
     display: flex;
-    flex-direction: column;
-    background: linear-gradient(#1b2a2c, #1f4a4c 55%, #d9704a);
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
   }
 
-  .sky h2,
-  .sky p {
-    padding-inline: clamp(24px, 3.5vw, 48px);
-  }
-
-  .sky h2 {
-    padding-top: clamp(28px, 4vw, 52px);
-  }
-
-  .sky p {
-    margin-top: 14px;
-  }
-
-  .sky svg {
-    display: block;
-    width: 100%;
-    margin-top: auto;
-  }
-
-  .trail {
+  svg {
+    flex: none;
     fill: none;
-    stroke: #e2e7e9;
-    stroke-width: 3;
+    stroke: var(--action);
+    stroke-width: 1.7;
     stroke-linecap: round;
-    stroke-dasharray: 1 10;
-  }
-
-  form {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    padding: clamp(24px, 4vw, 52px);
-  }
-
-  form > .button {
-    align-self: start;
-  }
-
-  /* The message box takes the height left over next to the picture. */
-  form > :global(.field) {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-  }
-
-  form :global(textarea) {
-    flex: 1;
+    stroke-linejoin: round;
   }
 
   .pair {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 20px;
+    column-gap: 24px;
   }
 
-  fieldset {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 0 0 22px;
-    padding: 0;
+  /* Fields here are a single line instead of a box. */
+  form :global(.field > *) {
+    padding-inline: 0;
+  }
+
+  form :global(label) {
+    color: var(--muted);
+  }
+
+  form :global(:is(input, select, textarea)) {
     border: 0;
+    border-bottom: 2px solid var(--field);
+    border-radius: 0;
+    background-color: transparent;
+    font-size: 1.25rem;
   }
 
-  legend {
-    margin-bottom: 8px;
-    padding: 0 18px;
-    font-weight: 600;
-  }
-
-  label {
-    position: relative;
-    cursor: pointer;
-  }
-
-  /* The radio button covers its label, which is drawn as a chip. */
-  input {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    cursor: pointer;
-  }
-
-  label span {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 6px 18px;
-    border: 1px solid var(--field);
-    border-radius: 99px;
-    font-weight: 600;
-  }
-
-  label:hover span {
+  form :global(:is(input, select, textarea):focus) {
     border-color: var(--action);
+    outline: none;
+    box-shadow: 0 2px 0 var(--action);
   }
 
-  input:checked + span {
-    border-color: var(--action);
-    background: var(--action);
-    color: var(--on-action);
+  form :global(select) {
+    background-position: right 4px center;
   }
 
-  input:focus-visible + span {
-    outline: 3px solid var(--red);
-    outline-offset: 3px;
+  form :global(textarea) {
+    resize: vertical;
+  }
+
+  .button {
+    margin-top: 8px;
   }
 
   .result:not(:empty) {
@@ -199,13 +128,13 @@ import { t } from '../../locales';
   }
 
   @media (max-width: 860px) {
-    .pair {
+    .wrap {
       grid-template-columns: minmax(0, 1fr);
     }
   }
 
-  @media (max-width: 620px) {
-    .card {
+  @media (max-width: 520px) {
+    .pair {
       grid-template-columns: minmax(0, 1fr);
     }
   }
