@@ -1,49 +1,11 @@
 ---
 import Accordion from './Accordion.astro';
-import Cloud from './Cloud.astro';
 import { t } from '../../locales';
 ---
 
 <section id="questions" class="band">
   <div class="wrap">
-    <div class="side">
-      <h2>{t.questions.title}</h2>
-      <svg viewBox="0 0 340 230" aria-hidden="true">
-        <circle cx="205" cy="96" r="70" fill="#ffcf9e"></circle>
-        <Cloud x={95} y={150} scale={0.38} fill="#3a4348" rim="#8e9da1" />
-        <Cloud x={215} y={176} scale={0.52} fill="#2f353a" rim="#4b6468" />
-        <g fill="#f7f9fa">
-          <circle cx="42" cy="48" r="3"></circle>
-          <circle cx="100" cy="20" r="2"></circle>
-          <circle cx="306" cy="34" r="2.5"></circle>
-          <circle cx="322" cy="100" r="2"></circle>
-        </g>
-      </svg>
-    </div>
+    <h2>{t.questions.title}</h2>
     <Accordion items={t.questions.items} />
   </div>
 </section>
-
-<style>
-  .wrap {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 28px clamp(32px, 5vw, 72px);
-  }
-
-  .side svg {
-    display: block;
-    width: min(340px, 100%);
-    margin-top: 28px;
-  }
-
-  @media (max-width: 760px) {
-    .wrap {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .side svg {
-      display: none;
-    }
-  }
-</style>
