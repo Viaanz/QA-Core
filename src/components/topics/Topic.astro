@@ -1,6 +1,6 @@
 ---
 // Shared layout of a service or plan page. The picture and the buttons come from the page.
-import Accordion from '../sections/Accordion.astro';
+import QuestionCards from '../sections/QuestionCards.astro';
 import Layout from '../../layouts/Layout.astro';
 import { nav, others } from '../../data/site';
 import { t } from '../../locales';
@@ -79,9 +79,9 @@ const parent = nav.find((item) => item.id === section)!;
   </section>
 
   <section class="band">
-    <div class="wrap questions">
+    <div class="wrap">
       <h2>{t.topics.questions}</h2>
-      <Accordion items={questions} />
+      <QuestionCards items={questions} />
     </div>
   </section>
 
@@ -240,12 +240,6 @@ const parent = nav.find((item) => item.id === section)!;
     box-shadow: inset 0 3px 0 var(--action);
   }
 
-  .questions {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 28px clamp(32px, 5vw, 72px);
-  }
-
   .more {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
@@ -287,8 +281,7 @@ const parent = nav.find((item) => item.id === section)!;
   }
 
   @media (max-width: 860px) {
-    .intro .wrap,
-    .questions {
+    .intro .wrap {
       grid-template-columns: minmax(0, 1fr);
     }
 
