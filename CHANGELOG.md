@@ -1,5 +1,16 @@
 # Changelog
 
+## Merge pull request #11 from Viaanz/feature/contact-form
+
+2026-12-24 01:29 · Vianz · [`3bedc1c`](https://github.com/Viaanz/QA-Core/commit/3bedc1cd58ddc4deb8aba388d5de8e904d168315)
+
+Replace the contact card with a simple form
+
+**Files:**
+
+- modified: `src/components/sections/Contact.astro`
+- modified: `src/locales/en.ts`
+
 ## Merge pull request #10 from Viaanz/feature/question-cards
 
 2026-12-24 01:25 · Vianz · [`6f967c0`](https://github.com/Viaanz/QA-Core/commit/6f967c09d4cd77386c53da3bc5075827fb417559)
