@@ -1,46 +1,66 @@
 ---
-import Cloud from './Cloud.astro';
 import Field from '../forms/Field.astro';
+import { icons } from '../../data/site';
 import { t } from '../../locales';
+
+// One line icon per topic, drawn on a 24 by 24 grid.
+const topicIcons = [
+  'M4 12 12 4h8v8l-8 8ZM16 8h.01',
+  'M12 4 2.5 20h19ZM12 10v4.5M12 17.5h.01',
+  icons.invoices,
+  'M4 5h16v11H10l-4 4v-4H4Z',
+];
+const { steps, topics } = t.contact;
 ---
 
 <section id="contact" class="band">
-  <div class="wrap card glass">
-    <div class="sky">
-      <h2>{t.contact.title}</h2>
-      <p>{t.contact.text}</p>
-      <svg viewBox="0 0 420 330" aria-hidden="true">
-        <circle cx="318" cy="92" r="58" fill="#ffcf9e"></circle>
-        <Cloud x={352} y={150} scale={0.42} fill="#486064" rim="#96a8ab" />
-        <path class="trail" d="M-10 300C90 300 60 190 128 196s34 74-8 62 10-92 88-108"></path>
-        <g transform="translate(206 96) rotate(-8)">
-          <path fill="#f7f9fa" d="M0 44 104 0 62 88 44 58Z"></path>
-          <path fill="#b7c4c7" d="M44 58 104 0 40 80Z"></path>
-          <path fill="#e2e7e9" d="M0 44 104 0 44 58Z"></path>
-        </g>
-        <Cloud x={70} y={352} scale={0.85} fill="#3a4348" rim="#8e9da1" />
-        <Cloud x={330} y={350} fill="#2f353a" rim="#4b6468" />
-      </svg>
+  <form class="wrap" novalidate data-testid="contact-form">
+    <div class="bar" aria-hidden="true">
+      {steps.map((_, i) => <i class:list={{ on: i === 0 }}></i>)}
     </div>
-    <form novalidate data-testid="contact-form">
-      <div class="pair">
-        <Field id="contact-name" name="name" label={t.form.name} autocomplete="name" placeholder={t.contact.nameExample} />
-        <Field id="contact-email" name="email" label={t.form.email} type="email" autocomplete="email" placeholder={t.form.emailExample} />
+    <div class="top">
+      <h2>{t.contact.title}</h2>
+      <p class="progress" data-testid="contact-progress">{t.contact.progress(1, steps.length)}</p>
+    </div>
+
+    {/* The steps lie on top of each other, so the form keeps one height. */}
+    <div class="steps">
+      <div class="step" role="group" aria-labelledby="contact-step-1" data-testid="contact-step-1">
+        <h3 id="contact-step-1" tabindex="-1">{steps[0]}</h3>
+        <div class="topics">
+          {topics.map((topic, i) => (
+            <label>
+              <input type="radio" name="topic" value={topic} checked={i === 0} data-testid={`contact-topic-${i + 1}`} />
+              <span class="glass">
+                <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d={topicIcons[i]}></path></svg>
+                {topic}
+              </span>
+            </label>
+          ))}
+        </div>
       </div>
-      <fieldset>
-        <legend>{t.contact.topic}</legend>
-        {t.contact.topics.map((topic, i) => (
-          <label>
-            <input type="radio" name="topic" value={topic} checked={i === 0} data-testid={`contact-topic-${i + 1}`} />
-            <span>{topic}</span>
-          </label>
-        ))}
-      </fieldset>
-      <Field id="contact-message" name="message" label={t.contact.message} placeholder={t.contact.messageExample} rows={5} />
-      <button class="button primary" data-testid="contact-submit">{t.contact.submit}</button>
-      <p class="result" role="status" data-testid="contact-result"></p>
-    </form>
-  </div>
+      <div class="step" role="group" aria-labelledby="contact-step-2" data-testid="contact-step-2" inert>
+        <h3 id="contact-step-2" tabindex="-1">{steps[1]}</h3>
+        <Field id="contact-message" name="message" label={t.contact.message} placeholder={t.contact.messageExample} rows={5} />
+      </div>
+      <div class="step" role="group" aria-labelledby="contact-step-3" data-testid="contact-step-3" inert>
+        <h3 id="contact-step-3" tabindex="-1">{steps[2]}</h3>
+        <div class="pair">
+          <Field id="contact-name" name="name" label={t.form.name} autocomplete="name" placeholder={t.contact.nameExample} />
+          <Field id="contact-email" name="email" label={t.form.email} type="email" autocomplete="email" placeholder={t.form.emailExample} />
+        </div>
+      </div>
+      <div class="step" data-testid="contact-done" inert>
+        <h3 tabindex="-1">{t.contact.doneTitle}</h3>
+        <p data-testid="contact-result">{t.contact.done}</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="button outline" data-testid="contact-back" hidden>{t.contact.back}</button>
+      <button class="button primary" data-testid="contact-next">{t.contact.next}</button>
+    </div>
+  </form>
 </section>
 
 <script>
@@ -48,109 +68,112 @@ import { t } from '../../locales';
   import { t } from '../../locales';
 
   const form = document.querySelector<HTMLFormElement>('#contact form')!;
-  const result = form.querySelector('.result')!;
+  const bars = form.querySelectorAll('.bar i');
+  const steps = form.querySelectorAll<HTMLElement>('.step');
+  const progress = form.querySelector<HTMLElement>('.progress')!;
+  const [back, next] = form.querySelectorAll<HTMLButtonElement>('.actions button');
+  const last = bars.length - 1;
+  const done = bars.length;
+  let current = 0;
+
+  function show(step: number) {
+    current = step;
+    steps.forEach((element, i) => (element.inert = i !== step));
+    bars.forEach((bar, i) => bar.classList.toggle('on', i <= step));
+    progress.textContent = step === done ? '' : t.contact.progress(step + 1, bars.length);
+    back.hidden = step === 0 || step === done;
+    next.textContent = step === done ? t.contact.again : step === last ? t.contact.submit : t.contact.next;
+    next.dataset.testid = step === done ? 'contact-again' : step === last ? 'contact-submit' : 'contact-next';
+    // Screen readers read the new heading, and Tab goes on from there.
+    steps[step].querySelector('h3')!.focus({ preventScroll: true });
+  }
+
+  back.addEventListener('click', () => show(current - 1));
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    result.textContent = '';
+    if (current === done) return show(0);
     const data = values(form);
-    const valid = check(form, {
-      name: !data.name.trim() && t.form.nameMissing,
-      email: !isEmail(data.email) && t.form.emailInvalid,
-      message: data.message.trim().length < 10 && t.form.messageShort,
-    });
+    const valid = [
+      () => true,
+      () => check(form, { message: data.message.trim().length < 10 && t.form.messageShort }),
+      () => check(form, {
+        name: !data.name.trim() && t.form.nameMissing,
+        email: !isEmail(data.email) && t.form.emailInvalid,
+      }),
+    ][current]();
     if (!valid) return;
-    form.reset();
-    result.textContent = t.contact.done;
+    if (current === last) form.reset();
+    show(current + 1);
   });
 </script>
 
 <style>
-  section {
-    padding-top: 0;
-  }
-
-  .card {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    border-radius: 32px;
-    overflow: clip;
-  }
-
-  .sky {
-    display: flex;
-    flex-direction: column;
-    background: linear-gradient(#1b2a2c, #1f4a4c 55%, #d9704a);
-  }
-
-  .sky h2,
-  .sky p {
-    padding-inline: clamp(24px, 3.5vw, 48px);
-  }
-
-  .sky h2 {
-    padding-top: clamp(28px, 4vw, 52px);
-  }
-
-  .sky p {
-    margin-top: 14px;
-  }
-
-  .sky svg {
-    display: block;
-    width: 100%;
-    margin-top: auto;
-  }
-
-  .trail {
-    fill: none;
-    stroke: #e2e7e9;
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-dasharray: 1 10;
-  }
-
   form {
+    max-width: 860px;
+  }
+
+  .bar {
     display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    padding: clamp(24px, 4vw, 52px);
+    gap: 10px;
   }
 
-  form > .button {
-    align-self: start;
+  .bar i {
+    flex: 1;
+    height: 6px;
+    border-radius: 6px;
+    background: var(--glass-hover);
   }
 
-  /* The message box takes the height left over next to the picture. */
-  form > :global(.field) {
+  .bar .on {
+    background: var(--action);
+  }
+
+  .top {
     display: flex;
-    flex: 1;
-    flex-direction: column;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 18px 0 clamp(24px, 3vw, 36px);
   }
 
-  form :global(textarea) {
-    flex: 1;
+  .top h2 {
+    font-size: 1.25rem;
   }
 
+  .progress {
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .steps {
+    display: grid;
+  }
+
+  .step {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .step[inert] {
+    visibility: hidden;
+  }
+
+  h3 {
+    margin-bottom: clamp(20px, 2.6vw, 30px);
+    font-size: clamp(1.9rem, 4vw, 2.75rem);
+    outline: none;
+  }
+
+  .topics,
   .pair {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 20px;
+    gap: 0 20px;
   }
 
-  fieldset {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 0 0 22px;
-    padding: 0;
-    border: 0;
-  }
-
-  legend {
-    margin-bottom: 8px;
-    padding: 0 18px;
-    font-weight: 600;
+  .topics {
+    gap: 16px;
   }
 
   label {
@@ -158,10 +181,11 @@ import { t } from '../../locales';
     cursor: pointer;
   }
 
-  /* The radio button covers its label, which is drawn as a chip. */
+  /* The radio button covers its label, which is drawn as a card. */
   input {
     position: absolute;
     inset: 0;
+    z-index: 1;
     width: 100%;
     height: 100%;
     opacity: 0;
@@ -171,15 +195,26 @@ import { t } from '../../locales';
   label span {
     display: flex;
     align-items: center;
-    min-height: 44px;
-    padding: 6px 18px;
-    border: 1px solid var(--field);
-    border-radius: 99px;
-    font-weight: 600;
+    gap: 18px;
+    height: 100%;
+    padding: clamp(16px, 2.4vw, 26px);
+    border-radius: 22px;
+    font-size: 1.0625rem;
+    font-weight: 650;
+  }
+
+  label svg {
+    flex: none;
+    fill: none;
+    stroke: var(--action);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   label:hover span {
     border-color: var(--action);
+    background: var(--glass-hover);
   }
 
   input:checked + span {
@@ -188,25 +223,34 @@ import { t } from '../../locales';
     color: var(--on-action);
   }
 
+  input:checked + span svg {
+    stroke: currentColor;
+  }
+
   input:focus-visible + span {
     outline: 3px solid var(--red);
     outline-offset: 3px;
   }
 
-  .result:not(:empty) {
-    margin-top: 16px;
-    font-weight: 600;
+  .actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 28px;
   }
 
-  @media (max-width: 860px) {
-    .pair {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  .actions .primary {
+    min-width: 130px;
+    margin-left: auto;
   }
 
   @media (max-width: 620px) {
-    .card {
+    .topics,
+    .pair {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .topics {
+      gap: 12px;
     }
   }
 </style>

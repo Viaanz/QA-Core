@@ -338,13 +338,17 @@ export default {
 
   contact: {
     title: 'Contact us',
-    text: 'Ask about plans, invoices or anything that does not work as you expect.',
-    topic: 'Topic',
+    progress: (step: number, steps: number) => `Step ${step} of ${steps}`,
+    steps: ['What is it about?', 'Tell us more', 'Where do we answer?'],
     topics: ['Plans and pricing', 'Technical problem', 'Invoices', 'Something else'],
     message: 'Message',
     nameExample: 'Your name',
     messageExample: 'What can we help you with?',
+    back: 'Back',
+    next: 'Next',
     submit: 'Send message',
+    again: 'Write another message',
+    doneTitle: 'All done',
     done: 'The form is correct. This is a test site, so no message was sent.',
   },
 
