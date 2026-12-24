@@ -1,5 +1,35 @@
 # Changelog
 
+## Merge pull request #12 from Viaanz/feature/morning-colors
+
+2026-12-24 12:33 · Vianz · [`7486f25`](https://github.com/Viaanz/QA-Core/commit/7486f25c5eb70989cc12f39dd83abb14d3d02f68)
+
+Give the site a warm morning palette
+
+**Files:**
+
+- modified: `public/favicon.svg`
+- modified: `src/components/forms/AuthCard.astro`
+- modified: `src/components/layout/Footer.astro`
+- modified: `src/components/layout/Header.astro`
+- modified: `src/components/layout/Logo.astro`
+- modified: `src/components/sections/City.astro`
+- modified: `src/components/sections/Cloud.astro`
+- modified: `src/components/sections/Hero.astro`
+- modified: `src/components/sections/Pricing.astro`
+- modified: `src/components/sections/QuestionCards.astro`
+- modified: `src/components/sections/Services.astro`
+- modified: `src/components/sections/Testimonials.astro`
+- modified: `src/components/sections/Workflow.astro`
+- modified: `src/components/topics/Racks.astro`
+- modified: `src/components/topics/ServicePicture.astro`
+- modified: `src/components/topics/Topic.astro`
+- modified: `src/layouts/Base.astro`
+- modified: `src/layouts/PanelLayout.astro`
+- modified: `src/locales/en.ts`
+- modified: `src/pages/panel/index.astro`
+- …and 7 more
+
 ## Merge pull request #11 from Viaanz/feature/contact-form
 
 2026-12-24 01:29 · Vianz · [`3bedc1c`](https://github.com/Viaanz/QA-Core/commit/3bedc1cd58ddc4deb8aba388d5de8e904d168315)
