@@ -24,8 +24,8 @@ export default {
   },
 
   site: {
-    title: 'QA-Core: cloud servers without the guesswork',
-    description: 'Create cloud servers, watch their usage and manage your team from one panel.',
+    title: 'QA-Core: cloud hosting for sites and apps',
+    description: 'Cloud servers for sites and apps, with one price for the whole plan and no extra fee for traffic.',
     notice: 'QA-Core is a fictional cloud platform made for testing. Nothing here is hosted or sold.',
     skip: 'Skip to content',
   },
@@ -91,14 +91,16 @@ export default {
   },
 
   hero: {
-    title: 'Cloud servers without the guesswork',
-    text: 'Pick a plan, name your server and start it. One panel shows what is running, how much it uses and what it costs.',
-    /** Short facts under the title: a number and what it means. */
-    facts: (regions: number, plans: number, price: string) => [
-      { value: '1 minute', text: 'to a new server' },
+    title: (price: string) => `Cloud hosting from ${price} a month`,
+    text: 'Run your site or app on your own cloud servers. You pay one price for the whole plan, however many visits you get.',
+    plans: 'Choose a plan',
+    demo: 'Try the demo account',
+    /** Short facts under the buttons. Each one is true for every plan. */
+    facts: (regions: number) => [
       { value: `${regions} regions`, text: 'from Warsaw to Singapore' },
-      { value: `${plans} plans`, text: `from ${price} per month` },
-      { value: '1 panel', text: 'for servers, invoices and people' },
+      { value: 'No traffic fees', text: 'the price depends only on the plan' },
+      { value: '2 months free', text: 'when you pay for a year' },
+      { value: 'Change plans', text: 'at any time in settings' },
     ],
   },
 
@@ -122,7 +124,7 @@ export default {
     services: {
       servers: {
         title: 'Servers',
-        heading: 'A new server in under a minute',
+        heading: 'A new server from one short form',
         text: 'Give it a name, choose a region and a size, and press Create. The server starts right away and joins your list.',
         pointsTitle: 'What you can do with a server',
         points: [
