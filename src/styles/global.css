@@ -1,20 +1,20 @@
 @import './forms.css';
 
 :root {
-  /* Light glass: milky sheets on a calm pale page, and one blue for everything that can be pressed. */
+  /* Light glass: milky sheets on a calm pale page, with ink blue for everything that can be pressed and coral for the one thing that stands out. */
   color-scheme: light;
   --bg: #ffffff;
-  --page: #f7faff;
+  --page: #f8f8fe;
   --ink: #101828;
   --muted: #3a4759;
   --hint: #525f73;
   --line: #10182830;
   --field: #6a7789;
-  --link: #083f99;
-  --action: #0b57d0;
-  --action-hover: #083f99;
+  --link: #2f34ad;
+  --action: #3a3fc4;
+  --action-hover: #2c30a0;
   --on-action: #ffffff;
-  --inset: #e9f1fd;
+  --inset: #ebebfb;
   --focus: #101828;
   --error: #b3261e;
   --error-hover: #8a1a14;
@@ -24,21 +24,21 @@
   /* A sheet of glass holds a group of things: a card, a table, a menu. */
   --sheet: #ffffffc7;
   --sheet-hover: #ffffff;
-  --sheet-edge: #0b3f9926;
-  --sheet-shadow: 0 12px 30px -18px #0a2f7366;
+  --sheet-edge: #2c30a026;
+  --sheet-shadow: 0 12px 30px -18px #1d1f5c66;
   --glass: blur(18px) saturate(1.6);
   --input: #ffffffb3;
-  --footer: #0d1f3c;
+  --footer: #15173f;
   /* Pictures: the lights, the racks and the clouds. */
-  --sun: #ffc53d;
-  --far: #8fb0dc;
-  --far-slot: #779bcb;
-  --near: #2f548c;
-  --near-slot: #213f6e;
-  --lamp: #ffe08a;
-  --cloud: #d6e5fa;
-  --strong: #0d1f3c;
-  --on-strong: #ffffff;
+  --sun: #ff8a65;
+  --far: #a9aee3;
+  --far-slot: #8d93d6;
+  --near: #3f449c;
+  --near-slot: #2b2f73;
+  --lamp: #ffd2c2;
+  --cloud: #e0e1fa;
+  --strong: #ff8a65;
+  --on-strong: #101828;
   /* The bar and the gap above it. */
   --header: 76px;
   --round: 12px;
@@ -65,13 +65,13 @@ body {
   overflow-x: clip;
 }
 
-/* The page gets slightly bluer towards the bottom of the window. It stays in place while the content moves over it. */
+/* The page gets slightly darker towards the bottom of the window. It stays in place while the content moves over it. */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(var(--page), #eef4fe);
+  background: linear-gradient(var(--page), #f0f0fc);
 }
 
 .sheet {
@@ -86,7 +86,7 @@ body::before {
 @media (prefers-reduced-transparency: reduce) {
   :root {
     --sheet: #ffffff;
-    --sheet-hover: #f3f7fe;
+    --sheet-hover: #f4f4fd;
     --sheet-edge: #1018282e;
     --glass: none;
   }
