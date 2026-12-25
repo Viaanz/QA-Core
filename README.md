@@ -32,7 +32,7 @@ npm run build    # static files in dist/
 | Header, footer and logo | `src/components/layout/` |
 | Home page sections | `src/components/sections/` |
 | Pages of services and plans | `src/pages/services/`, `src/pages/pricing/`, `src/components/topics/` |
-| Form parts | `src/components/forms/` |
+| Form parts | `src/components/forms/`, `src/lib/choice.ts` |
 | Pages, including the panel | `src/pages/` |
 | Accounts and sample data | `src/lib/store.ts` |
 | Cookie choice and optional cookies | `src/lib/cookies.ts` |

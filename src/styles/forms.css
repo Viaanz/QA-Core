@@ -23,6 +23,7 @@
 
 input:not([type='checkbox'], [type='radio']),
 select,
+.choice > button,
 textarea {
   width: 100%;
   min-height: 48px;
@@ -39,10 +40,86 @@ textarea {
   opacity: 1;
 }
 
-select {
+select,
+.choice > button {
   padding-right: 44px;
   background: var(--input) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%230f4d38' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 2 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 18px center;
   appearance: none;
+}
+
+/* A list that opens under its button. Used where the list of the browser would not match the page. */
+.choice {
+  position: relative;
+}
+
+.choice > button {
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.choice > ul {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  /* Above the round button in the corner. */
+  z-index: 6;
+  max-height: 336px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--round);
+  background: var(--bg);
+  box-shadow: 0 20px 44px -18px var(--shade);
+  overflow-y: auto;
+  scroll-margin-block: 16px;
+}
+
+.choice li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border-radius: var(--round-small);
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.choice .active {
+  background: var(--inset);
+}
+
+.choice [aria-selected='true'] {
+  color: var(--action);
+  font-weight: 650;
+}
+
+/* The tick beside the chosen option. */
+.choice [aria-selected='true']::after {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 15px;
+  margin: -4px 6px 0 0;
+  border: solid currentColor;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .choice > ul {
+    animation: unfold 0.16s;
+  }
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }
 
 input[type='checkbox'],
@@ -63,7 +140,8 @@ select[aria-invalid='true'] {
 /* One thin line that stays inside the field's own space. */
 input:not([type='checkbox'], [type='radio']):focus-visible,
 textarea:focus-visible,
-select:focus-visible {
+select:focus-visible,
+.choice > button:focus-visible {
   border-color: var(--action);
   outline: 1px solid var(--action);
   outline-offset: 0;
