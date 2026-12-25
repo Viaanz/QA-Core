@@ -1,10 +1,13 @@
 ---
+import { plans } from '../../data/catalog';
 import { t } from '../../locales';
 
 // Every letter gets its turn. The words stay whole, so lines break as in plain text.
 let turn = 0;
 const words = t.hero.title.split(' ').map((word) => [...word].map((letter) => ({ letter, turn: turn++ })));
 const count = turn;
+
+const facts = t.hero.facts(Object.keys(t.regions).length, plans.length, t.format.price(plans[0].price.monthly));
 ---
 
 <section style={`--letters: ${count}`}>
@@ -15,15 +18,39 @@ const count = turn;
       </span>
     </h1>
     <p>{t.hero.text}</p>
+    <dl data-testid="hero-facts">
+      {facts.map((fact) => (
+        <div>
+          <dt>{fact.value}</dt>
+          <dd>{fact.text}</dd>
+        </div>
+      ))}
+    </dl>
   </div>
+  <svg viewBox="0 0 56 40" aria-hidden="true"><path d="M14 38a12 12 0 0 1-2.4-23.8A16 16 0 0 1 42 12.6 13 13 0 0 1 43 38Z"></path></svg>
 </section>
 
 <style>
   section {
     --start: 0.3s;
     --pace: 0.046s;
-    padding-top: calc(var(--header) + clamp(48px, 6vw, 88px));
+    position: relative;
+    isolation: isolate;
+    padding-block: calc(var(--header) + clamp(48px, 6vw, 88px)) clamp(56px, 6vw, 96px);
+    background: var(--action);
+    color: var(--on-action);
     text-align: center;
+    overflow: clip;
+  }
+
+  /* The cloud from the logo, large and cut by the edge. */
+  svg {
+    position: absolute;
+    right: -9vw;
+    bottom: -17%;
+    z-index: -1;
+    width: min(66vw, 1120px);
+    fill: color-mix(in srgb, var(--action) 86%, #000000);
   }
 
   h1 {
@@ -37,6 +64,40 @@ const count = turn;
     margin: 24px auto 0;
     font-size: 1.1875rem;
     text-wrap: balance;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px 28px;
+    margin-top: clamp(44px, 5.5vw, 80px);
+    text-align: left;
+  }
+
+  dl div {
+    padding-top: 18px;
+    border-top: 2px solid color-mix(in srgb, currentColor 40%, transparent);
+  }
+
+  dt {
+    font: 600 clamp(1.7rem, 2.7vw, 2.4rem) / 1.1 'Outfit Variable', Arial, sans-serif;
+  }
+
+  dd {
+    margin-top: 6px;
+  }
+
+  @media (max-width: 760px) {
+    svg {
+      right: -34vw;
+      bottom: -4%;
+      width: 135vw;
+    }
+
+    dl {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px 18px;
+    }
   }
 
   .letter {
@@ -58,7 +119,7 @@ const count = turn;
       width: 0.07em;
       height: 0.9em;
       border-radius: 0.03em;
-      background: var(--action);
+      background: var(--strong);
       opacity: 0;
       animation: cursor var(--pace) calc(var(--start) + var(--turn) * var(--pace));
     }

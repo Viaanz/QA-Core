@@ -151,8 +151,8 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     inset: 0;
     z-index: -1;
     border-bottom: 1px solid var(--line);
-    /* Dense enough to read the links over the dark footer. */
-    background: color-mix(in srgb, var(--sheet) 40%, #ffffffe0);
+    /* Dense enough to stay white over the dark footer and the colored top of the home page. */
+    background: #fffffff7;
     -webkit-backdrop-filter: var(--glass);
     backdrop-filter: var(--glass);
   }
