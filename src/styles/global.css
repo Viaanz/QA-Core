@@ -1,42 +1,42 @@
 @import './forms.css';
 
 :root {
-  /* A warm morning: white sheets on a light page, brown pictures and one orange for everything that can be pressed. */
+  /* A clear day: white pages, blue pictures with a yellow sun and one blue for everything that can be pressed. */
   color-scheme: light;
-  --bg: #f8f7f6;
-  --ink: #2b2320;
-  --muted: #5d524d;
-  --hint: #756b66;
-  --line: #2b232024;
-  --field: #8b807b;
-  --link: #a33a04;
-  --action: #c2470a;
-  --action-hover: #973605;
+  --bg: #ffffff;
+  --ink: #101828;
+  --muted: #475467;
+  --hint: #667085;
+  --line: #10182824;
+  --field: #7c8798;
+  --link: #083f99;
+  --action: #0b57d0;
+  --action-hover: #083f99;
   --on-action: #ffffff;
-  --inset: #f1e8e2;
-  --focus: #4a3b35;
+  --inset: #edf2fa;
+  --focus: #101828;
   --error: #b3261e;
   --error-hover: #8a1a14;
   --on-error: #ffffff;
   --ok: #1a7f4b;
-  --shade: #2b2320a6;
+  --shade: #101828a6;
   /* A sheet holds a group of things: a card, a table, a menu. */
   --sheet: #ffffff;
-  --sheet-hover: #fbf0e9;
-  --sheet-edge: #2b23202e;
+  --sheet-hover: #f3f7fe;
+  --sheet-edge: #1018282e;
   --input: #ffffff;
-  --footer: #3a2e29;
+  --footer: #0d1f3c;
   /* Pictures: the sky, the towers and the clouds. */
-  --sky: #f3e4da;
-  --sky-low: #f7cdb0;
-  --sun: #ef6c1f;
-  --far: #b79a8c;
-  --far-slot: #a5887a;
-  --near: #6e5a52;
-  --near-slot: #574640;
-  --lamp: #ffe3cd;
-  --cloud: #f3dccd;
-  --strong: #4a3b35;
+  --sky: #e8f1fd;
+  --sky-low: #bcd7fa;
+  --sun: #ffc53d;
+  --far: #8fb0dc;
+  --far-slot: #779bcb;
+  --near: #2f548c;
+  --near-slot: #213f6e;
+  --lamp: #ffe08a;
+  --cloud: #d6e5fa;
+  --strong: #0d1f3c;
   --on-strong: #ffffff;
   --header: 76px;
   --round: 12px;
@@ -65,7 +65,7 @@ body {
 .sheet {
   border: 1px solid var(--sheet-edge);
   background: var(--sheet);
-  box-shadow: 0 1px 2px #2b23201f;
+  box-shadow: 0 1px 2px #1018281f;
 }
 
 h1,
