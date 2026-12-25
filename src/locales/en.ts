@@ -316,6 +316,13 @@ export default {
     servers: (n: number) => `Up to ${n} servers`,
     users: (n: number) => (n === 1 ? '1 user' : `Up to ${n} users`),
     choose: (plan: string) => `Choose ${plan}`,
+    recommended: 'Recommended for teams',
+    /** Line under the price, for each billing period. */
+    saving: {
+      monthly: (yearly: string) => `or ${yearly} for a whole year`,
+      yearly: (saved: string) => `${saved} less than paying monthly`,
+    },
+    note: 'Prices in US dollars. Traffic is included in every plan, and you can change the plan at any time in settings.',
   },
 
   plans: {
