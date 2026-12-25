@@ -1,5 +1,30 @@
 # Changelog
 
+## Merge pull request #20 from Viaanz/feature/remove-services
+
+2026-12-25 17:14 · Vianz · [`6d5483c`](https://github.com/Viaanz/QA-Core/commit/6d5483c1c83095c58d79d7bc78be4d18f8609463)
+
+Remove the services block from the home page
+
+**Files:**
+
+- deleted: `src/components/sections/Services.astro`
+- modified: `src/components/topics/Topic.astro`
+- modified: `src/data/site.ts`
+- modified: `src/locales/en.ts`
+- modified: `src/pages/index.astro`
+
+## Merge pull request #19 from Viaanz/feature/full-width-header
+
+2026-12-25 17:14 · Vianz · [`9e4595f`](https://github.com/Viaanz/QA-Core/commit/9e4595fb0334458803e18e4903d77d11efe9b0e9)
+
+Stretch the header to the full width
+
+**Files:**
+
+- modified: `src/components/layout/Header.astro`
+- modified: `src/styles/global.css`
+
 ## Merge pull request #18 from Viaanz/feature/calm-background
 
 2026-12-25 17:13 · Vianz · [`e7c126f`](https://github.com/Viaanz/QA-Core/commit/e7c126f4bcaf905ffaa00fefbc3c73b83759dffb)
