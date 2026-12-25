@@ -333,17 +333,6 @@ export default {
     business: { name: 'Business', text: 'For several products and larger teams.', support: 'Phone support, day and night' },
   },
 
-  testimonials: {
-    title: 'What customers say',
-    close: 'Close',
-    note: 'Sample quotes for a fictional product.',
-    items: [
-      { quote: 'I created our first server before my coffee got cold.', by: 'Developer at a small shop' },
-      { quote: 'I open one page and know what we pay for and why.', by: 'Finance lead at a design studio' },
-      { quote: 'Adding a new teammate takes a minute, and so does removing one.', by: 'Team lead at a travel startup' },
-    ],
-  },
-
   questions: {
     title: 'Questions',
     show: 'Show answer',
