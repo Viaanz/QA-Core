@@ -1,23 +1,29 @@
 ---
 import { plans } from '../../data/catalog';
+import { link } from '../../lib/link';
 import { t } from '../../locales';
 
 // Every letter gets its turn. The words stay whole, so lines break as in plain text.
 let turn = 0;
-const words = t.hero.title.split(' ').map((word) => [...word].map((letter) => ({ letter, turn: turn++ })));
+const title = t.hero.title(t.format.price(plans[0].price.monthly));
+const words = title.split(' ').map((word) => [...word].map((letter) => ({ letter, turn: turn++ })));
 const count = turn;
 
-const facts = t.hero.facts(Object.keys(t.regions).length, plans.length, t.format.price(plans[0].price.monthly));
+const facts = t.hero.facts(Object.keys(t.regions).length);
 ---
 
 <section style={`--letters: ${count}`}>
   <div class="wrap">
-    <h1 aria-label={t.hero.title} data-testid="hero-title">
+    <h1 aria-label={title} data-testid="hero-title">
       <span aria-hidden="true">
         {words.map((word, i) => <>{i > 0 && ' '}{word.map(({ letter, turn }) => <span class:list={['letter', { last: turn === count - 1 }]} style={`--turn: ${turn}`}>{letter}</span>)}</>)}
       </span>
     </h1>
     <p>{t.hero.text}</p>
+    <div class="actions">
+      <a class="button buy" href="#pricing" data-testid="hero-plans">{t.hero.plans}</a>
+      <a class="button demo" href={link('/login/')} data-testid="hero-demo">{t.hero.demo}</a>
+    </div>
     <dl data-testid="hero-facts">
       {facts.map((fact) => (
         <div>
@@ -32,11 +38,11 @@ const facts = t.hero.facts(Object.keys(t.regions).length, plans.length, t.format
 
 <style>
   section {
-    --start: 0.3s;
-    --pace: 0.046s;
+    --start: 0.1s;
+    --pace: 0.022s;
     position: relative;
     isolation: isolate;
-    padding-block: calc(var(--header) + clamp(48px, 6vw, 88px)) clamp(56px, 6vw, 96px);
+    padding-block: calc(var(--header) + clamp(40px, 5vw, 72px)) clamp(48px, 5vw, 72px);
     background: var(--action);
     color: var(--on-action);
     text-align: center;
@@ -54,7 +60,7 @@ const facts = t.hero.facts(Object.keys(t.regions).length, plans.length, t.format
   }
 
   h1 {
-    max-width: 13em;
+    max-width: 14em;
     margin-inline: auto;
     font-size: clamp(2.6rem, 5.4vw, 4.75rem);
   }
@@ -66,11 +72,49 @@ const facts = t.hero.facts(Object.keys(t.regions).length, plans.length, t.format
     text-wrap: balance;
   }
 
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    justify-content: center;
+    margin-top: 32px;
+  }
+
+  .actions .button {
+    min-height: 56px;
+    padding-inline: 30px;
+    font-size: 1.125rem;
+  }
+
+  /* Coral shows the way to a purchase, so nothing else here has it. */
+  .buy {
+    background: var(--sun);
+    color: #101828;
+  }
+
+  .buy:hover {
+    background: color-mix(in srgb, var(--sun) 80%, #ffffff);
+  }
+
+  .demo {
+    border-color: color-mix(in srgb, currentColor 60%, transparent);
+    color: inherit;
+  }
+
+  .demo:hover {
+    border-color: currentColor;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+
+  .actions :focus-visible {
+    outline-color: #ffffff;
+  }
+
   dl {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 22px 28px;
-    margin-top: clamp(44px, 5.5vw, 80px);
+    margin-top: clamp(40px, 4.5vw, 64px);
     text-align: left;
   }
 
@@ -92,6 +136,10 @@ const facts = t.hero.facts(Object.keys(t.regions).length, plans.length, t.format
       right: -34vw;
       bottom: -4%;
       width: 135vw;
+    }
+
+    .actions .button {
+      width: 100%;
     }
 
     dl {
@@ -128,8 +176,9 @@ const facts = t.hero.facts(Object.keys(t.regions).length, plans.length, t.format
       animation: blink 0.5s calc(var(--start) + var(--turn) * var(--pace)) 3;
     }
 
+    /* The text and the buttons do not wait for the title. */
     p {
-      animation: rise 0.6s calc(var(--start) + var(--letters) * var(--pace)) backwards;
+      animation: rise 0.4s backwards;
     }
   }
 
