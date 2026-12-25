@@ -1,9 +1,8 @@
 ---
 import Cloud from './Cloud.astro';
-import Sun from './Sun.astro';
 import { t } from '../../locales';
 
-// A city whose towers are server racks. The low houses on the left leave room for the text.
+// A city in the morning whose towers are server racks. The low houses on the left leave room for the text.
 type Tower = [x: number, width: number, height: number];
 
 const GROUND = 760;
@@ -35,7 +34,7 @@ function units([x, width, height]: Tower, share: number) {
 ---
 
 <svg viewBox="0 0 1440 760" role="img" aria-label={t.hero.picture} data-city>
-  <g class="layer" style="--depth: 20"><Sun x={1010} y={140} size={220} /></g>
+  <circle class="layer" style="--depth: 20" cx="1120" cy="250" r="110" fill="var(--sun)"></circle>
   {layers.map(({ towers, wall, slot, share, depth }) => (
     <g class="layer" style={`--depth: ${depth}`}>
       {towers.map((tower) => {
