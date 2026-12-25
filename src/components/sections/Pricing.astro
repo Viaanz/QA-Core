@@ -20,13 +20,19 @@ import { t } from '../../locales';
       </button>
       <ul class="plans" tabindex="0" aria-label={t.pricing.title} data-testid="plans">
         {plans.map((plan) => (
-          <li class="sheet" id={`plan-${plan.id}`} data-testid={`plan-${plan.id}`}>
+          <li class:list={['sheet', { recommended: plan.id === 'team' }]} id={`plan-${plan.id}`} data-testid={`plan-${plan.id}`}>
+            {plan.id === 'team' && <p class="badge">{t.pricing.recommended}</p>}
             <h3>{t.plans[plan.id].name}</h3>
             <p>{t.plans[plan.id].text}</p>
             <p class="price">
               <b data-monthly={plan.price.monthly} data-yearly={plan.price.yearly} data-testid={`price-${plan.id}`}>{t.format.price(plan.price.monthly)}</b>
               <span class="period">{t.pricing.per.monthly}</span>
             </p>
+            <p
+              class="saving"
+              data-monthly={t.pricing.saving.monthly(t.format.price(plan.price.yearly))}
+              data-yearly={t.pricing.saving.yearly(t.format.price(plan.price.monthly * 12 - plan.price.yearly))}
+              data-testid={`saving-${plan.id}`}>{t.pricing.saving.monthly(t.format.price(plan.price.yearly))}</p>
             <ul>
               <li>{t.pricing.servers(plan.servers)}</li>
               <li>{t.pricing.users(plan.users)}</li>
@@ -43,6 +49,7 @@ import { t } from '../../locales';
         <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="m10 6 6 6-6 6"></path></svg>
       </button>
     </div>
+    <p class="note">{t.pricing.note}</p>
   </div>
 </section>
 
@@ -59,6 +66,9 @@ import { t } from '../../locales';
     }
     for (const period of section.querySelectorAll('.period')) {
       period.textContent = t.pricing.per[billing];
+    }
+    for (const saving of section.querySelectorAll<HTMLElement>('.saving')) {
+      saving.textContent = saving.dataset[billing]!;
     }
     for (const button of section.querySelectorAll<HTMLAnchorElement>('a.button')) {
       const url = new URL(button.href);
@@ -98,8 +108,8 @@ import { t } from '../../locales';
 </script>
 
 <style>
-  /* Wider than the other sections. The arrows stand in the margins on its two sides. */
-  @media (min-width: 761px) {
+  /* With two plans in a row, the arrows stand in the margins on the two sides. */
+  @media (min-width: 761px) and (max-width: 1080px) {
     .wrap {
       width: min(1400px, 100% - 128px);
     }
@@ -241,6 +251,7 @@ import { t } from '../../locales';
   }
 
   .plans > li {
+    position: relative;
     display: flex;
     flex-direction: column;
     padding: clamp(24px, 3vw, 40px);
@@ -266,7 +277,36 @@ import { t } from '../../locales';
     flex-wrap: wrap;
     align-items: baseline;
     gap: 4px 10px;
-    margin-block: 24px;
+    margin-block: 20px 0;
+  }
+
+  .saving {
+    margin-block: 8px 20px;
+    color: var(--muted);
+  }
+
+  .note {
+    margin-top: 8px;
+    color: var(--muted);
+  }
+
+  /* The plan we suggest has a frame, a label on it and the coral button. */
+  .recommended {
+    border-color: var(--action);
+    outline: 1px solid var(--action);
+  }
+
+  .badge {
+    position: absolute;
+    top: 0;
+    left: clamp(24px, 3vw, 40px);
+    padding: 4px 12px;
+    border-radius: 6px;
+    background: var(--action);
+    color: var(--on-action);
+    font-size: 0.95rem;
+    font-weight: 650;
+    transform: translateY(-50%);
   }
 
   .price b {
@@ -319,6 +359,18 @@ import { t } from '../../locales';
   /* The button itself turns darker. */
   .plans > li:hover > a:hover {
     background: var(--action-hover);
+  }
+
+  .plans > .recommended > a,
+  .plans > .recommended:hover > a,
+  .plans > .recommended:has(:focus-visible) > a {
+    border-color: transparent;
+    background: var(--sun);
+    color: #101828;
+  }
+
+  .plans > .recommended > a:hover {
+    background: color-mix(in srgb, var(--sun) 80%, #ffffff);
   }
 
   @media (prefers-reduced-motion: no-preference) {
