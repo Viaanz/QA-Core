@@ -1,5 +1,17 @@
 # Changelog
 
+## Merge pull request #21 from Viaanz/feature/typed-title
+
+2026-12-25 17:15 · Vianz · [`cb630fc`](https://github.com/Viaanz/QA-Core/commit/cb630fc8567bb2f948a8cc4b11408e97becaa926)
+
+Type the title when the home page opens
+
+**Files:**
+
+- deleted: `src/components/sections/Blocks.astro`
+- modified: `src/components/sections/Hero.astro`
+- modified: `src/locales/en.ts`
+
 ## Merge pull request #20 from Viaanz/feature/remove-services
 
 2026-12-25 17:14 · Vianz · [`6d5483c`](https://github.com/Viaanz/QA-Core/commit/6d5483c1c83095c58d79d7bc78be4d18f8609463)
