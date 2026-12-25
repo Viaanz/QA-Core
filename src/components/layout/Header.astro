@@ -110,8 +110,9 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     return section ? [{ item, section }] : [];
   });
 
-  /** A line marks the section in view. */
+  /** A line marks the section in view, and the bar gets slimmer down the page. */
   function follow() {
+    header.classList.toggle('slim', window.scrollY > 80);
     const current = sections.findLast(({ section }) => section.getBoundingClientRect().top < window.innerHeight * 0.45);
     for (const { item } of sections) {
       if (item === current?.item) item.setAttribute('aria-current', 'true');
@@ -135,11 +136,11 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
 
 <style>
   header {
-    --edge: clamp(14px, 2.4vw, 34px);
+    --edge: max(clamp(16px, 2.8vw, 40px), (100% - 1400px) / 2);
     position: fixed;
-    top: 12px;
-    right: max(12px, (100% - 1400px) / 2);
-    left: max(12px, (100% - 1400px) / 2);
+    top: 0;
+    right: 0;
+    left: 0;
     z-index: 10;
   }
 
@@ -149,11 +150,9 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     position: absolute;
     inset: 0;
     z-index: -1;
-    border: 1px solid var(--sheet-edge);
-    border-radius: 18px;
+    border-bottom: 1px solid var(--line);
     /* Dense enough to read the links over the dark footer. */
     background: color-mix(in srgb, var(--sheet) 40%, #ffffffe0);
-    box-shadow: var(--sheet-shadow);
     -webkit-backdrop-filter: var(--glass);
     backdrop-filter: var(--glass);
   }
@@ -167,6 +166,18 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     justify-content: space-between;
     min-height: 76px;
     padding-block: 10px;
+  }
+
+  /* Down the page the bar is slimmer. */
+  .slim .bar {
+    min-height: 60px;
+    padding-block: 5px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bar {
+      transition: min-height 0.25s, padding 0.25s;
+    }
   }
 
   nav {
@@ -210,6 +221,25 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
 
   .items .outline {
     background: none;
+  }
+
+  /* One button stands out. Signing in is a plain link beside it. */
+  @media (min-width: 1181px) {
+    .items .outline {
+      padding-inline: 12px;
+      border-color: transparent;
+    }
+
+    .items .outline:hover {
+      color: var(--action);
+    }
+  }
+
+  /* The right side is wider than the logo. The difference goes to the left, so the links stand in the middle of the page. */
+  @media (min-width: 1340px) {
+    nav {
+      padding-left: 236px;
+    }
   }
 
   .guest,
@@ -286,11 +316,12 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
   .menu {
     display: none;
     position: absolute;
-    top: calc(100% + 8px);
+    top: 100%;
     left: 0;
     width: 100%;
     padding: 28px var(--edge) 36px;
-    border-radius: 18px;
+    border-width: 0 0 1px;
+    border-radius: 0 0 18px 18px;
     background: var(--sheet-hover);
   }
 
@@ -451,9 +482,6 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     /* The whole menu is open, so the header takes its own space. */
     header {
       position: relative;
-      right: 0;
-      left: 0;
-      margin-inline: 12px;
     }
 
     .pane {
