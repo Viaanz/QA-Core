@@ -1,5 +1,31 @@
 # Changelog
 
+## Merge pull request #23 from Viaanz/feature/bold-hero
+
+2026-12-25 17:28 · Vianz · [`58d0c0a`](https://github.com/Viaanz/QA-Core/commit/58d0c0aea4690c37284c95ca7c53f80276c0f0bf)
+
+Put the top of the home page on the brand color
+
+**Files:**
+
+- modified: `src/components/layout/Header.astro`
+- modified: `src/components/sections/Hero.astro`
+- modified: `src/locales/en.ts`
+
+## Merge pull request #22 from Viaanz/feature/ink-coral
+
+2026-12-25 17:28 · Vianz · [`c865bab`](https://github.com/Viaanz/QA-Core/commit/c865bab3427d57bb6705a6fdf3feeb250999774a)
+
+Color the site in ink and coral
+
+**Files:**
+
+- modified: `public/favicon.svg`
+- modified: `src/components/layout/Footer.astro`
+- modified: `src/layouts/Base.astro`
+- modified: `src/styles/forms.css`
+- modified: `src/styles/global.css`
+
 ## Merge pull request #21 from Viaanz/feature/typed-title
 
 2026-12-25 17:15 · Vianz · [`cb630fc`](https://github.com/Viaanz/QA-Core/commit/cb630fc8567bb2f948a8cc4b11408e97becaa926)
