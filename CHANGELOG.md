@@ -1,5 +1,15 @@
 # Changelog
 
+## Merge pull request #35 from Viaanz/feature/navy-plan-buttons
+
+2026-12-25 18:39 · Vianz · [`712b512`](https://github.com/Viaanz/QA-Core/commit/712b512426fedbf90abdec5a6299419e6f2ed00a)
+
+Make the buttons of the other plans navy
+
+**Files:**
+
+- modified: `src/components/sections/Pricing.astro`
+
 ## Merge pull request #34 from Viaanz/feature/plan-label
 
 2026-12-25 18:37 · Vianz · [`d938c26`](https://github.com/Viaanz/QA-Core/commit/d938c26cc1920140c65963592c2a0a290f8468d1)
