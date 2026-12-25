@@ -1,5 +1,33 @@
 # Changelog
 
+## Merge pull request #25 from Viaanz/feature/new-header
+
+2026-12-25 18:17 · Vianz · [`858bed7`](https://github.com/Viaanz/QA-Core/commit/858bed7cbc0e476e869cb8ba06b3e043c9565a44)
+
+Rebuild the header with large white menus
+
+**Files:**
+
+- modified: `src/components/layout/Header.astro`
+- added: `src/components/layout/MenuBlock.astro`
+- modified: `src/components/sections/QuestionCards.astro`
+- modified: `src/data/site.ts`
+- modified: `src/locales/en.ts`
+
+## Merge pull request #24 from Viaanz/feature/navy
+
+2026-12-25 18:17 · Vianz · [`a6e8edf`](https://github.com/Viaanz/QA-Core/commit/a6e8edfef8b634c64c4b054a8c44f902012ae267)
+
+Change the main color to navy
+
+**Files:**
+
+- modified: `public/favicon.svg`
+- modified: `src/components/layout/Footer.astro`
+- modified: `src/layouts/Base.astro`
+- modified: `src/styles/forms.css`
+- modified: `src/styles/global.css`
+
 ## Merge pull request #23 from Viaanz/feature/bold-hero
 
 2026-12-25 17:28 · Vianz · [`58d0c0a`](https://github.com/Viaanz/QA-Core/commit/58d0c0aea4690c37284c95ca7c53f80276c0f0bf)
