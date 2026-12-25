@@ -1,6 +1,4 @@
 ---
-import Cloud from '../sections/Cloud.astro';
-
 // Centered form page for sign-in and sign-up.
 interface Props {
   title: string;
@@ -11,17 +9,6 @@ const { title, text } = Astro.props;
 ---
 
 <section>
-  <svg class="sky" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <circle cx="1140" cy="280" r="100" fill="var(--sun)"></circle>
-    <Cloud x={1200} y={520} scale={0.72} fill="var(--far)" rim="var(--far-slot)" />
-    <Cloud x={210} y={540} scale={0.65} fill="var(--far)" rim="var(--far-slot)" />
-    <Cloud x={40} y={690} scale={1.1} fill="var(--near)" rim="var(--far-slot)" />
-    <Cloud x={1400} y={680} scale={1.1} fill="var(--near)" rim="var(--far-slot)" />
-    <Cloud x={390} y={760} fill="var(--near)" rim="var(--far-slot)" />
-    <Cloud x={1050} y={750} fill="var(--near)" rim="var(--far-slot)" />
-    <Cloud x={720} y={780} fill="var(--near)" rim="var(--far-slot)" />
-    <rect y="742" width="1440" height="18" fill="var(--near)"></rect>
-  </svg>
   <div class="card sheet">
     <h1>{title}</h1>
     <p>{text}</p>
@@ -31,27 +18,10 @@ const { title, text } = Astro.props;
 
 <style>
   section {
-    position: relative;
-    overflow: clip;
     padding: calc(var(--header) + clamp(24px, 4vw, 56px)) 16px 88px;
-    background: linear-gradient(var(--sky), var(--sky-low));
-  }
-
-  .sky {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  @media (max-width: 760px) {
-    .sky {
-      display: none;
-    }
   }
 
   .card {
-    position: relative;
     width: min(520px, 100%);
     margin-inline: auto;
     padding: clamp(24px, 5vw, 48px);

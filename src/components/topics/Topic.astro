@@ -112,10 +112,8 @@ const parent = nav.find((item) => item.id === section)!;
     padding-bottom: clamp(64px, 8vw, 112px);
   }
 
-  /* The sky of the home page, without the city. */
   .intro {
-    padding-block: calc(var(--header) + clamp(32px, 5vw, 72px)) clamp(64px, 8vw, 120px);
-    background: linear-gradient(var(--sky), var(--sky-low));
+    padding-block: calc(var(--header) + clamp(32px, 5vw, 72px)) clamp(36px, 5vw, 68px);
   }
 
   .intro .wrap {
@@ -154,26 +152,6 @@ const parent = nav.find((item) => item.id === section)!;
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 32px;
-  }
-
-  /* The sun stands behind the picture. */
-  .picture {
-    position: relative;
-  }
-
-  .picture::before {
-    content: '';
-    position: absolute;
-    top: -44px;
-    right: -28px;
-    width: min(230px, 46%);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--sun);
-  }
-
-  .picture > :global(*) {
-    position: relative;
   }
 
   .points {
@@ -286,10 +264,6 @@ const parent = nav.find((item) => item.id === section)!;
 
     .picture {
       margin-top: 36px;
-    }
-
-    .picture::before {
-      right: 0;
     }
 
     .points {

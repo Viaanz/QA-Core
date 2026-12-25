@@ -189,7 +189,7 @@ dialog {
   padding: clamp(22px, 4vw, 36px);
   border: 1px solid var(--sheet-edge);
   border-radius: var(--round);
-  background: var(--sheet);
+  background: var(--bg);
   color: var(--ink);
 }
 
