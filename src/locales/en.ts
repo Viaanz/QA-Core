@@ -339,6 +339,8 @@ export default {
     title: 'Questions',
     show: 'Show answer',
     items: [
+      { q: 'Do I pay extra for traffic?', a: 'No. The price depends only on the plan, so a busy month costs the same as a quiet one.' },
+      { q: 'Is it cheaper to pay for a year?', a: 'Yes. A year costs as much as ten months, so you get two months free. This applies to every plan.' },
       { q: 'Can I change my plan later?', a: 'Yes. Open settings in the panel and choose another plan. The new price applies from your next invoice.' },
       { q: 'What happens when I reach the server limit?', a: 'Your servers keep running. To add another one, delete a server or move to a larger plan.' },
       { q: 'Can I get a deleted server back?', a: 'No. Deleting is permanent, so the panel asks you to confirm it first. Stop the server if you may need it again.' },

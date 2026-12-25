@@ -17,7 +17,7 @@ const mark = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM9.5 9.5a2.5 2.5 0 1 1 3.8 2.1
     <button type="button" class="turn" id={`question-${i + 1}`} aria-expanded="false" data-testid={`question-${i + 1}`}>
       <span class="card">
         <span class="face front sheet">
-          <svg viewBox="0 0 24 24" width="52" height="52" aria-hidden="true"><path d={icons?.[i] ?? mark}></path></svg>
+          <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d={icons?.[i] ?? mark}></path></svg>
           <b>{item.q}</b>
           <span class="show">{t.questions.show}</span>
         </span>
@@ -53,7 +53,7 @@ const mark = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM9.5 9.5a2.5 2.5 0 1 1 3.8 2.1
 <style>
   .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 20px;
     margin-top: clamp(24px, 3vw, 36px);
   }
@@ -74,7 +74,7 @@ const mark = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM9.5 9.5a2.5 2.5 0 1 1 3.8 2.1
   .card {
     display: grid;
     height: 100%;
-    min-height: clamp(230px, 27vw, 340px);
+    min-height: 210px;
     transform-style: preserve-3d;
   }
 
@@ -90,7 +90,7 @@ const mark = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM9.5 9.5a2.5 2.5 0 1 1 3.8 2.1
   }
 
   .front svg {
-    margin-bottom: 24px;
+    margin-bottom: 20px;
     fill: none;
     stroke: var(--action);
     stroke-width: 1.6;
@@ -118,7 +118,7 @@ const mark = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM9.5 9.5a2.5 2.5 0 1 1 3.8 2.1
   .back {
     background: var(--action);
     color: var(--on-action);
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     transform: rotateY(180deg);
   }
 
