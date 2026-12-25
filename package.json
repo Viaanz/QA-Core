@@ -9,7 +9,7 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/ibm-plex-sans": "^6.0.0",
     "@fontsource-variable/outfit": "^5.3.1",
     "astro": "^7.5.3"
   },
