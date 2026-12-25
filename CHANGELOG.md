@@ -1,5 +1,24 @@
 # Changelog
 
+## Merge pull request #18 from Viaanz/feature/calm-background
+
+2026-12-25 17:13 · Vianz · [`e7c126f`](https://github.com/Viaanz/QA-Core/commit/e7c126f4bcaf905ffaa00fefbc3c73b83759dffb)
+
+Calm the background of the site
+
+**Files:**
+
+- modified: `src/components/forms/AuthCard.astro`
+- modified: `src/components/layout/Footer.astro`
+- modified: `src/components/layout/Header.astro`
+- deleted: `src/components/sections/Cloud.astro`
+- modified: `src/components/sections/QuestionCards.astro`
+- modified: `src/components/sections/Testimonials.astro`
+- modified: `src/components/topics/Topic.astro`
+- modified: `src/layouts/Base.astro`
+- modified: `src/styles/global.css`
+- modified: `src/styles/panel.css`
+
 ## Merge pull request #17 from Viaanz/feature/hero-blocks
 
 2026-12-25 14:31 · Vianz · [`237125f`](https://github.com/Viaanz/QA-Core/commit/237125f2fdeadc535f83d2e96aef0219745a7f3f)
