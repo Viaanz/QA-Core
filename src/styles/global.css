@@ -1,7 +1,7 @@
 @import './forms.css';
 
 :root {
-  /* Light glass: milky sheets on a calm pale page, with navy for everything that can be pressed and coral for the one thing that stands out. */
+  /* Light glass: milky sheets on a calm pale page, with navy for everything that can be pressed. Coral is kept for the way to a plan, so it always means the same thing. */
   color-scheme: light;
   --bg: #ffffff;
   --page: #f7f9fc;
