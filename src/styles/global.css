@@ -1,44 +1,44 @@
 @import './forms.css';
 
 :root {
-  /* Light glass: milky sheets on a calm pale page, with navy for everything that can be pressed. Coral is kept for the way to a plan, so it always means the same thing. */
+  /* Light glass: milky sheets on a calm pale page, with dark green for everything that can be pressed. Peach is kept for the way to a plan, so it always means the same thing. */
   color-scheme: light;
   --bg: #ffffff;
-  --page: #f7f9fc;
-  --ink: #101828;
-  --muted: #3a4759;
-  --hint: #525f73;
-  --line: #10182830;
-  --field: #6a7789;
-  --link: #1b3a6b;
-  --action: #1b3a6b;
-  --action-hover: #122a50;
+  --page: #f8faf6;
+  --ink: #10211a;
+  --muted: #3a4b43;
+  --hint: #51635a;
+  --line: #10211a30;
+  --field: #687a71;
+  --link: #0f4d38;
+  --action: #0f4d38;
+  --action-hover: #0a3627;
   --on-action: #ffffff;
-  --inset: #e6edf6;
-  --focus: #101828;
+  --inset: #e3efe4;
+  --focus: #10211a;
   --error: #b3261e;
   --error-hover: #8a1a14;
   --on-error: #ffffff;
   --ok: #1a7f4b;
-  --shade: #101828a6;
+  --shade: #10211aa6;
   /* A sheet of glass holds a group of things: a card, a table, a menu. */
   --sheet: #ffffffc7;
   --sheet-hover: #ffffff;
-  --sheet-edge: #1b3a6b26;
-  --sheet-shadow: 0 12px 30px -18px #12264766;
+  --sheet-edge: #0f4d3826;
+  --sheet-shadow: 0 12px 30px -18px #08261c66;
   --glass: blur(18px) saturate(1.6);
   --input: #ffffffb3;
-  --footer: #0e1c33;
+  --footer: #08261c;
   /* Pictures: the lights, the racks and the clouds. */
-  --sun: #ff8a65;
-  --far: #a3b6d1;
-  --far-slot: #839cc0;
-  --near: #2d4f84;
-  --near-slot: #1c365f;
-  --lamp: #ffd2c2;
-  --cloud: #d8e4f2;
-  --strong: #ff8a65;
-  --on-strong: #101828;
+  --sun: #ffb185;
+  --far: #9cc4aa;
+  --far-slot: #78a98a;
+  --near: #2a7055;
+  --near-slot: #0c3f2e;
+  --lamp: #ffdcc8;
+  --cloud: #d5e8d8;
+  --strong: #ffb185;
+  --on-strong: #10211a;
   /* The bar and the gap above it. */
   --header: 76px;
   /* One typeface for everything. The logo keeps its own. */
@@ -73,7 +73,7 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(var(--page), #eef3f9);
+  background: linear-gradient(var(--page), #edf3ea);
 }
 
 .sheet {
@@ -88,8 +88,8 @@ body::before {
 @media (prefers-reduced-transparency: reduce) {
   :root {
     --sheet: #ffffff;
-    --sheet-hover: #f2f6fb;
-    --sheet-edge: #1018282e;
+    --sheet-hover: #f1f6ef;
+    --sheet-edge: #10211a2e;
     --glass: none;
   }
 }
