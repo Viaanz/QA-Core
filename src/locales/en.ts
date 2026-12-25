@@ -78,6 +78,13 @@ export default {
   hero: {
     title: 'Cloud servers without the guesswork',
     text: 'Pick a plan, name your server and start it. One panel shows what is running, how much it uses and what it costs.',
+    /** Short facts under the title: a number and what it means. */
+    facts: (regions: number, plans: number, price: string) => [
+      { value: '1 minute', text: 'to a new server' },
+      { value: `${regions} regions`, text: 'from Warsaw to Singapore' },
+      { value: `${plans} plans`, text: `from ${price} per month` },
+      { value: '1 panel', text: 'for servers, invoices and people' },
+    ],
   },
 
   services: {
