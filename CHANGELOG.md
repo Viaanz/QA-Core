@@ -1,5 +1,17 @@
 # Changelog
 
+## Merge pull request #32 from Viaanz/feature/remove-sample-quotes
+
+2026-12-25 18:33 · Vianz · [`491b968`](https://github.com/Viaanz/QA-Core/commit/491b968da7ee5979e9f15a9fb88e6864bb6a96b5)
+
+Remove made-up customer quotes
+
+**Files:**
+
+- modified: `src/components/layout/Footer.astro`
+- deleted: `src/components/sections/Testimonials.astro`
+- modified: `src/locales/en.ts`
+
 ## Merge pull request #31 from Viaanz/feature/buying-questions
 
 2026-12-25 18:33 · Vianz · [`042b1c2`](https://github.com/Viaanz/QA-Core/commit/042b1c2f3cb12f5025b479ee3601e477ea1e13fe)
