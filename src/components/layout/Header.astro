@@ -27,7 +27,8 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
           </li>
         ))}
         <li class="language">
-          <select aria-label={t.header.language} data-testid="header-language">
+          <label for="header-language">{t.header.language}</label>
+          <select id="header-language" data-testid="header-language">
             {languages.map((language) => <option value={language.id} selected={language.current}>{language.name}</option>)}
           </select>
         </li>
@@ -46,9 +47,11 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
 </header>
 
 <script>
+  import { setUpChoice } from '../../lib/choice';
   import { currentAccount, signOut } from '../../lib/store';
 
   const header = document.querySelector('header')!;
+  setUpChoice(header.querySelector('select')!);
   const toggle = header.querySelector<HTMLElement>('.toggle')!;
   const groups = [...header.querySelectorAll<HTMLElement>('.group > button')];
 
@@ -201,7 +204,16 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     }
   }
 
-  .language select {
+  /* Read aloud on a wide screen, visible in the phone menu. */
+  .language label {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .language :global(:is(select, .choice > button)) {
     width: auto;
     min-height: 44px;
     padding: 0 30px 0 12px;
@@ -213,13 +225,13 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     font-weight: 550;
   }
 
-  .language select:hover {
+  .language :global(:is(select, .choice > button):hover) {
     background-color: var(--inset);
   }
 
-  .language option {
-    background: #ffffff;
-    color: #10211a;
+  .language :global(.choice > ul) {
+    left: auto;
+    width: 200px;
   }
 
   .items .button {
@@ -474,10 +486,44 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
       display: none;
     }
 
-    .language select {
+    /* One more row of the menu: the name on the left, the chosen language on the right. All of it opens the list. */
+    .language {
+      position: relative;
+    }
+
+    .language label {
+      top: 0;
+      left: 0;
+      z-index: 1;
+      clip-path: none;
+      width: auto;
+      height: auto;
+      font: 500 1.6rem/64px var(--type);
+      pointer-events: none;
+    }
+
+    .language :global(:is(select, .choice > button)) {
       width: 100%;
-      min-height: 50px;
-      padding-inline: 0 40px;
+      min-height: 64px;
+      padding-inline: 50% 26px;
+      background-position: right center;
+      color: var(--muted);
+      font-size: 1.125rem;
+      text-align: right;
+    }
+
+    .language :global(:is(select, .choice > button):hover) {
+      background-color: transparent;
+    }
+
+    /* The list unfolds in the menu, like the entries above it. */
+    .language :global(.choice > ul) {
+      position: static;
+      width: auto;
+      margin-bottom: 12px;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
     }
 
     .items > li + li:not(.member, .guest) {
