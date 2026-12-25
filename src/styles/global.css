@@ -1,10 +1,10 @@
 @import './forms.css';
 
 :root {
-  /* Light glass: milky sheets on a pale page with soft patches of colour, and one blue for everything that can be pressed. */
+  /* Light glass: milky sheets on a calm pale page, and one blue for everything that can be pressed. */
   color-scheme: light;
   --bg: #ffffff;
-  --page: #eaf2fe;
+  --page: #f7faff;
   --ink: #101828;
   --muted: #3a4759;
   --hint: #525f73;
@@ -14,7 +14,7 @@
   --action: #0b57d0;
   --action-hover: #083f99;
   --on-action: #ffffff;
-  --inset: #deeafdbf;
+  --inset: #e9f1fd;
   --focus: #101828;
   --error: #b3261e;
   --error-hover: #8a1a14;
@@ -22,10 +22,10 @@
   --ok: #1a7f4b;
   --shade: #101828a6;
   /* A sheet of glass holds a group of things: a card, a table, a menu. */
-  --sheet: #ffffff9e;
-  --sheet-hover: #ffffffdb;
-  --sheet-edge: #fffffff2;
-  --sheet-shadow: 0 14px 34px -14px #0a2f7359, inset 0 1px 0 #ffffffb0;
+  --sheet: #ffffffc7;
+  --sheet-hover: #ffffff;
+  --sheet-edge: #0b3f9926;
+  --sheet-shadow: 0 12px 30px -18px #0a2f7366;
   --glass: blur(18px) saturate(1.6);
   --input: #ffffffb3;
   --footer: #0d1f3c;
@@ -65,17 +65,13 @@ body {
   overflow-x: clip;
 }
 
-/* The colour behind the glass. It stays in place while the page moves over it. */
+/* The page gets slightly bluer towards the bottom of the window. It stays in place while the content moves over it. */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(38vmax 38vmax at 8% 18%, #7fb0ffcc, transparent 70%),
-    radial-gradient(34vmax 34vmax at 92% 30%, #3f86f5b3, transparent 70%),
-    radial-gradient(22vmax 22vmax at 70% 88%, #ffd77acc, transparent 70%),
-    radial-gradient(40vmax 40vmax at 22% 95%, #9cc4ffd9, transparent 70%);
+  background: linear-gradient(var(--page), #eef4fe);
 }
 
 .sheet {
