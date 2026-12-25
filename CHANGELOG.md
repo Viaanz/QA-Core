@@ -1,5 +1,18 @@
 # Changelog
 
+## Merge pull request #17 from Viaanz/feature/hero-blocks
+
+2026-12-25 14:31 · Vianz · [`237125f`](https://github.com/Viaanz/QA-Core/commit/237125f2fdeadc535f83d2e96aef0219745a7f3f)
+
+Open the home page with a field of 3D blocks
+
+**Files:**
+
+- added: `src/components/sections/Blocks.astro`
+- deleted: `src/components/sections/City.astro`
+- modified: `src/components/sections/Hero.astro`
+- modified: `src/locales/en.ts`
+
 ## Merge pull request #16 from Viaanz/feature/remove-server-list
 
 2026-12-25 13:42 · Vianz · [`d1baab4`](https://github.com/Viaanz/QA-Core/commit/d1baab437f92b750aedc24c1e290c0fabc1e3eb6)
