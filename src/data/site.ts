@@ -25,7 +25,7 @@ interface NavItem {
   menu?: { id: string; label: string; hint: string; icon: string; href: string }[];
 }
 
-const { lead, items } = t.services;
+const { servers, items } = t.services;
 
 export const nav: NavItem[] = [
   {
@@ -33,7 +33,7 @@ export const nav: NavItem[] = [
     label: t.nav.services,
     href: link('/#services'),
     menu: [
-      { id: 'servers', label: lead.title, hint: t.nav.hints.servers, icon: icons.servers, href: link('/services/servers/') },
+      { id: 'servers', label: servers, hint: t.nav.hints.servers, icon: icons.servers, href: link('/services/servers/') },
       { id: 'usage', label: items.usage.title, hint: t.nav.hints.usage, icon: icons.usage, href: link('/services/usage/') },
       { id: 'invoices', label: items.invoices.title, hint: t.nav.hints.invoices, icon: icons.invoices, href: link('/services/invoices/') },
       { id: 'team', label: items.team.title, hint: t.nav.hints.team, icon: icons.users, href: link('/services/team/') },

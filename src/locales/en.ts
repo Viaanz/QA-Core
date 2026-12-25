@@ -85,14 +85,7 @@ export default {
 
   services: {
     title: 'What you run on QA-Core',
-    lead: {
-      title: 'Servers',
-      heading: 'All your servers on one list',
-      text: 'After you sign in, the panel shows where each server stands, how big it is and whether it is running. Start, stop or delete any of them from there.',
-      caption: 'Example from the panel',
-      demo: 'Try it on the demo account',
-      sample: 'Sample server list',
-    },
+    servers: 'Servers',
     items: {
       usage: { title: 'Usage', text: 'Processor load and traffic for every server, day by day, for the last week or month.' },
       invoices: { title: 'Invoices', text: 'One invoice per billing period, with what it covers and whether it is paid.' },
