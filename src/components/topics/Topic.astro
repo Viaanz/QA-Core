@@ -3,6 +3,7 @@
 import QuestionCards from '../sections/QuestionCards.astro';
 import Layout from '../../layouts/Layout.astro';
 import { nav, others } from '../../data/site';
+import { link } from '../../lib/link';
 import { t } from '../../locales';
 
 interface Props {
@@ -21,6 +22,7 @@ interface Props {
 
 const { section, id, title, heading, text, pointsTitle, points, table, questions, more } = Astro.props;
 const parent = nav.find((item) => item.id === section)!;
+const first = parent.href === link(`/${section}/${id}/`);
 ---
 
 <Layout title={title} description={text}>
@@ -29,7 +31,7 @@ const parent = nav.find((item) => item.id === section)!;
       <div>
         <nav aria-label={t.topics.path}>
           <ol>
-            <li><a href={parent.href} data-testid="topic-parent">{parent.label}</a></li>
+            <li>{first ? parent.label : <a href={parent.href} data-testid="topic-parent">{parent.label}</a>}</li>
             <li aria-current="page">{title}</li>
           </ol>
         </nav>
