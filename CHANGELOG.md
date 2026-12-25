@@ -1,5 +1,23 @@
 # Changelog
 
+## Merge pull request #38 from Viaanz/feature/green-peach
+
+2026-12-25 18:52 · Vianz · [`6bf02c3`](https://github.com/Viaanz/QA-Core/commit/6bf02c399dec0fd8c7040c25e584b10a5436920e)
+
+Change the colors to green and peach
+
+**Files:**
+
+- modified: `public/favicon.svg`
+- modified: `src/components/layout/Footer.astro`
+- modified: `src/components/layout/Header.astro`
+- modified: `src/components/sections/Hero.astro`
+- modified: `src/components/sections/Pricing.astro`
+- modified: `src/components/topics/ServicePicture.astro`
+- modified: `src/layouts/Base.astro`
+- modified: `src/styles/forms.css`
+- modified: `src/styles/global.css`
+
 ## Merge pull request #36 from Viaanz/feature/hidden-arrows
 
 2026-12-25 18:49 · Vianz · [`e5768e4`](https://github.com/Viaanz/QA-Core/commit/e5768e42e91976633159ce7d79ac80d1e144edee)
