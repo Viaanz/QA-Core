@@ -1,5 +1,16 @@
 # Changelog
 
+## Merge pull request #30 from Viaanz/feature/order-summary
+
+2026-12-25 18:32 · Vianz · [`d4ece43`](https://github.com/Viaanz/QA-Core/commit/d4ece437ddccefa0341da602b7cdb64d6729aa11)
+
+Show what is being ordered next to the sign-up form
+
+**Files:**
+
+- modified: `src/locales/en.ts`
+- modified: `src/pages/signup.astro`
+
 ## Merge pull request #29 from Viaanz/feature/typography
 
 2026-12-25 18:32 · Vianz · [`4c6222e`](https://github.com/Viaanz/QA-Core/commit/4c6222e7f33006755d0decddc98f6fb1da9f2667)
