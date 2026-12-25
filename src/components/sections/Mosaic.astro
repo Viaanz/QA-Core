@@ -1,0 +1,91 @@
+---
+// Columns of picture tiles that rise like the bars of a chart.
+interface Props {
+  /** Number of tiles in each column, from left to right. */
+  columns: number[];
+}
+
+const { columns } = Astro.props;
+const SIZE = 90;
+const rows = Math.max(...columns);
+
+const colors = {
+  blue: 'var(--action)',
+  deep: 'var(--action-hover)',
+  navy: 'var(--footer)',
+  soft: 'var(--far)',
+  light: 'var(--sky-low)',
+  pale: 'var(--sky)',
+  yellow: 'var(--sun)',
+};
+// Ground and shape. Neighbours are never the same, because the list is walked in steps of 1 and 3.
+const pairs = [
+  ['blue', 'pale'],
+  ['light', 'blue'],
+  ['navy', 'soft'],
+  ['soft', 'deep'],
+  ['deep', 'light'],
+  ['pale', 'blue'],
+  ['yellow', 'navy'],
+  ['blue', 'light'],
+] as const;
+const shapes = ['circle', 'quarter', 'lines', 'arch', 'dots', 'corner', 'half'] as const;
+
+// Columns arrive one after another, and each one is built from the bottom.
+const SWEEP = 1.4;
+const tiles = columns.flatMap((height, column) =>
+  Array.from({ length: height }, (_, row) => {
+    const [ground, shape] = pairs[(column + row * 3) % pairs.length];
+    return {
+      x: column * SIZE,
+      y: (rows - 1 - row) * SIZE,
+      ground: colors[ground],
+      color: colors[shape],
+      shape: shapes[(column * 3 + row * 5) % shapes.length],
+      delay: ((column / columns.length) * SWEEP + row * 0.08).toFixed(2),
+    };
+  }),
+);
+const three = [0, 1, 2];
+---
+
+<svg class="mosaic" viewBox={`0 0 ${columns.length * SIZE} ${rows * SIZE}`} aria-hidden="true">
+  {tiles.map(({ x, y, ground, color, shape, delay }) => (
+    <g transform={`translate(${x} ${y})`}>
+      <g class="tile" style={`--delay: ${delay}s`}>
+        <rect width={SIZE + 0.5} height={SIZE + 0.5} fill={ground}></rect>
+        <g fill={color}>
+          {shape === 'circle' && <circle cx="45" cy="45" r="27"></circle>}
+          {shape === 'quarter' && <path d="M0 0a90 90 0 0 1 90 90H0Z"></path>}
+          {shape === 'corner' && <path d="M90 0a90 90 0 0 0-90 90h90Z"></path>}
+          {shape === 'arch' && <path d="M0 45a45 45 0 0 1 90 0v45H0Z"></path>}
+          {shape === 'half' && <path d="M0 0h90a45 45 0 0 1-90 0Z"></path>}
+          {shape === 'lines' && three.map((n) => <rect x="17" y={20 + n * 20} width={56 - n * 14} height="10" rx="5"></rect>)}
+          {shape === 'dots' && three.flatMap((a) => three.map((b) => <circle cx={23 + a * 22} cy={23 + b * 22} r="5"></circle>))}
+        </g>
+      </g>
+    </g>
+  ))}
+</svg>
+
+<style>
+  .mosaic {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tile {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: arrive 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.1) calc(var(--mosaic-start, 0s) + var(--delay)) backwards;
+    }
+  }
+
+  @keyframes arrive {
+    from {
+      transform: scale(0) rotate(-45deg);
+    }
+  }
+</style>

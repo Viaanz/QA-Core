@@ -1,4 +1,5 @@
 ---
+import Mosaic from './Mosaic.astro';
 import { link } from '../../lib/link';
 import { t } from '../../locales';
 
@@ -17,6 +18,10 @@ const line = points
     return `C${middle} ${before.y} ${middle} ${y} ${x} ${y}`;
   })
   .join('');
+
+// The mosaic keeps the shape of the chart. A phone has room for half of the columns.
+const wide = [1, 1, 1, 2, 1, 2, 2, 1, 2, 3, 2, 3, 3, 2, 4, 4];
+const narrow = [1, 1, 2, 1, 2, 3, 3, 4];
 ---
 
 <section>
@@ -28,10 +33,14 @@ const line = points
       <a class="button outline" href={link('/login/')} data-testid="hero-login">{t.hero.signIn}</a>
     </div>
   </div>
-  <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
-    <path class="area" d={`${line}V${HEIGHT}H0Z`}></path>
-    <path class="line" d={line}></path>
-  </svg>
+  <div class="picture" data-testid="hero-picture">
+    <svg class="wave" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
+      <path class="area" d={`${line}V${HEIGHT}H0Z`}></path>
+      <path class="line" d={line}></path>
+    </svg>
+    <div class="wide"><Mosaic columns={wide} /></div>
+    <div class="narrow"><Mosaic columns={narrow} /></div>
+  </div>
 </section>
 
 <style>
@@ -61,11 +70,67 @@ const line = points
     gap: 12px;
   }
 
-  svg {
-    display: block;
-    width: 100%;
-    height: clamp(190px, 23vw, 420px);
+  /* The chart unrolls from the left, then the tiles take its place from the left. */
+  .picture {
+    --mosaic-start: 2s;
+    position: relative;
     margin-top: 12px;
+  }
+
+  .wave {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    /* Without motion only the mosaic is shown. */
+    visibility: hidden;
+  }
+
+  /* The tiles land in front of the chart. */
+  .wide,
+  .narrow {
+    position: relative;
+  }
+
+  .narrow {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .wide {
+      display: none;
+    }
+
+    .narrow {
+      display: block;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wave {
+      visibility: visible;
+      animation:
+        unroll 1.6s cubic-bezier(0.5, 0, 0.3, 1) backwards,
+        roll-up 1.4s linear calc(var(--mosaic-start) + 0.35s) forwards;
+    }
+  }
+
+  @keyframes unroll {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes roll-up {
+    from {
+      clip-path: inset(0);
+    }
+    to {
+      clip-path: inset(0 0 0 100%);
+    }
   }
 
   .area {
