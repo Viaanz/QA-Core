@@ -81,6 +81,20 @@ export default {
     changelog: 'Changelog',
     issues: 'Issues',
     top: 'Back to top',
+    cookies: 'Cookie settings',
+  },
+
+  cookies: {
+    title: 'Cookies on this site',
+    text: 'You can accept or reject the optional ones. This is a test site, so they stay in your browser and are not sent to anyone.',
+    accept: 'Accept all',
+    reject: 'Reject all',
+    choose: 'Choose cookies',
+    save: 'Save my choice',
+    groups: 'Kinds of cookies',
+    necessary: { name: 'Necessary', text: 'Remember this choice. Always on.' },
+    statistics: { name: 'Statistics', text: 'Count the pages you open.' },
+    marketing: { name: 'Marketing', text: 'Remember which link brought you here.' },
   },
 
   newsletter: {

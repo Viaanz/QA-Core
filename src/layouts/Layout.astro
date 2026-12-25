@@ -1,6 +1,7 @@
 ---
 // Public pages: header, content, footer.
 import Base from './Base.astro';
+import Cookies from '../components/layout/Cookies.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 
@@ -11,6 +12,7 @@ interface Props {
 ---
 
 <Base {...Astro.props}>
+  <Cookies />
   <Header />
   <main id="main" tabindex="-1">
     <slot />
