@@ -9,11 +9,12 @@ import { t } from '../../locales';
   <div class="wrap top">
     <Newsletter />
     <div class="links">
-      {footer.map((group) => (
+      {footer.map((group, i) => (
         <nav aria-label={group.title}>
           <h2>{group.title}</h2>
           <ul>
             {group.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+            {i === footer.length - 1 && <li><button type="button" id="cookie-settings" hidden data-testid="cookie-settings">{t.footer.cookies}</button></li>}
           </ul>
         </nav>
       ))}
@@ -148,14 +149,20 @@ import { t } from '../../locales';
     letter-spacing: 0;
   }
 
-  nav a {
+  nav a,
+  nav button {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
     color: var(--ink);
+    text-align: left;
     text-decoration: none;
   }
 
+  nav button:hover,
   nav a:hover {
     text-decoration: underline;
     text-underline-offset: 4px;

@@ -1,0 +1,151 @@
+---
+// Asks which optional cookies are allowed. The page stays usable while it is open.
+import { t } from '../../locales';
+import { optional } from '../../lib/cookies';
+---
+
+<section id="cookies" class="sheet" aria-labelledby="cookies-title" tabindex="-1" hidden data-testid="cookies">
+  <h2 id="cookies-title">{t.cookies.title}</h2>
+  <p>{t.cookies.text}</p>
+  <form>
+    <fieldset id="cookie-options" hidden data-testid="cookie-options">
+      <legend>{t.cookies.groups}</legend>
+      <label>
+        <input type="checkbox" checked disabled data-testid="cookie-necessary" />
+        <span><b>{t.cookies.necessary.name}</b> {t.cookies.necessary.text}</span>
+      </label>
+      {optional.map((group) => (
+        <label>
+          <input type="checkbox" name="group" value={group} data-testid={`cookie-${group}`} />
+          <span><b>{t.cookies[group].name}</b> {t.cookies[group].text}</span>
+        </label>
+      ))}
+    </fieldset>
+    <div class="buttons">
+      <button type="button" class="button primary" data-testid="cookie-accept">{t.cookies.accept}</button>
+      <button type="button" class="button primary" data-testid="cookie-reject">{t.cookies.reject}</button>
+      <button type="button" class="button quiet" aria-expanded="false" aria-controls="cookie-options" data-testid="cookie-choose">{t.cookies.choose}</button>
+      <button class="button quiet" hidden data-testid="cookie-save">{t.cookies.save}</button>
+    </div>
+  </form>
+</section>
+
+<script>
+  import { optional, readChoice, saveChoice, setOptional, type Optional } from '../../lib/cookies';
+  import { $ } from '../../lib/ui';
+
+  const box = $('#cookies');
+  const form = box.querySelector('form')!;
+  const options = $('#cookie-options');
+  const choose = $('[data-testid=cookie-choose]');
+  const save = $('[data-testid=cookie-save]');
+  const reopen = $('#cookie-settings');
+  const boxes = [...form.querySelectorAll<HTMLInputElement>('[name=group]')];
+
+  function showOptions(open: boolean) {
+    options.hidden = !open;
+    save.hidden = !open;
+    choose.hidden = open;
+    choose.setAttribute('aria-expanded', String(open));
+  }
+
+  function finish(accepted: Optional[]) {
+    saveChoice(accepted);
+    // Focus goes back to the button in the footer only if the box was opened from there.
+    const fromFooter = box.dataset.from === 'footer';
+    box.hidden = true;
+    if (fromFooter) reopen.focus();
+  }
+
+  $('[data-testid=cookie-accept]').addEventListener('click', () => finish(optional));
+  $('[data-testid=cookie-reject]').addEventListener('click', () => finish([]));
+  choose.addEventListener('click', () => {
+    showOptions(true);
+    boxes[0].focus();
+  });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    finish(boxes.filter((input) => input.checked).map((input) => input.value as Optional));
+  });
+
+  reopen.hidden = false;
+  reopen.addEventListener('click', () => {
+    const accepted = readChoice() ?? [];
+    for (const input of boxes) input.checked = accepted.includes(input.value as Optional);
+    showOptions(true);
+    box.dataset.from = 'footer';
+    box.hidden = false;
+    box.focus();
+  });
+
+  box.hidden = readChoice() !== undefined;
+  setOptional();
+</script>
+
+<style>
+  section {
+    position: fixed;
+    bottom: clamp(12px, 2.5vw, 28px);
+    left: clamp(12px, 2.5vw, 28px);
+    z-index: 6;
+    width: min(480px, 100% - 24px);
+    max-height: calc(100dvh - var(--header) - 24px);
+    padding: clamp(18px, 2.5vw, 28px);
+    overflow-y: auto;
+    border-radius: var(--round);
+    background: var(--bg);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    letter-spacing: 0;
+  }
+
+  p {
+    margin-top: 6px;
+    color: var(--muted);
+  }
+
+  fieldset {
+    margin: 14px 0 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  label {
+    display: flex;
+    gap: 12px;
+    padding-block: 10px;
+    border-top: 1px solid var(--line);
+  }
+
+  label input {
+    flex: none;
+    margin-top: 2px;
+  }
+
+  label b {
+    display: block;
+  }
+
+  .buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .buttons .quiet {
+    grid-column: 1 / -1;
+  }
+</style>
