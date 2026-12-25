@@ -1,5 +1,15 @@
 # Changelog
 
+## Merge pull request #34 from Viaanz/feature/plan-label
+
+2026-12-25 18:37 · Vianz · [`d938c26`](https://github.com/Viaanz/QA-Core/commit/d938c26cc1920140c65963592c2a0a290f8468d1)
+
+Remove the frame around the Team plan
+
+**Files:**
+
+- modified: `src/components/sections/Pricing.astro`
+
 ## Merge pull request #33 from Viaanz/feature/scroll-button
 
 2026-12-25 18:33 · Vianz · [`63bd560`](https://github.com/Viaanz/QA-Core/commit/63bd560a032a59b23db740ccaa94254adf3e553d)
