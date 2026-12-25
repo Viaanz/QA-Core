@@ -1,5 +1,30 @@
 # Changelog
 
+## Merge pull request #36 from Viaanz/feature/hidden-arrows
+
+2026-12-25 18:49 · Vianz · [`e5768e4`](https://github.com/Viaanz/QA-Core/commit/e5768e42e91976633159ce7d79ac80d1e144edee)
+
+Stop the home page from sliding sideways on small laptops
+
+**Files:**
+
+- modified: `src/components/sections/Pricing.astro`
+
+## Merge pull request #37 from Viaanz/feature/cookie-consent
+
+2026-12-25 18:48 · Vianz · [`0faf711`](https://github.com/Viaanz/QA-Core/commit/0faf7115422f0249aaa030805b8d7a1b32927746)
+
+Ask for consent to optional cookies
+
+**Files:**
+
+- modified: `README.md`
+- added: `src/components/layout/Cookies.astro`
+- modified: `src/components/layout/Footer.astro`
+- modified: `src/layouts/Layout.astro`
+- added: `src/lib/cookies.ts`
+- modified: `src/locales/en.ts`
+
 ## Merge pull request #35 from Viaanz/feature/navy-plan-buttons
 
 2026-12-25 18:39 · Vianz · [`712b512`](https://github.com/Viaanz/QA-Core/commit/712b512426fedbf90abdec5a6299419e6f2ed00a)
