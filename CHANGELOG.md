@@ -1,5 +1,15 @@
 # Changelog
 
+## Merge pull request #40 from Viaanz/feature/language-list
+
+2026-12-25 19:02 · Vianz · [`f41642e`](https://github.com/Viaanz/QA-Core/commit/f41642eb117a35d92600ed0f82d76759088cd0f0)
+
+Tidy up the language list in the menu
+
+**Files:**
+
+- modified: `src/components/layout/Header.astro`
+
 ## Merge pull request #39 from Viaanz/feature/topic-list
 
 2026-12-25 19:01 · Vianz · [`59def54`](https://github.com/Viaanz/QA-Core/commit/59def54dc609d0b03ebb319fe4ad05af997c2edd)
