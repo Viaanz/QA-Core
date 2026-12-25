@@ -31,6 +31,16 @@ import { t } from '../../locales';
 </a>
 <Testimonials />
 
+<script>
+  import { $ } from '../../lib/ui';
+
+  // At the top of a page the button has nothing to do and could cover a form field.
+  const up = $('.up');
+  const update = () => up.classList.toggle('away', scrollY < innerHeight / 2);
+  addEventListener('scroll', update, { passive: true });
+  update();
+</script>
+
 <style>
   /* Distance of the round button from the corner of the window. */
   footer,
@@ -115,6 +125,10 @@ import { t } from '../../locales';
       width: 48px;
       height: 48px;
     }
+  }
+
+  .away {
+    visibility: hidden;
   }
 
   .up:hover {
