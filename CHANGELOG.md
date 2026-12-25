@@ -1,5 +1,31 @@
 # Changelog
 
+## Merge pull request #16 from Viaanz/feature/remove-server-list
+
+2026-12-25 13:42 · Vianz · [`d1baab4`](https://github.com/Viaanz/QA-Core/commit/d1baab437f92b750aedc24c1e290c0fabc1e3eb6)
+
+Remove the server list from the home page
+
+**Files:**
+
+- modified: `src/components/sections/Services.astro`
+- modified: `src/data/site.ts`
+- modified: `src/locales/en.ts`
+
+## Merge pull request #15 from Viaanz/feature/clear-blue
+
+2026-12-25 13:42 · Vianz · [`c9edea3`](https://github.com/Viaanz/QA-Core/commit/c9edea30e97754ca8d886c62f528a9f9d6d65df0)
+
+Color the whole site clear blue
+
+**Files:**
+
+- modified: `public/favicon.svg`
+- modified: `src/components/layout/Footer.astro`
+- modified: `src/components/topics/ServicePicture.astro`
+- modified: `src/styles/forms.css`
+- modified: `src/styles/global.css`
+
 ## Merge pull request #14 from Viaanz/feature/remove-dark-mode
 
 2026-12-25 13:35 · Vianz · [`19176e7`](https://github.com/Viaanz/QA-Core/commit/19176e71c15bb0d3db989155dd8bc5e5c6fb6059)
