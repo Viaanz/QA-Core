@@ -78,8 +78,6 @@ export default {
   hero: {
     title: 'Cloud servers without the guesswork',
     text: 'Pick a plan, name your server and start it. One panel shows what is running, how much it uses and what it costs.',
-    pause: 'Pause animation',
-    play: 'Play animation',
   },
 
   services: {

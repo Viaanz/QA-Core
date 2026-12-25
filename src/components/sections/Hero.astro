@@ -1,21 +1,29 @@
 ---
-import Blocks from './Blocks.astro';
 import { t } from '../../locales';
+
+// Every letter gets its turn. The words stay whole, so lines break as in plain text.
+let turn = 0;
+const words = t.hero.title.split(' ').map((word) => [...word].map((letter) => ({ letter, turn: turn++ })));
+const count = turn;
 ---
 
-<section>
+<section style={`--letters: ${count}`}>
   <div class="wrap">
-    <h1>{t.hero.title}</h1>
+    <h1 aria-label={t.hero.title} data-testid="hero-title">
+      <span aria-hidden="true">
+        {words.map((word, i) => <>{i > 0 && ' '}{word.map(({ letter, turn }) => <span class:list={['letter', { last: turn === count - 1 }]} style={`--turn: ${turn}`}>{letter}</span>)}</>)}
+      </span>
+    </h1>
     <p>{t.hero.text}</p>
   </div>
-  <Blocks />
 </section>
 
 <style>
   section {
+    --start: 0.3s;
+    --pace: 0.046s;
     padding-top: calc(var(--header) + clamp(48px, 6vw, 88px));
     text-align: center;
-    overflow: clip;
   }
 
   h1 {
@@ -29,5 +37,70 @@ import { t } from '../../locales';
     margin: 24px auto 0;
     font-size: 1.1875rem;
     text-wrap: balance;
+  }
+
+  .letter {
+    position: relative;
+  }
+
+  /* The title is typed once when the page opens. Its place is kept from the start, so nothing below moves. */
+  @media (prefers-reduced-motion: no-preference) {
+    .letter {
+      animation: type 1ms calc(var(--start) + var(--turn) * var(--pace)) backwards;
+    }
+
+    /* The cursor stands behind the newest letter. */
+    .letter::after {
+      content: '';
+      position: absolute;
+      top: 0.18em;
+      left: calc(100% + 0.03em);
+      width: 0.07em;
+      height: 0.9em;
+      border-radius: 0.03em;
+      background: var(--action);
+      opacity: 0;
+      animation: cursor var(--pace) calc(var(--start) + var(--turn) * var(--pace));
+    }
+
+    .last::after {
+      animation: blink 0.5s calc(var(--start) + var(--turn) * var(--pace)) 3;
+    }
+
+    p {
+      animation: rise 0.6s calc(var(--start) + var(--letters) * var(--pace)) backwards;
+    }
+  }
+
+  @keyframes type {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes cursor {
+    from,
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes blink {
+    0%,
+    60% {
+      opacity: 1;
+    }
+
+    61%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
   }
 </style>
