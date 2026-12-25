@@ -1,69 +1,33 @@
 ---
-import City from './City.astro';
-import { link } from '../../lib/link';
+import Blocks from './Blocks.astro';
 import { t } from '../../locales';
 ---
 
 <section>
-  <City />
   <div class="wrap">
     <h1>{t.hero.title}</h1>
     <p>{t.hero.text}</p>
-    <div class="actions">
-      <a class="button primary" href={link('/signup/')} data-testid="hero-signup">{t.hero.signUp}</a>
-      <a class="button outline" href={link('/login/')} data-testid="hero-login">{t.hero.signIn}</a>
-    </div>
   </div>
+  <Blocks />
 </section>
 
 <style>
   section {
-    position: relative;
-    display: grid;
-    align-items: center;
-    min-height: max(690px, 50vw);
-    /* The low houses of the city are 13vw tall. */
-    padding-block: calc(var(--header) + 32px) 14vw;
-    background: linear-gradient(var(--sky), var(--sky-low));
+    padding-top: calc(var(--header) + clamp(48px, 6vw, 88px));
+    text-align: center;
     overflow: clip;
   }
 
-  .wrap {
-    position: relative;
-  }
-
   h1 {
-    max-width: 8em;
+    max-width: 13em;
+    margin-inline: auto;
     font-size: clamp(2.6rem, 5.4vw, 4.75rem);
   }
 
   p {
-    max-width: 25em;
-    margin-block: 24px 32px;
+    max-width: 27em;
+    margin: 24px auto 0;
     font-size: 1.1875rem;
-    text-wrap: pretty;
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .actions .outline {
-    background: var(--sheet);
-  }
-
-  @media (max-width: 1080px) {
-    section {
-      min-height: 0;
-      padding-bottom: 58vw;
-    }
-  }
-
-  @media (max-width: 620px) {
-    section {
-      padding-bottom: 86vw;
-    }
+    text-wrap: balance;
   }
 </style>

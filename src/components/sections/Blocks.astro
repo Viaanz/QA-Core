@@ -1,0 +1,227 @@
+---
+import { t } from '../../locales';
+---
+
+<div class="blocks" data-testid="hero-picture">
+  <canvas aria-hidden="true"></canvas>
+  <button type="button" data-testid="hero-pause" data-pause={t.hero.pause} data-play={t.hero.play} aria-label={t.hero.pause} hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path class="pause" d="M8 5v14M16 5v14"></path>
+      <path class="play" d="M8 5.5v13L18.5 12z"></path>
+    </svg>
+  </button>
+</div>
+
+<script>
+  type Block = { x: number; y: number; column: number; row: number; phase: number; height: number; accent: boolean };
+  type Faces = [top: string, left: string, right: string];
+
+  // The higher a block stands, the darker it is.
+  const shades: { above: number; faces: Faces }[] = [
+    { above: 1.75, faces: ['#2f74e2', '#07398c', '#0b57d0'] },
+    { above: 1.05, faces: ['#79adf7', '#0b57d0', '#3b7de8'] },
+    { above: 0.55, faces: ['#a9cbfa', '#2f74e2', '#6aa2f2'] },
+    { above: -1, faces: ['#d3e4fc', '#5f97ea', '#93bcf6'] },
+  ];
+  const accent: Faces = ['#ffd772', '#e9a90f', '#ffc53d'];
+
+  const canvas = document.querySelector<HTMLCanvasElement>('.blocks canvas')!;
+  const button = document.querySelector<HTMLButtonElement>('.blocks button')!;
+  const pen = canvas.getContext('2d')!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  let width = 0;
+  let height = 0;
+  /** Half the width of a block. All other sizes follow from it. */
+  let size = 0;
+  let blocks: Block[] = [];
+  let pointer: { x: number; y: number } | null = null;
+  let time = 0;
+  let last = 0;
+  let frame = 0;
+  let visible = false;
+  let paused = false;
+
+  const clamp = (value: number) => Math.max(0, Math.min(1, value));
+
+  function build() {
+    const box = canvas.getBoundingClientRect();
+    const density = Math.min(devicePixelRatio || 1, 2);
+    width = box.width;
+    height = box.height;
+    canvas.width = Math.round(width * density);
+    canvas.height = Math.round(height * density);
+    pen.setTransform(density, 0, 0, density, 0, 0);
+
+    size = Math.max(24, Math.min(60, width / 29));
+    blocks = [];
+    // The highest block rises by 3.2 sizes at most, and the first row keeps that much room.
+    const first = size * 2.8;
+    const across = Math.ceil(width / size / 2) + 1;
+    const rows = Math.ceil((height - first + size * 3.2) / (size / 2));
+    for (let line = 0; line <= rows; line++) {
+      for (let step = -across; step <= across; step++) {
+        const shift = step * 2 + (line % 2);
+        const column = (line + shift) / 2;
+        const row = (line - shift) / 2;
+        const noise = Math.sin(column * 127.1 + row * 311.7) * 43758.5453;
+        blocks.push({
+          x: width / 2 + shift * size,
+          y: first + (line * size) / 2,
+          column,
+          row,
+          phase: noise - Math.floor(noise),
+          height: 0,
+          accent: (((column * 7 + row * 13) % 29) + 29) % 29 === 0,
+        });
+      }
+    }
+  }
+
+  function face(color: string, ...points: number[]) {
+    pen.fillStyle = color;
+    pen.beginPath();
+    pen.moveTo(points[0], points[1]);
+    for (let i = 2; i < points.length; i += 2) pen.lineTo(points[i], points[i + 1]);
+    pen.fill();
+  }
+
+  /** How high a block should stand now, in sizes. */
+  function goal(block: Block) {
+    const swell = 0.5 + 0.5 * Math.sin(time * 0.9 + block.column * 0.42 - block.row * 0.23) * Math.cos(time * 0.5 + block.row * 0.34);
+    const own = 0.5 + 0.5 * Math.sin(time * (0.5 + block.phase * 0.7) + block.phase * 40);
+    const distance = pointer ? Math.hypot(block.x - pointer.x, (block.y - pointer.y - size / 2) * 1.6) : Infinity;
+    const lift = Math.max(0, 1 - distance / (size * 4.2));
+    return 0.75 * swell + 0.85 * own + 1.6 * lift * lift;
+  }
+
+  /** Draws the field from back to front. `follow` is how far the blocks move to their new height, from 0 to 1. */
+  function draw(follow: number) {
+    pen.clearRect(0, 0, width, height);
+    for (const block of blocks) {
+      // The field appears from the middle to the sides.
+      const shown = calm.matches ? 1 : clamp((time - (Math.abs(block.x - width / 2) / width) * 1.1) / 0.9);
+      block.height += (goal(block) * shown - block.height) * follow;
+      if (shown === 0) continue;
+      const [top, left, right] = block.accent ? accent : shades.find(({ above }) => block.height > above)!.faces;
+      const { x } = block;
+      const y = block.y - block.height * size;
+      const floor = block.y + size * 2.2;
+      const half = size / 2;
+      pen.globalAlpha = shown;
+      face(left, x - size, y, x, y + half, x, floor + half, x - size, floor);
+      face(right, x + size, y, x, y + half, x, floor + half, x + size, floor);
+      face(top, x, y - half, x + size, y, x, y + half, x - size, y);
+    }
+    pen.globalAlpha = 1;
+  }
+
+  function tick(now: number) {
+    // A tab that was in the background goes on from where it stopped.
+    const passed = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    time += passed;
+    draw(1 - Math.exp(-passed * 9));
+    frame = requestAnimationFrame(tick);
+  }
+
+  /** Runs the animation only while someone can see it and wants it. */
+  function update() {
+    const run = visible && !paused && !calm.matches;
+    button.hidden = calm.matches;
+    if (run && !frame) {
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    } else if (!run && frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+    if (calm.matches) draw(1);
+  }
+
+  const point = (event: PointerEvent) => {
+    const box = canvas.getBoundingClientRect();
+    pointer = { x: event.clientX - box.left, y: event.clientY - box.top };
+  };
+  canvas.addEventListener('pointermove', point);
+  canvas.addEventListener('pointerdown', point);
+  canvas.addEventListener('pointerleave', () => (pointer = null));
+  canvas.addEventListener('pointercancel', () => (pointer = null));
+
+  button.addEventListener('click', () => {
+    paused = !paused;
+    button.classList.toggle('paused', paused);
+    button.setAttribute('aria-label', (paused ? button.dataset.play : button.dataset.pause)!);
+    update();
+  });
+
+  new ResizeObserver(() => {
+    const box = canvas.getBoundingClientRect();
+    if (box.width === width && box.height === height) return;
+    build();
+    draw(1);
+  }).observe(canvas);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(canvas);
+  calm.addEventListener('change', update);
+</script>
+
+<style>
+  .blocks {
+    position: relative;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: clamp(320px, 34vw, 640px);
+  }
+
+  button {
+    position: absolute;
+    bottom: 20px;
+    left: max(24px, (100% - 1240px) / 2);
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--action);
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--action);
+    cursor: pointer;
+  }
+
+  button[hidden] {
+    display: none;
+  }
+
+  button:hover {
+    background: var(--action);
+    color: var(--bg);
+  }
+
+  svg {
+    width: 24px;
+  }
+
+  path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .play,
+  .paused .pause {
+    display: none;
+  }
+
+  .paused .play {
+    display: block;
+    fill: currentColor;
+  }
+</style>
