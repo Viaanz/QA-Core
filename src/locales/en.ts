@@ -401,6 +401,8 @@ export default {
   signUp: {
     title: 'Create an account',
     text: 'This is a test site. The account stays in this browser, so do not use a password from another site.',
+    summary: 'Your order',
+    change: 'You can change the plan at any time in settings.',
     price: { monthly: (price: string) => `${price} per month`, yearly: (price: string) => `${price} per year` },
     terms: 'I understand this is a test service',
     submit: 'Create account',
