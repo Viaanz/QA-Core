@@ -27,11 +27,14 @@ import { t } from '../../locales';
 </section>
 
 <script>
+  import { setUpChoice } from '../../lib/choice';
   import { check, isEmail, values } from '../../lib/ui';
   import { t } from '../../locales';
 
   const form = document.querySelector<HTMLFormElement>('#contact form')!;
   const result = form.querySelector('.result')!;
+
+  setUpChoice(form.querySelector('select')!);
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -96,7 +99,7 @@ import { t } from '../../locales';
     color: var(--muted);
   }
 
-  form :global(:is(input, select, textarea)) {
+  form :global(:is(input, select, textarea, .choice > button)) {
     border: 0;
     border-bottom: 2px solid var(--field);
     border-radius: 0;
@@ -104,14 +107,18 @@ import { t } from '../../locales';
     font-size: 1.25rem;
   }
 
-  form :global(:is(input, select, textarea):focus) {
+  form :global(:is(input, select, textarea, .choice > button):focus) {
     border-color: var(--action);
     outline: none;
     box-shadow: 0 2px 0 var(--action);
   }
 
-  form :global(select) {
+  form :global(:is(select, .choice > button)) {
     background-position: right 4px center;
+  }
+
+  form :global(.choice > button) {
+    padding-inline: 0 36px;
   }
 
   form :global(textarea) {
