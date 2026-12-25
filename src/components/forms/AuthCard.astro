@@ -1,7 +1,5 @@
 ---
 import Cloud from '../sections/Cloud.astro';
-import Stars from '../sections/Stars.astro';
-import Sun from '../sections/Sun.astro';
 
 // Centered form page for sign-in and sign-up.
 interface Props {
@@ -13,9 +11,8 @@ const { title, text } = Astro.props;
 ---
 
 <section>
-  <Stars />
   <svg class="sky" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <Sun x={1040} y={180} size={200} />
+    <circle cx="1140" cy="280" r="100" fill="var(--sun)"></circle>
     <Cloud x={1200} y={520} scale={0.72} fill="var(--far)" rim="var(--far-slot)" />
     <Cloud x={210} y={540} scale={0.65} fill="var(--far)" rim="var(--far-slot)" />
     <Cloud x={40} y={690} scale={1.1} fill="var(--near)" rim="var(--far-slot)" />
