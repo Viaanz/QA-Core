@@ -164,6 +164,13 @@ import { t } from '../../locales';
     cursor: default;
   }
 
+  /* Three plans always fit here. Hidden arrows would still make the page wider than the window. */
+  @media (min-width: 1081px) {
+    .row > button {
+      display: none;
+    }
+  }
+
   /* All the plans fit, so there is nothing to move. */
   .row:not(:has(> button:enabled)) > button {
     visibility: hidden;
