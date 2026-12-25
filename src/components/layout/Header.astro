@@ -8,7 +8,7 @@ import { languages, t } from '../../locales';
 const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 'true' : undefined;
 ---
 
-<header class="sheet">
+<header>
   <div class="wrap bar">
     <Logo />
     <button type="button" class="toggle" aria-expanded="false" aria-controls="site-nav" data-testid="nav-toggle">{t.header.menu}</button>
@@ -135,14 +135,27 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
 
 <style>
   header {
-    --edge: clamp(20px, 4vw, 64px);
+    --edge: clamp(14px, 2.4vw, 34px);
     position: fixed;
-    top: 0;
-    right: 0;
-    left: 0;
+    top: 12px;
+    right: max(12px, (100% - 1400px) / 2);
+    left: max(12px, (100% - 1400px) / 2);
     z-index: 10;
-    border-width: 0 0 1px;
-    box-shadow: none;
+  }
+
+  /* The glass is a layer of its own. On the header itself it would take the glass away from the menu inside. */
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1px solid var(--sheet-edge);
+    border-radius: 18px;
+    /* Dense enough to read the links over the dark footer. */
+    background: color-mix(in srgb, var(--sheet) 40%, #ffffffe0);
+    box-shadow: var(--sheet-shadow);
+    -webkit-backdrop-filter: var(--glass);
+    backdrop-filter: var(--glass);
   }
 
   /* The logo and the account buttons go to the edges. */
@@ -269,16 +282,16 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     transform: rotate(180deg);
   }
 
-  /* One block across the whole header. */
+  /* One block across the whole header. It is denser than other sheets, because it covers text. */
   .menu {
     display: none;
     position: absolute;
-    top: 100%;
+    top: calc(100% + 8px);
     left: 0;
     width: 100%;
     padding: 28px var(--edge) 36px;
-    border-width: 0 0 1px;
-    border-radius: 0 0 var(--round) var(--round);
+    border-radius: 18px;
+    background: var(--sheet-hover);
   }
 
   [aria-expanded='true'] + .menu {
@@ -350,10 +363,15 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
       display: block;
     }
 
+    /* The open phone menu covers the page. */
+    header:has(.toggle[aria-expanded='true'])::before {
+      background: color-mix(in srgb, var(--bg) 93%, transparent);
+    }
+
     nav {
       display: none;
       flex-basis: 100%;
-      max-height: calc(100dvh - 100px);
+      max-height: calc(100dvh - 112px);
       padding-block: 8px;
       overflow-y: auto;
     }
@@ -399,6 +417,8 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
       border: 0;
       background: none;
       box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
     }
 
     .entries {
@@ -431,6 +451,9 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     /* The whole menu is open, so the header takes its own space. */
     header {
       position: relative;
+      right: 0;
+      left: 0;
+      margin-inline: 12px;
     }
 
     .pane {

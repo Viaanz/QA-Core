@@ -53,6 +53,9 @@ import { t } from '../../locales';
     --focus: #ffffff;
     --error: #ffc9c2;
     padding-block: clamp(40px, 5vw, 72px) var(--corner);
+    /* Stays at the bottom of the window on a short page. */
+    position: sticky;
+    top: 100vh;
     border-top: 1px solid var(--line);
     background: var(--bg);
     color: var(--ink);
@@ -102,6 +105,7 @@ import { t } from '../../locales';
     width: 60px;
     height: 60px;
     border-radius: 50%;
+    background: var(--sheet-hover);
     color: var(--action);
   }
 

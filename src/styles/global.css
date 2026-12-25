@@ -1,34 +1,35 @@
 @import './forms.css';
 
 :root {
-  /* A clear day: white pages, blue pictures with a yellow sun and one blue for everything that can be pressed. */
+  /* Light glass: milky sheets on a calm pale page, and one blue for everything that can be pressed. */
   color-scheme: light;
   --bg: #ffffff;
+  --page: #f7faff;
   --ink: #101828;
-  --muted: #475467;
-  --hint: #667085;
-  --line: #10182824;
-  --field: #7c8798;
+  --muted: #3a4759;
+  --hint: #525f73;
+  --line: #10182830;
+  --field: #6a7789;
   --link: #083f99;
   --action: #0b57d0;
   --action-hover: #083f99;
   --on-action: #ffffff;
-  --inset: #edf2fa;
+  --inset: #e9f1fd;
   --focus: #101828;
   --error: #b3261e;
   --error-hover: #8a1a14;
   --on-error: #ffffff;
   --ok: #1a7f4b;
   --shade: #101828a6;
-  /* A sheet holds a group of things: a card, a table, a menu. */
-  --sheet: #ffffff;
-  --sheet-hover: #f3f7fe;
-  --sheet-edge: #1018282e;
-  --input: #ffffff;
+  /* A sheet of glass holds a group of things: a card, a table, a menu. */
+  --sheet: #ffffffc7;
+  --sheet-hover: #ffffff;
+  --sheet-edge: #0b3f9926;
+  --sheet-shadow: 0 12px 30px -18px #0a2f7366;
+  --glass: blur(18px) saturate(1.6);
+  --input: #ffffffb3;
   --footer: #0d1f3c;
-  /* Pictures: the sky, the towers and the clouds. */
-  --sky: #e8f1fd;
-  --sky-low: #bcd7fa;
+  /* Pictures: the lights, the racks and the clouds. */
   --sun: #ffc53d;
   --far: #8fb0dc;
   --far-slot: #779bcb;
@@ -38,7 +39,8 @@
   --cloud: #d6e5fa;
   --strong: #0d1f3c;
   --on-strong: #ffffff;
-  --header: 76px;
+  /* The bar and the gap above it. */
+  --header: 88px;
   --round: 12px;
   --round-small: 8px;
 }
@@ -49,23 +51,45 @@
 }
 
 html {
+  background: var(--page);
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header) + 16px);
   -webkit-text-size-adjust: 100%;
 }
 
 body {
+  min-height: 100vh;
   margin: 0;
-  background: var(--bg);
   color: var(--ink);
   font: 400 1.0625rem/1.6 'Figtree Variable', Arial, sans-serif;
   overflow-x: clip;
 }
 
+/* The page gets slightly bluer towards the bottom of the window. It stays in place while the content moves over it. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(var(--page), #eef4fe);
+}
+
 .sheet {
   border: 1px solid var(--sheet-edge);
   background: var(--sheet);
-  box-shadow: 0 1px 2px #1018281f;
+  box-shadow: var(--sheet-shadow);
+  -webkit-backdrop-filter: var(--glass);
+  backdrop-filter: var(--glass);
+}
+
+/* Solid sheets for people who asked for less transparency. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --sheet: #ffffff;
+    --sheet-hover: #f3f7fe;
+    --sheet-edge: #1018282e;
+    --glass: none;
+  }
 }
 
 h1,
