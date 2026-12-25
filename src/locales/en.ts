@@ -83,13 +83,10 @@ export default {
   },
 
   services: {
-    title: 'What you run on QA-Core',
     servers: 'Servers',
-    items: {
-      usage: { title: 'Usage', text: 'Processor load and traffic for every server, day by day, for the last week or month.' },
-      invoices: { title: 'Invoices', text: 'One invoice per billing period, with what it covers and whether it is paid.' },
-      team: { title: 'Team access', text: 'Invite people, choose what they can do and remove access when they leave.' },
-    },
+    usage: 'Usage',
+    invoices: 'Invoices',
+    team: 'Team access',
   },
 
   /** Pages behind the entries of the header menu. */

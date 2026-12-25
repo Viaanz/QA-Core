@@ -25,18 +25,18 @@ interface NavItem {
   menu?: { id: string; label: string; hint: string; icon: string; href: string }[];
 }
 
-const { servers, items } = t.services;
+const { servers, usage, invoices, team } = t.services;
 
 export const nav: NavItem[] = [
   {
     id: 'services',
     label: t.nav.services,
-    href: link('/#services'),
+    href: link('/services/servers/'),
     menu: [
       { id: 'servers', label: servers, hint: t.nav.hints.servers, icon: icons.servers, href: link('/services/servers/') },
-      { id: 'usage', label: items.usage.title, hint: t.nav.hints.usage, icon: icons.usage, href: link('/services/usage/') },
-      { id: 'invoices', label: items.invoices.title, hint: t.nav.hints.invoices, icon: icons.invoices, href: link('/services/invoices/') },
-      { id: 'team', label: items.team.title, hint: t.nav.hints.team, icon: icons.users, href: link('/services/team/') },
+      { id: 'usage', label: usage, hint: t.nav.hints.usage, icon: icons.usage, href: link('/services/usage/') },
+      { id: 'invoices', label: invoices, hint: t.nav.hints.invoices, icon: icons.invoices, href: link('/services/invoices/') },
+      { id: 'team', label: team, hint: t.nav.hints.team, icon: icons.users, href: link('/services/team/') },
     ],
   },
   {
