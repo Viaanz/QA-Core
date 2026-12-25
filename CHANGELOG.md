@@ -1,5 +1,18 @@
 # Changelog
 
+## Merge pull request #39 from Viaanz/feature/topic-list
+
+2026-12-25 19:01 · Vianz · [`59def54`](https://github.com/Viaanz/QA-Core/commit/59def54dc609d0b03ebb319fe4ad05af997c2edd)
+
+Give the topic list in the contact form its own look
+
+**Files:**
+
+- modified: `README.md`
+- modified: `src/components/sections/Contact.astro`
+- added: `src/lib/choice.ts`
+- modified: `src/styles/forms.css`
+
 ## Merge pull request #38 from Viaanz/feature/green-peach
 
 2026-12-25 18:52 · Vianz · [`6bf02c3`](https://github.com/Viaanz/QA-Core/commit/6bf02c399dec0fd8c7040c25e584b10a5436920e)
