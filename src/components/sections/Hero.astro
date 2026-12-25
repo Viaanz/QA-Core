@@ -1,11 +1,25 @@
 ---
-import City from './City.astro';
 import { link } from '../../lib/link';
 import { t } from '../../locales';
+
+// Usage that grows from left to right, in the units of the picture: 1440 wide and 300 tall.
+const WIDTH = 1440;
+const HEIGHT = 300;
+const values = [90, 104, 96, 122, 114, 150, 138, 172, 160, 204, 182, 226, 208, 252];
+
+const points = values.map((value, i) => ({ x: Math.round((i * WIDTH) / (values.length - 1)), y: HEIGHT - value }));
+// Every curve leaves and enters a point level, so the line has no corners.
+const line = points
+  .map(({ x, y }, i) => {
+    if (i === 0) return `M${x} ${y}`;
+    const before = points[i - 1];
+    const middle = (before.x + x) / 2;
+    return `C${middle} ${before.y} ${middle} ${y} ${x} ${y}`;
+  })
+  .join('');
 ---
 
 <section>
-  <City />
   <div class="wrap">
     <h1>{t.hero.title}</h1>
     <p>{t.hero.text}</p>
@@ -14,32 +28,28 @@ import { t } from '../../locales';
       <a class="button outline" href={link('/login/')} data-testid="hero-login">{t.hero.signIn}</a>
     </div>
   </div>
+  <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
+    <path class="area" d={`${line}V${HEIGHT}H0Z`}></path>
+    <path class="line" d={line}></path>
+  </svg>
 </section>
 
 <style>
   section {
-    position: relative;
-    display: grid;
-    align-items: center;
-    min-height: max(690px, 50vw);
-    /* The low houses of the city are 13vw tall. */
-    padding-block: calc(var(--header) + 32px) 14vw;
-    background: linear-gradient(var(--sky), var(--sky-low));
+    padding-top: calc(var(--header) + clamp(48px, 7vw, 96px));
+    text-align: center;
     overflow: clip;
   }
 
-  .wrap {
-    position: relative;
-  }
-
   h1 {
-    max-width: 8em;
+    max-width: 13em;
+    margin-inline: auto;
     font-size: clamp(2.6rem, 5.4vw, 4.75rem);
   }
 
   p {
-    max-width: 25em;
-    margin-block: 24px 32px;
+    max-width: 27em;
+    margin: 24px auto 32px;
     font-size: 1.1875rem;
     text-wrap: pretty;
   }
@@ -47,23 +57,25 @@ import { t } from '../../locales';
   .actions {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 12px;
   }
 
-  .actions .outline {
-    background: var(--sheet);
+  svg {
+    display: block;
+    width: 100%;
+    height: clamp(190px, 23vw, 420px);
+    margin-top: 12px;
   }
 
-  @media (max-width: 1080px) {
-    section {
-      min-height: 0;
-      padding-bottom: 58vw;
-    }
+  .area {
+    fill: var(--action);
   }
 
-  @media (max-width: 620px) {
-    section {
-      padding-bottom: 86vw;
-    }
+  .line {
+    fill: none;
+    stroke: var(--action-hover);
+    stroke-width: 5;
+    vector-effect: non-scaling-stroke;
   }
 </style>
