@@ -1,5 +1,60 @@
 # Changelog
 
+## Merge pull request #29 from Viaanz/feature/typography
+
+2026-12-25 18:32 · Vianz · [`4c6222e`](https://github.com/Viaanz/QA-Core/commit/4c6222e7f33006755d0decddc98f6fb1da9f2667)
+
+Use one clearer typeface and closer sections
+
+**Files:**
+
+- modified: `package-lock.json`
+- modified: `package.json`
+- modified: `src/components/layout/Header.astro`
+- modified: `src/components/layout/MenuBlock.astro`
+- modified: `src/components/sections/Hero.astro`
+- modified: `src/components/sections/Pricing.astro`
+- modified: `src/components/sections/QuestionCards.astro`
+- modified: `src/layouts/Base.astro`
+- modified: `src/pages/panel/usage.astro`
+- modified: `src/styles/global.css`
+
+## Merge pull request #28 from Viaanz/feature/color-roles
+
+2026-12-25 18:32 · Vianz · [`151b2ab`](https://github.com/Viaanz/QA-Core/commit/151b2abe02fced686ca92b28b245fcff5dc9c4dc)
+
+Keep coral for the way to a plan
+
+**Files:**
+
+- modified: `src/components/layout/Header.astro`
+- modified: `src/components/sections/Workflow.astro`
+- modified: `src/components/topics/ServicePicture.astro`
+- modified: `src/styles/global.css`
+
+## Merge pull request #27 from Viaanz/feature/pricing-choice
+
+2026-12-25 18:32 · Vianz · [`948347b`](https://github.com/Viaanz/QA-Core/commit/948347b83ab6e1188ccbb82df5c890afc557c2ac)
+
+Show the prices sooner and make the choice easier
+
+**Files:**
+
+- modified: `src/components/sections/Pricing.astro`
+- modified: `src/locales/en.ts`
+- modified: `src/pages/index.astro`
+
+## Merge pull request #26 from Viaanz/feature/hero-offer
+
+2026-12-25 18:31 · Vianz · [`22f61b5`](https://github.com/Viaanz/QA-Core/commit/22f61b521a0f34ddfae6c8bcadae5206ee4a6c77)
+
+Say what is sold and how to buy it at the top of the page
+
+**Files:**
+
+- modified: `src/components/sections/Hero.astro`
+- modified: `src/locales/en.ts`
+
 ## Merge pull request #25 from Viaanz/feature/new-header
 
 2026-12-25 18:17 · Vianz · [`858bed7`](https://github.com/Viaanz/QA-Core/commit/858bed7cbc0e476e869cb8ba06b3e043c9565a44)
