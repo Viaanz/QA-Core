@@ -1,5 +1,17 @@
 # Changelog
 
+## Merge pull request #31 from Viaanz/feature/buying-questions
+
+2026-12-25 18:33 · Vianz · [`042b1c2`](https://github.com/Viaanz/QA-Core/commit/042b1c2f3cb12f5025b479ee3601e477ea1e13fe)
+
+Answer the questions that come before a purchase
+
+**Files:**
+
+- modified: `src/components/sections/Faq.astro`
+- modified: `src/components/sections/QuestionCards.astro`
+- modified: `src/locales/en.ts`
+
 ## Merge pull request #30 from Viaanz/feature/order-summary
 
 2026-12-25 18:32 · Vianz · [`d4ece43`](https://github.com/Viaanz/QA-Core/commit/d4ece437ddccefa0341da602b7cdb64d6729aa11)
