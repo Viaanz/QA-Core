@@ -1,41 +1,33 @@
 ---
 import Logo from './Logo.astro';
+import MenuBlock from './MenuBlock.astro';
 import { icons, nav } from '../../data/site';
 import { link } from '../../lib/link';
 import { languages, t } from '../../locales';
 
 /** Pages under /services/ and /pricing/ belong to the category with the same name. */
 const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 'true' : undefined;
+
+/** The home page starts with a colored area, and the bar lies on it without a background of its own. */
+const home = Astro.url.pathname.replace(/\/$/, '') === link('/').replace(/\/$/, '');
 ---
 
-<header>
+<header class:list={{ home }}>
   <div class="wrap bar">
     <Logo />
-    <button type="button" class="toggle" aria-expanded="false" aria-controls="site-nav" data-testid="nav-toggle">{t.header.menu}</button>
+    <button type="button" class="toggle" aria-expanded="false" aria-controls="site-nav" data-testid="nav-toggle"><i aria-hidden="true"></i>{t.header.menu}</button>
     <nav id="site-nav" aria-label={t.header.label}>
       <ul class="items">
-        {nav.map((item) => item.menu ? (
+        {nav.map((item) => (
           <li class="group">
-            <button type="button" class="item" data-section={item.id} aria-current={inside(item.id)} aria-expanded="false" aria-controls={`menu-${item.id}`} data-testid={`nav-${item.id}`}>
+            <button type="button" class="item" data-sections={item.sections.join(' ')} aria-current={inside(item.id)} aria-expanded="false" aria-controls={`menu-${item.id}`} data-testid={`nav-${item.id}`}>
               {item.label}
               <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"></path></svg>
             </button>
-            <div class="menu sheet" id={`menu-${item.id}`} data-testid={`menu-${item.id}`}>
-              <ul class="entries" style={`--columns: ${item.menu.length}`}>
-                {item.menu.map((entry) => (
-                  <li>
-                    <a href={entry.href} data-testid={`menu-${item.id}-${entry.id}`}>
-                      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d={entry.icon}></path></svg>
-                      <b>{entry.label}</b>
-                      <span>{entry.hint}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+            <div class="menu" id={`menu-${item.id}`} data-testid={`menu-${item.id}`}>
+              <MenuBlock id={item.id} entries={item.menu} />
             </div>
           </li>
-        ) : (
-          <li><a class="item" data-section={item.id} href={item.href} data-testid={`nav-${item.id}`}>{item.label}</a></li>
         ))}
         <li class="language">
           <select aria-label={t.header.language} data-testid="header-language">
@@ -77,11 +69,23 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
   });
 
   for (const button of groups) {
+    /** With one menu open, pointing at another name is enough to switch. The click that may follow must not close it. */
+    let switched = false;
+    button.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse' || isOpen(toggle) || isOpen(button) || !groups.some(isOpen)) return;
+      closeGroups(button);
+      setOpen(button, true);
+      switched = true;
+    });
+    button.addEventListener('pointerleave', () => (switched = false));
     button.addEventListener('click', () => {
       closeGroups(button);
-      setOpen(button, !isOpen(button));
+      setOpen(button, switched || !isOpen(button));
+      switched = false;
     });
     button.parentElement!.addEventListener('focusout', (event) => {
+      // In the phone menu the items below would move away from under the finger before the click.
+      if (isOpen(toggle)) return;
       const next = event.relatedTarget as Node | null;
       if (next && !button.parentElement!.contains(next)) setOpen(button, false);
     });
@@ -105,12 +109,14 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     open.focus();
   });
 
-  const sections = [...header.querySelectorAll<HTMLElement>('[data-section]')].flatMap((item) => {
-    const section = document.getElementById(item.dataset.section!);
-    return section ? [{ item, section }] : [];
-  });
+  const sections = [...header.querySelectorAll<HTMLElement>('[data-sections]')].flatMap((item) =>
+    item.dataset.sections!.split(' ').flatMap((id) => {
+      const section = document.getElementById(id);
+      return section ? [{ item, section }] : [];
+    }),
+  );
 
-  /** A line marks the section in view, and the bar gets slimmer down the page. */
+  /** A line marks the item whose section is in view, and the bar gets slimmer down the page. */
   function follow() {
     header.classList.toggle('slim', window.scrollY > 80);
     const current = sections.findLast(({ section }) => section.getBoundingClientRect().top < window.innerHeight * 0.45);
@@ -136,25 +142,17 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
 
 <style>
   header {
+    --brand: var(--action);
+    --tall: 76px;
+    --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23101828' stroke-width='2'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");
     --edge: max(clamp(16px, 2.8vw, 40px), (100% - 1400px) / 2);
     position: fixed;
     top: 0;
     right: 0;
     left: 0;
     z-index: 10;
-  }
-
-  /* The glass is a layer of its own. On the header itself it would take the glass away from the menu inside. */
-  header::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
     border-bottom: 1px solid var(--line);
-    /* Dense enough to stay white over the dark footer and the colored top of the home page. */
-    background: #fffffff7;
-    -webkit-backdrop-filter: var(--glass);
-    backdrop-filter: var(--glass);
+    background: var(--bg);
   }
 
   /* The logo and the account buttons go to the edges. */
@@ -164,24 +162,51 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    min-height: 76px;
-    padding-block: 10px;
-  }
-
-  /* Down the page the bar is slimmer. */
-  .slim .bar {
-    min-height: 60px;
+    min-height: var(--tall);
     padding-block: 5px;
   }
 
+  /* At the top of the home page the bar has the color of the page below it, with white text. */
+  @media (scripting: enabled) {
+    .home:not(.slim, :has([aria-expanded='true'])) {
+      border-color: #ffffff3d;
+      background: transparent;
+    }
+
+    .home:not(.slim, :has([aria-expanded='true'])) .bar {
+      --ink: #ffffff;
+      --muted: #dfe0fa;
+      --line: #ffffff4d;
+      --field: #ffffffb3;
+      --action: #ffffff;
+      --action-hover: #e4e5fb;
+      --on-action: var(--brand);
+      --inset: #ffffff24;
+      --focus: #ffffff;
+      --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23ffffff' stroke-width='2'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");
+      color: var(--ink);
+    }
+  }
+
+  /* Down the page the bar is slimmer. */
+  .slim {
+    --tall: 60px;
+    box-shadow: 0 12px 28px -18px #15173f66;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
+    header {
+      transition: background-color 0.25s;
+    }
+
     .bar {
-      transition: min-height 0.25s, padding 0.25s;
+      transition: min-height 0.25s;
     }
   }
 
   nav {
     flex: 1;
+    padding-left: 32px;
   }
 
   .items {
@@ -190,10 +215,21 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     gap: 4px;
   }
 
-  /* The links stand in the middle, the language and the account buttons on the right. */
-  .items > :first-child,
+  /* The links stand beside the logo, the language and the account buttons on the right. */
   .language {
     margin-left: auto;
+  }
+
+  @media (min-width: 1181px) {
+    .language {
+      padding-right: 8px;
+      background: linear-gradient(var(--line), var(--line)) right / 1px 24px no-repeat;
+    }
+
+    .items .button {
+      min-height: 46px;
+      padding-block: 6px;
+    }
   }
 
   .language select {
@@ -203,6 +239,7 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     border-color: transparent;
     border-radius: var(--round-small);
     background-color: transparent;
+    background-image: var(--arrow);
     background-position: right 10px center;
     font-weight: 550;
   }
@@ -212,7 +249,8 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
   }
 
   .language option {
-    background: var(--sheet);
+    background: #ffffff;
+    color: #101828;
   }
 
   .items .button {
@@ -226,19 +264,13 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
   /* One button stands out. Signing in is a plain link beside it. */
   @media (min-width: 1181px) {
     .items .outline {
+      font-weight: 550;
       padding-inline: 12px;
       border-color: transparent;
     }
 
     .items .outline:hover {
       color: var(--action);
-    }
-  }
-
-  /* The right side is wider than the logo. The difference goes to the left, so the links stand in the middle of the page. */
-  @media (min-width: 1340px) {
-    nav {
-      padding-left: 236px;
     }
   }
 
@@ -272,9 +304,7 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     text-decoration: none;
   }
 
-  .item:hover,
-  .item[aria-expanded='true'],
-  .item[aria-current] {
+  .item:hover {
     color: var(--action);
   }
 
@@ -283,11 +313,11 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     content: '';
     position: absolute;
     right: 16px;
-    bottom: -2px;
+    /* On the lower edge of the bar. */
+    bottom: calc((44px - var(--tall)) / 2);
     left: 16px;
     height: 3px;
-    border-radius: 3px;
-    background: var(--action);
+    background: var(--sun);
     transform: scaleX(0);
   }
 
@@ -298,7 +328,7 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
 
   @media (prefers-reduced-motion: no-preference) {
     .item::after {
-      transition: transform 0.25s;
+      transition: transform 0.25s, bottom 0.25s;
     }
   }
 
@@ -312,74 +342,52 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     transform: rotate(180deg);
   }
 
-  /* One block across the whole header. It is denser than other sheets, because it covers text. */
+  /* The bar and the open block are one white surface. The page behind it gets a little darker. */
   .menu {
     display: none;
     position: absolute;
     top: 100%;
     left: 0;
     width: 100%;
-    padding: 28px var(--edge) 36px;
-    border-width: 0 0 1px;
-    border-radius: 0 0 18px 18px;
-    background: var(--sheet-hover);
+    max-height: calc(100dvh - 100%);
+    padding: 28px var(--edge) 32px;
+    background: var(--bg);
+    box-shadow: 0 0 0 100vmax #15173f59;
+    clip-path: inset(0 0 -100vmax);
+    overflow-y: auto;
+  }
+
+  @media (min-width: 1181px) and (prefers-reduced-motion: no-preference) {
+    .menu {
+      animation: shade 0.25s;
+    }
+
+    .menu > :global(.inside) {
+      animation: drop 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+  }
+
+  @keyframes shade {
+    from {
+      box-shadow: 0 0 0 100vmax #15173f00;
+    }
+  }
+
+  @keyframes drop {
+    from {
+      opacity: 0;
+      transform: translateY(-16px);
+    }
   }
 
   [aria-expanded='true'] + .menu {
     display: block;
   }
 
-  .entries {
-    display: grid;
-    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .entries a {
-    display: block;
-    height: 100%;
-    padding: 24px;
-    border: 1px solid var(--line);
-    border-radius: var(--round-small);
-    background: var(--sheet);
-    color: var(--ink);
-    text-decoration: none;
-  }
-
-  .entries a:hover {
-    background: var(--sheet-hover);
-  }
-
-  .entries svg {
-    display: block;
-    width: 40px;
-    height: 40px;
-    margin-bottom: 18px;
-    fill: none;
-    stroke: var(--action);
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .entries b,
-  .entries span {
-    display: block;
-  }
-
-  .entries b {
-    font-size: 1.25rem;
-  }
-
-  .entries span {
-    margin-top: 4px;
-    color: var(--ink);
-    font-size: 1rem;
-    line-height: 1.4;
-  }
-
   .toggle {
     display: none;
+    gap: 12px;
+    align-items: center;
     min-height: 44px;
     padding: 8px 18px;
     border: 2px solid var(--field);
@@ -389,21 +397,78 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     font-weight: 650;
   }
 
+  @media (max-width: 360px) {
+    .toggle {
+      gap: 8px;
+      padding-inline: 12px;
+    }
+  }
+
+  /* Two lines that turn into a cross. */
+  .toggle i {
+    position: relative;
+    width: 18px;
+    height: 10px;
+  }
+
+  .toggle i::before,
+  .toggle i::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  .toggle i::before {
+    top: 0;
+  }
+
+  .toggle i::after {
+    bottom: 0;
+  }
+
+  .toggle[aria-expanded='true'] i::before {
+    transform: translateY(4px) rotate(45deg);
+  }
+
+  .toggle[aria-expanded='true'] i::after {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .toggle i::before,
+    .toggle i::after {
+      transition: transform 0.25s;
+    }
+  }
+
   @media (max-width: 1180px) {
     .toggle {
-      display: block;
+      display: flex;
     }
 
-    /* The open phone menu covers the page. */
-    header:has(.toggle[aria-expanded='true'])::before {
-      background: color-mix(in srgb, var(--bg) 93%, transparent);
+    /* The first row keeps its height when the menu opens below it. */
+    .bar {
+      padding-block: 0;
+    }
+
+    .bar > :global(.logo) {
+      min-height: var(--tall);
+    }
+
+    /* The open phone menu fills the screen, so the page behind it stays still. */
+    :global(html:has(.toggle[aria-expanded='true'])) {
+      overflow: hidden;
     }
 
     nav {
       display: none;
       flex-basis: 100%;
-      max-height: calc(100dvh - 112px);
-      padding-block: 8px;
+      height: calc(100dvh - var(--tall) - 1px);
+      padding: 8px 0 20px;
       overflow-y: auto;
     }
 
@@ -412,13 +477,25 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     }
 
     .items {
-      display: block;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      min-height: 100%;
+    }
+
+    /* The account buttons stay within reach of the thumb. */
+    .member:nth-last-child(2),
+    .guest:has(.outline) {
+      margin-top: auto;
+      padding-top: 16px;
     }
 
     .item {
       justify-content: space-between;
       width: 100%;
-      min-height: 50px;
+      min-height: 64px;
+      padding-inline: 0;
+      font: 500 1.6rem/1.2 'Outfit Variable', Arial, sans-serif;
     }
 
     .items > li {
@@ -432,7 +509,7 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     .language select {
       width: 100%;
       min-height: 50px;
-      padding-inline: 16px 40px;
+      padding-inline: 0 40px;
     }
 
     .items > li + li:not(.member, .guest) {
@@ -443,33 +520,10 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     .menu {
       position: static;
       width: auto;
-      margin-bottom: 12px;
-      padding: 0;
-      border: 0;
-      background: none;
+      max-height: none;
+      padding: 0 0 16px;
       box-shadow: none;
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
-
-    .entries {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 8px;
-    }
-
-    .entries a {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      column-gap: 16px;
-      padding: 14px 18px;
-    }
-
-    .entries svg {
-      grid-row: span 2;
-      align-self: center;
-      width: 28px;
-      height: 28px;
-      margin: 0;
+      clip-path: none;
     }
 
     .button {
@@ -484,21 +538,26 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
       position: relative;
     }
 
-    .pane {
-      opacity: 1;
-    }
-
     .toggle {
       display: none;
     }
 
     nav {
       display: block;
+      height: auto;
     }
 
     .menu {
       display: block;
       position: static;
+      max-height: none;
+      padding: 0 16px 16px;
+      box-shadow: none;
+      animation: none;
+    }
+
+    .menu :global(.stage) {
+      display: none;
     }
 
     .items {
