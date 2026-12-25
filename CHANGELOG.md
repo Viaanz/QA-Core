@@ -1,5 +1,28 @@
 # Changelog
 
+## Merge pull request #14 from Viaanz/feature/remove-dark-mode
+
+2026-12-25 13:35 · Vianz · [`19176e7`](https://github.com/Viaanz/QA-Core/commit/19176e71c15bb0d3db989155dd8bc5e5c6fb6059)
+
+Remove dark mode
+
+**Files:**
+
+- modified: `src/components/forms/AuthCard.astro`
+- modified: `src/components/layout/Header.astro`
+- deleted: `src/components/layout/ThemeSwitch.astro`
+- modified: `src/components/sections/City.astro`
+- modified: `src/components/sections/Hero.astro`
+- deleted: `src/components/sections/Stars.astro`
+- deleted: `src/components/sections/Sun.astro`
+- modified: `src/components/topics/Topic.astro`
+- modified: `src/layouts/Base.astro`
+- modified: `src/layouts/PanelLayout.astro`
+- modified: `src/locales/en.ts`
+- modified: `src/styles/forms.css`
+- modified: `src/styles/global.css`
+- modified: `src/styles/panel.css`
+
 ## Merge pull request #13 from Viaanz/feature/dark-mode
 
 2026-12-24 12:41 · Vianz · [`24e99f1`](https://github.com/Viaanz/QA-Core/commit/24e99f173ce7826c00a3d88ec1cec4c2f41fe498)
