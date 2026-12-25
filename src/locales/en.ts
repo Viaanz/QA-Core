@@ -43,14 +43,29 @@ export default {
   nav: {
     services: 'Services',
     pricing: 'Pricing',
+    help: 'Help',
     questions: 'Questions',
     contact: 'Contact',
-    /** Short descriptions in the dropdown menus. */
+    contactUs: 'Contact us',
+    demo: 'Demo account',
+    issues: 'Report a problem',
+    compare: 'Compare prices',
+    popular: 'Popular questions',
+    /** One sentence at the bottom of each menu. */
+    notes: {
+      services: 'The demo account has servers and charts ready.',
+      pricing: 'Pay for a year and get two months free.',
+      help: 'We answer every message within one working day.',
+    },
+    /** Short descriptions in the menus. */
     hints: {
       servers: 'Create, stop and start servers',
       usage: 'Processor load and traffic',
       invoices: 'What you pay for and when',
       team: 'People and what they can do',
+      contact: 'Plans, invoices and technical problems',
+      demo: 'Look around without signing up',
+      issues: 'On the project page on GitHub',
       plan: (servers: number, price: string) => `Up to ${servers} servers, ${price} per month`,
     },
   },

@@ -14,15 +14,19 @@ export const icons = {
   invoices: 'M6 3h12v18l-3-2-3 2-3-2-3 2ZM9.5 8h5M9.5 12h5',
   users: 'M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM5 20a7 7 0 0 1 14 0',
   settings: 'M4 7h8M18 7h2M4 17h2M12 17h8M15 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM9 14.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z',
+  message: 'M4 6h16v12H4ZM4.5 6.5 12 13l7.5-6.5',
+  flag: 'M6 21V4M6 5h12l-2.5 4L18 13H6',
   plan: 'M7 18.5a4 4 0 0 1-.6-7.9 5.5 5.5 0 0 1 10.6-1.4 4.7 4.7 0 0 1 0 9.3Z',
 };
 
-interface NavItem {
-  id: string;
+export interface NavItem {
+  id: 'services' | 'pricing' | 'help';
   label: string;
   href: string;
-  /** Items with a list open a large menu block in the header. */
-  menu?: { id: string; label: string; hint: string; icon: string; href: string }[];
+  /** Sections of the home page that belong to the item. */
+  sections: string[];
+  /** Links in the large block that opens under the item. */
+  menu: { id: string; label: string; hint: string; icon: string; href: string }[];
 }
 
 const { servers, usage, invoices, team } = t.services;
@@ -32,6 +36,7 @@ export const nav: NavItem[] = [
     id: 'services',
     label: t.nav.services,
     href: link('/services/servers/'),
+    sections: ['services'],
     menu: [
       { id: 'servers', label: servers, hint: t.nav.hints.servers, icon: icons.servers, href: link('/services/servers/') },
       { id: 'usage', label: usage, hint: t.nav.hints.usage, icon: icons.usage, href: link('/services/usage/') },
@@ -43,6 +48,7 @@ export const nav: NavItem[] = [
     id: 'pricing',
     label: t.nav.pricing,
     href: link('/#pricing'),
+    sections: ['pricing'],
     menu: plans.map((plan) => ({
       id: plan.id,
       label: t.plans[plan.id].name,
@@ -51,16 +57,32 @@ export const nav: NavItem[] = [
       href: link(`/pricing/${plan.id}/`),
     })),
   },
-  { id: 'questions', label: t.nav.questions, href: link('/#questions') },
-  { id: 'contact', label: t.nav.contact, href: link('/#contact') },
+  {
+    id: 'help',
+    label: t.nav.help,
+    href: link('/#questions'),
+    sections: ['questions', 'contact'],
+    menu: [
+      { id: 'contact', label: t.nav.contactUs, hint: t.nav.hints.contact, icon: icons.message, href: link('/#contact') },
+      { id: 'demo', label: t.nav.demo, hint: t.nav.hints.demo, icon: icons.users, href: link('/login/') },
+      { id: 'issues', label: t.nav.issues, hint: t.nav.hints.issues, icon: icons.flag, href: `${repo}/issues` },
+    ],
+  },
 ];
 
 /** Entries of one header menu, without the page that is open. */
 export const others = (section: string, open: string) =>
-  nav.find((item) => item.id === section)!.menu!.filter((entry) => entry.id !== open);
+  nav.find((item) => item.id === section)!.menu.filter((entry) => entry.id !== open);
 
 export const footer = [
-  { title: t.footer.product, links: nav },
+  {
+    title: t.footer.product,
+    links: [
+      ...nav.filter((item) => item.id !== 'help'),
+      { label: t.nav.questions, href: link('/#questions') },
+      { label: t.nav.contact, href: link('/#contact') },
+    ],
+  },
   {
     title: t.footer.account,
     links: [

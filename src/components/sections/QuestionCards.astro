@@ -14,7 +14,7 @@ const mark = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM9.5 9.5a2.5 2.5 0 1 1 3.8 2.1
 
 <div class="cards">
   {items.map((item, i) => (
-    <button type="button" class="turn" aria-expanded="false" data-testid={`question-${i + 1}`}>
+    <button type="button" class="turn" id={`question-${i + 1}`} aria-expanded="false" data-testid={`question-${i + 1}`}>
       <span class="card">
         <span class="face front sheet">
           <svg viewBox="0 0 24 24" width="52" height="52" aria-hidden="true"><path d={icons?.[i] ?? mark}></path></svg>
@@ -40,6 +40,14 @@ const mark = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM9.5 9.5a2.5 2.5 0 1 1 3.8 2.1
       button.querySelector('.back')!.setAttribute('aria-hidden', String(!open));
     });
   }
+
+  /** A link such as "#question-2" also turns that card over. */
+  function openLinked() {
+    const card = document.getElementById(location.hash.slice(1));
+    if (card?.matches('.turn[aria-expanded="false"]')) card.click();
+  }
+  window.addEventListener('hashchange', openLinked);
+  openLinked();
 </script>
 
 <style>
