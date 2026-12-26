@@ -1,5 +1,5 @@
 // Browser-only data layer. Accounts live in localStorage, there is no server.
-import { demo, planById, type Billing, type PlanId, type Region, type Role, type Size } from '../data/catalog';
+import { demo, planById, testCards, type Billing, type PlanId, type Region, type Role, type Size } from '../data/catalog';
 
 export interface Server {
   id: string;
@@ -20,6 +20,8 @@ export interface Invoice {
   billing: Billing;
   amount: number;
   paid: boolean;
+  /** Last four digits of the test card that paid it. */
+  card?: string;
 }
 
 export interface User {
@@ -48,6 +50,7 @@ type Accounts = Record<string, Account>;
 const ACCOUNTS = 'qa-core:v2:accounts';
 const SESSION = 'qa-core:v2:session';
 export const START_TIME = 1500;
+const PAYMENT_TIME = 1200;
 
 const readAccounts = (): Accounts => JSON.parse(localStorage.getItem(ACCOUNTS) ?? '{}');
 const writeAccounts = (accounts: Accounts) => localStorage.setItem(ACCOUNTS, JSON.stringify(accounts));
@@ -175,6 +178,19 @@ export function update(change: (account: Account) => void): Account {
   change(account);
   writeAccounts(accounts);
   return account;
+}
+
+/** Pays an invoice with a test card, after a short wait for the answer of the bank. */
+export async function payInvoice(id: string, number: string) {
+  await new Promise((resolve) => setTimeout(resolve, PAYMENT_TIME));
+  const result = testCards.find((card) => card.number === number)?.result ?? 'declined';
+  if (result === 'paid') {
+    update((account) => {
+      const invoice = account.invoices.find((i) => i.id === id);
+      if (invoice) Object.assign(invoice, { paid: true, card: number.slice(-4) });
+    });
+  }
+  return result;
 }
 
 export async function changePassword(current: string, next: string) {
