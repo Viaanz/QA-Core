@@ -123,6 +123,15 @@ table {
   font-variant-numeric: tabular-nums;
 }
 
+/* The round corners hide what sticks out, so they let go while a list is open. */
+table:has([aria-expanded='true']) {
+  overflow: visible;
+}
+
+table:has([aria-expanded='true']) tbody tr {
+  background: none;
+}
+
 th {
   padding: 16px 12px 12px;
   border-bottom: 2px solid var(--field);
@@ -183,8 +192,11 @@ td b {
   color: var(--error);
 }
 
-td select {
-  max-width: 160px;
+td .choice {
+  width: 160px;
+}
+
+td .choice > button {
   min-height: 44px;
 }
 
@@ -195,6 +207,13 @@ dialog {
   border-radius: var(--round);
   background: var(--bg);
   color: var(--ink);
+}
+
+/* A list may reach past the edge. In a low window the dialog has to scroll instead. */
+@media (min-height: 40em) {
+  dialog {
+    overflow: visible;
+  }
 }
 
 dialog::backdrop {
@@ -291,7 +310,8 @@ dialog h2 {
     border: 0;
   }
 
-  table {
+  table,
+  tbody {
     display: block;
   }
 

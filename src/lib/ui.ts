@@ -34,7 +34,9 @@ export type Errors = Record<string, string | false | undefined>;
 export function check(form: HTMLFormElement, errors: Errors) {
   let first: HTMLElement | undefined;
   for (const [name, message] of Object.entries(errors)) {
-    const field = form.elements.namedItem(name) as HTMLElement;
+    const control = form.elements.namedItem(name) as HTMLElement;
+    // A list on the page keeps its value in a hidden select, and people see the button in front of it.
+    const field = control.hidden ? form.querySelector<HTMLElement>(`#${control.id.replace('-value', '')}`)! : control;
     form.querySelector(`#${field.id}-error`)!.textContent = message || '';
     if (message) {
       field.setAttribute('aria-invalid', 'true');

@@ -40,6 +40,7 @@ const statuses = [{ value: '', label: t.servers.allStatuses }, ...options({ runn
 
 <script>
   import { planById, type Region, type Size } from '../../data/catalog';
+  import { setUpChoice } from '../../lib/choice';
   import { currentAccount, isoDate, newId, serverStatus, START_TIME, update, type Server } from '../../lib/store';
   import { $, cell, check, confirmAction, el, longDate, setUpDialog, statusTag, toast, values } from '../../lib/ui';
   import { t } from '../../locales';
@@ -50,6 +51,7 @@ const statuses = [{ value: '', label: t.servers.allStatuses }, ...options({ runn
   const sort = $<HTMLSelectElement>('#server-sort');
   const dialog = setUpDialog('#create-dialog');
   const form = dialog.querySelector('form')!;
+  for (const select of document.querySelectorAll('select')) setUpChoice(select);
   let timer: ReturnType<typeof setTimeout>;
 
   const orders: Record<string, (a: Server, b: Server) => number> = {

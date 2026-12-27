@@ -36,6 +36,7 @@ const ranges = [7, 30].map((days) => ({ value: String(days), label: t.usage.days
 
 <script>
   import { barChart, lineChart } from '../../lib/charts';
+  import { setUpChoice } from '../../lib/choice';
   import { currentAccount, usage } from '../../lib/store';
   import { $, cell, el, longDate } from '../../lib/ui';
   import { t } from '../../locales';
@@ -46,6 +47,8 @@ const ranges = [7, 30].map((days) => ({ value: String(days), label: t.usage.days
   const range = $<HTMLSelectElement>('#usage-range');
   const servers = currentAccount()?.servers ?? [];
   picker.append(...servers.map((s) => el('option', { value: s.id }, s.name)));
+  setUpChoice(picker);
+  setUpChoice(range);
 
   function render() {
     const selected = servers.filter((s) => !picker.value || s.id === picker.value);

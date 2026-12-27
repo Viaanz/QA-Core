@@ -29,12 +29,14 @@ import { t } from '../../locales';
 
 <script>
   import { options, planById, type Role } from '../../data/catalog';
+  import { setUpChoice } from '../../lib/choice';
   import { currentAccount, newId, update, type User } from '../../lib/store';
   import { $, cell, check, confirmAction, el, isEmail, setUpDialog, statusTag, toast, values } from '../../lib/ui';
   import { t } from '../../locales';
 
   const dialog = setUpDialog('#invite-dialog');
   const form = dialog.querySelector('form')!;
+  setUpChoice(form.querySelector('select')!);
 
   function changeRole(user: User, role: Role) {
     update((account) => {
@@ -54,7 +56,7 @@ import { t } from '../../locales';
 
   function row(user: User) {
     const owner = user.status === 'owner';
-    const role = el('select', { 'aria-label': t.users.roleLabel(user.name), 'data-testid': 'role', change: () => changeRole(user, role.value as Role) },
+    const role = el('select', { id: `role-${user.id}`, 'aria-label': t.users.roleLabel(user.name), 'data-testid': 'role', change: () => changeRole(user, role.value as Role) },
       ...options(t.roles).map((r) => el('option', { value: r.value }, r.label)));
     role.value = user.role;
     return el('tr', { 'data-testid': `user-${user.email}` },
@@ -72,6 +74,7 @@ import { t } from '../../locales';
     if (!account) return;
     const plan = planById(account.plan);
     $('#users tbody').replaceChildren(...account.users.map(row));
+    for (const select of $('#users').querySelectorAll('select')) setUpChoice(select);
     $('#limit').textContent = t.users.limit(account.users.length, plan.users, t.plans[plan.id].name);
     $<HTMLButtonElement>('#invite').disabled = account.users.length >= plan.users;
   }

@@ -21,6 +21,7 @@ const statuses = [{ value: '', label: t.invoices.all }, ...options({ due, paid }
 </PanelLayout>
 
 <script>
+  import { setUpChoice } from '../../lib/choice';
   import { link } from '../../lib/link';
   import { currentAccount, type Invoice } from '../../lib/store';
   import { $, cell, el, longDate, statusTag } from '../../lib/ui';
@@ -29,6 +30,7 @@ const statuses = [{ value: '', label: t.invoices.all }, ...options({ due, paid }
   const { money } = t.format;
 
   const status = $<HTMLSelectElement>('#invoice-status');
+  setUpChoice(status);
 
   function row(invoice: Invoice) {
     return el('tr', { 'data-testid': `invoice-${invoice.id}` },
