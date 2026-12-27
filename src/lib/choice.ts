@@ -12,9 +12,14 @@ export function setUpChoice(select: HTMLSelectElement) {
     el('li', { id: `${id}-${i}`, role: 'option', 'data-testid': `${testId}-option`, click: () => pick(i), pointermove: () => point(i) }, option.text));
   const list = el('ul', { id: `${id}-list`, role: 'listbox', hidden: true, 'data-testid': `${testId}-list` }, ...items);
 
-  const label = document.querySelector(`label[for="${id}"]`)!;
-  label.id = `${id}-label`;
-  for (const part of [button, list]) part.setAttribute('aria-labelledby', label.id);
+  const label = document.querySelector(`label[for="${id}"]`);
+  if (label) label.id = `${id}-label`;
+  for (const part of [button, list]) {
+    if (label) part.setAttribute('aria-labelledby', label.id);
+    else part.setAttribute('aria-label', select.getAttribute('aria-label')!);
+  }
+  const description = select.getAttribute('aria-describedby');
+  if (description) button.setAttribute('aria-describedby', description);
 
   /** Copies the value of the select to the button. */
   function show() {
@@ -28,24 +33,40 @@ export function setUpChoice(select: HTMLSelectElement) {
     if (!list.hidden) button.setAttribute('aria-activedescendant', items[i].id);
   }
 
+  /** Goes to an option with a key and scrolls a long list to it. */
+  function move(i: number) {
+    point(i);
+    items[i].scrollIntoView({ block: 'nearest' });
+  }
+
+  const closeOutside = (event: Event) => {
+    if (!box.contains(event.target as Node)) setOpen(false);
+  };
+
   function setOpen(open: boolean) {
     list.hidden = !open;
     button.setAttribute('aria-expanded', String(open));
+    list.classList.remove('above');
     if (!open) {
       button.removeAttribute('aria-activedescendant');
+      document.removeEventListener('click', closeOutside);
       return;
     }
+    document.addEventListener('click', closeOutside);
+    // The page behind a dialog cannot scroll to the list, so there it opens upwards when it would not fit. A dialog in a low window scrolls itself.
+    const dialog = select.closest('dialog');
+    if (dialog && getComputedStyle(dialog).overflowY === 'visible' && list.getBoundingClientRect().bottom > window.innerHeight) list.classList.add('above');
     // Safari does not focus a button that was clicked.
     button.focus();
-    point(select.selectedIndex);
     list.scrollIntoView({ block: 'nearest' });
+    move(select.selectedIndex);
   }
 
   function pick(i: number) {
     setOpen(false);
     if (i === select.selectedIndex) return;
     select.selectedIndex = i;
-    select.dispatchEvent(new Event('change', { bubbles: true }));
+    for (const type of ['input', 'change']) select.dispatchEvent(new Event(type, { bubbles: true }));
   }
 
   button.addEventListener('click', () => setOpen(Boolean(list.hidden)));
@@ -62,24 +83,21 @@ export function setUpChoice(select: HTMLSelectElement) {
       event.stopPropagation();
       setOpen(false);
     } else if (key === 'Enter' || key === ' ') pick(active);
-    else if (key === 'ArrowDown') point(Math.min(active + 1, last));
-    else if (key === 'ArrowUp') point(Math.max(active - 1, 0));
-    else if (key === 'Home') point(0);
-    else if (key === 'End') point(last);
+    else if (key === 'ArrowDown') move(Math.min(active + 1, last));
+    else if (key === 'ArrowUp') move(Math.max(active - 1, 0));
+    else if (key === 'Home') move(0);
+    else if (key === 'End') move(last);
     else {
       // A letter goes to the next option that starts with it.
       const starts = (i: number) => options[i].text.toLowerCase().startsWith(key.toLowerCase());
       const next = [...items.keys()].map((i) => (active + 1 + i) % items.length).find(starts);
       if (next === undefined) return;
-      point(next);
+      move(next);
     }
     event.preventDefault();
   });
   // Keeps the focus on the button while an option is being clicked.
   list.addEventListener('mousedown', (event) => event.preventDefault());
-  document.addEventListener('click', (event) => {
-    if (!list.hidden && !box.contains(event.target as Node)) setOpen(false);
-  });
 
   select.addEventListener('change', show);
   // The form empties its fields right after this event.

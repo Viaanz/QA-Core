@@ -53,6 +53,7 @@ const planOptions = plans.map((plan) => ({
 
 <script>
   import { planById, type Billing, type PlanId } from '../../data/catalog';
+  import { setUpChoice } from '../../lib/choice';
   import { changePassword, currentAccount, deleteAccount, update } from '../../lib/store';
   import { $, check, confirmAction, passwordError, toast, values } from '../../lib/ui';
   import { t } from '../../locales';
@@ -73,6 +74,7 @@ const planOptions = plans.map((plan) => ({
     $<HTMLInputElement>('#notify-usage').checked = account.notify.usage;
     $<HTMLInputElement>('#notify-invoices').checked = account.notify.invoices;
   }
+  for (const select of forms.plan.querySelectorAll('select')) setUpChoice(select);
 
   forms.profile.addEventListener('submit', (event) => {
     event.preventDefault();

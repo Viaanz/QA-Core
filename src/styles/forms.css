@@ -50,6 +50,8 @@ select,
 /* A list that opens under its button. Used where the list of the browser would not match the page. */
 .choice {
   position: relative;
+  /* The list that opens is the answer to a tap, so the blue flash of the phone is not needed. */
+  -webkit-tap-highlight-color: transparent;
 }
 
 .choice > button {
@@ -74,6 +76,11 @@ select,
   box-shadow: 0 20px 44px -18px var(--shade);
   overflow-y: auto;
   scroll-margin-block: 16px;
+}
+
+.choice > .above {
+  top: auto;
+  bottom: calc(100% + 8px);
 }
 
 .choice li {
@@ -133,7 +140,8 @@ input[type='radio'] {
 
 input:not([type='checkbox'], [type='radio'])[aria-invalid='true'],
 textarea[aria-invalid='true'],
-select[aria-invalid='true'] {
+select[aria-invalid='true'],
+.choice > button[aria-invalid='true'] {
   border-color: var(--error);
 }
 
