@@ -51,6 +51,7 @@ The components stay the same, because they only refer to texts by name. The site
 - Demo account: `demo@example.com`, password `demo1234`.
 - Test cards for the payment page: `4242 4242 4242 4242` pays, `4000 0000 0000 0002` is declined and `4000 0000 0000 9995` has too little money. Any other number is refused.
 - Controls, rows and messages have `data-testid` attributes, for example `login-submit` or `server-web-01`.
+- Lists such as `signup-plan` open on the page. Press the list, then one of its options, for example the second `signup-plan-option`. The chosen value is in `signup-plan-value`.
 - To start again with the original data, delete the account in settings or clear the site's local storage.
 - Usage and invoice dates follow today's date. Set the browser clock in a test to get the same numbers every time.
 - Sign-in needs `localhost` or HTTPS.

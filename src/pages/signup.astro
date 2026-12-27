@@ -37,6 +37,7 @@ const planOptions = plans.map((plan) => ({ value: plan.id, label: t.plans[plan.i
 
 <script>
   import { planById, plans, type Billing, type PlanId } from '../data/catalog';
+  import { setUpChoice } from '../lib/choice';
   import { signUp } from '../lib/store';
   import { $, check, el, isEmail, passwordError, values } from '../lib/ui';
   import { t } from '../locales';
@@ -50,6 +51,8 @@ const planOptions = plans.map((plan) => ({ value: plan.id, label: t.plans[plan.i
   const query = new URLSearchParams(location.search);
   if (plans.some((p) => p.id === query.get('plan'))) plan.value = query.get('plan')!;
   if (query.get('billing') === 'yearly') billing.value = 'yearly';
+  setUpChoice(plan);
+  setUpChoice(billing);
 
   function showOrder() {
     const { id, price, servers, users } = planById(plan.value);
