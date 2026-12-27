@@ -1,0 +1,367 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Field from '../components/forms/Field.astro';
+import { testCards } from '../data/catalog';
+import { link } from '../lib/link';
+import { t } from '../locales';
+
+const receipt = ['invoice', 'plan', 'amount', 'card'] as const;
+---
+
+<Layout title={t.checkout.title}>
+  <section class="wrap">
+    <div id="payment" hidden>
+      <h1>{t.checkout.heading}</h1>
+      <p class="lead">{t.checkout.text}</p>
+      <div class="columns">
+        <section class="order" aria-labelledby="order" data-testid="checkout-order">
+          <h2 id="order">{t.checkout.order}</h2>
+          <p class="line"><b id="order-plan" data-testid="checkout-plan"></b> <b id="order-price" data-testid="checkout-price"></b></p>
+          <ul id="order-includes"></ul>
+          <p id="order-invoice" data-testid="checkout-invoice"></p>
+        </section>
+
+        <form class="sheet" id="checkout" novalidate data-testid="checkout-form">
+          <h2 id="cards">{t.checkout.cards}</h2>
+          <p class="hint">{t.checkout.cardsHint}</p>
+          <ul class="cards" aria-labelledby="cards">
+            {testCards.map((card) => (
+              <li>
+                <button type="button" data-number={card.number} data-testid={`card-${card.result}`}>
+                  <b>{card.number}</b>
+                  <span>{t.checkout.results[card.result]}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <Field id="checkout-number" name="number" label={t.checkout.number} inputmode="numeric" autocomplete="off" />
+          <div class="pair">
+            <Field id="checkout-expiry" name="expiry" label={t.checkout.expiry} inputmode="numeric" autocomplete="off" placeholder={t.checkout.expiryExample} />
+            <Field id="checkout-code" name="code" label={t.checkout.code} inputmode="numeric" autocomplete="off" />
+          </div>
+          <Field id="checkout-holder" name="holder" label={t.checkout.holder} autocomplete="off" />
+          <div class="actions">
+            <button class="button pay" data-testid="checkout-submit"></button>
+            <a href={link('/panel/')} data-testid="checkout-later">{t.checkout.later}</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="receipt" class="sheet" hidden data-testid="receipt">
+      <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="m14 25 7 7 14-16"></path></svg>
+      <h1 tabindex="-1">{t.checkout.done}</h1>
+      <p class="lead">{t.checkout.doneText}</p>
+      <dl>
+        {receipt.map((part) => (
+          <div>
+            <dt>{t.checkout.receipt[part]}</dt>
+            <dd id={`receipt-${part}`} data-testid={`receipt-${part}`}></dd>
+          </div>
+        ))}
+      </dl>
+      <div class="actions">
+        <a class="button primary" href={link('/panel/')} data-testid="receipt-panel">{t.header.panel}</a>
+        <a href={link('/panel/invoices/')} data-testid="receipt-invoices">{t.checkout.invoices}</a>
+      </div>
+    </div>
+    <noscript><p>{t.panel.noScript}</p></noscript>
+  </section>
+</Layout>
+
+<script>
+  import { planById, testCards } from '../data/catalog';
+  import { link } from '../lib/link';
+  import { currentAccount, payInvoice, type Invoice } from '../lib/store';
+  import { $, check, el, values } from '../lib/ui';
+  import { t } from '../locales';
+
+  const { money } = t.format;
+  const form = $<HTMLFormElement>('#checkout');
+  const submit = $<HTMLButtonElement>('.pay');
+  const input = (name: string) => $<HTMLInputElement>(`#checkout-${name}`);
+
+  /** Keeps only digits and adds the gaps while the person types. The cursor stays behind the same digit. */
+  function format(field: HTMLInputElement, max: number, shape = (digits: string) => digits) {
+    field.addEventListener('input', () => {
+      const end = field.selectionStart === field.value.length;
+      const before = field.value.slice(0, field.selectionStart ?? 0).replace(/\D/g, '').length;
+      field.value = shape(field.value.replace(/\D/g, '').slice(0, max));
+      let place = 0;
+      for (let seen = 0; seen < before && place < field.value.length; place += 1) if (/\d/.test(field.value[place])) seen += 1;
+      if (end) place = field.value.length;
+      field.setSelectionRange(place, place);
+    });
+  }
+  format(input('number'), 16, (digits) => digits.match(/.{1,4}/g)?.join(' ') ?? '');
+  format(input('expiry'), 4, (digits) => {
+    const date = /^[2-9]/.test(digits) ? `0${digits}`.slice(0, 4) : digits;
+    return date.length > 2 ? `${date.slice(0, 2)} / ${date.slice(2)}` : date;
+  });
+  format(input('code'), 3);
+
+  /** A card works until the end of the month printed on it. */
+  function expiryError(text: string) {
+    const [month, year] = text.split(' / ').map(Number);
+    if (!/^\d\d \/ \d\d$/.test(text) || month < 1 || month > 12) return t.checkout.expiryInvalid;
+    return new Date(2000 + year, month, 1) <= new Date() && t.checkout.expired;
+  }
+
+  function numberError(text: string) {
+    if (text.length < testCards[0].number.length) return t.checkout.numberShort;
+    return !testCards.some((card) => card.number === text) && t.checkout.numberUnknown;
+  }
+
+  function showReceipt(invoice: Invoice) {
+    $('#receipt-invoice').textContent = invoice.id;
+    $('#receipt-plan').textContent = t.invoices.items[invoice.billing](t.plans[invoice.plan].name);
+    $('#receipt-amount').textContent = money(invoice.amount);
+    $('#receipt-card').textContent = invoice.card ? t.checkout.ending(invoice.card) : '';
+    $('#receipt-card').parentElement!.hidden = !invoice.card;
+    $('#payment').hidden = true;
+    $('#receipt').hidden = false;
+  }
+
+  function showPayment({ id, plan, billing, amount }: Invoice, name: string) {
+    const { servers, users } = planById(plan);
+    const includes = [t.pricing.servers(servers), t.pricing.users(users), t.plans[plan].support];
+    $('#order-plan').textContent = t.plans[plan].name;
+    $('#order-price').textContent = t.signUp.price[billing](money(amount));
+    $('#order-includes').replaceChildren(...includes.map((text) => el('li', {}, text)));
+    $('#order-invoice').textContent = t.checkout.invoice(id);
+    submit.textContent = t.checkout.submit(money(amount));
+
+    $('.cards').addEventListener('click', (event) => {
+      const card = (event.target as Element).closest('button');
+      if (!card) return;
+      input('number').value = card.dataset.number!;
+      input('expiry').value = `12 / ${String(new Date().getFullYear() + 3).slice(-2)}`;
+      input('code').value = '123';
+      input('holder').value = name;
+      check(form, { number: false, expiry: false, code: false, holder: false });
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      const data = values(form);
+      const valid = check(form, {
+        number: numberError(data.number),
+        expiry: expiryError(data.expiry),
+        code: data.code.length < 3 && t.checkout.codeShort,
+        holder: !data.holder.trim() && t.checkout.holderMissing,
+      });
+      if (!valid) return;
+
+      submit.disabled = true;
+      submit.textContent = t.checkout.waiting;
+      const result = await payInvoice(id, data.number);
+      submit.disabled = false;
+      submit.textContent = t.checkout.submit(money(amount));
+      if (result !== 'paid') {
+        check(form, { number: t.checkout.failed[result] });
+        return;
+      }
+      showReceipt(currentAccount()!.invoices.find((invoice) => invoice.id === id)!);
+      window.scrollTo({ top: 0 });
+      $('#receipt h1').focus({ preventScroll: true });
+    });
+    $('#payment').hidden = false;
+  }
+
+  // The panel links here with the invoice to pay. Without one, the page takes the unpaid invoice.
+  const account = currentAccount();
+  if (account) {
+    const { invoices, name } = account;
+    const asked = new URLSearchParams(location.search).get('invoice');
+    const invoice = invoices.find(({ id }) => id === asked) ?? invoices.find(({ paid }) => !paid) ?? invoices[0];
+    if (invoice.paid) showReceipt(invoice);
+    else showPayment(invoice, name);
+  } else {
+    location.replace(link('/login/'));
+  }
+</script>
+
+<style>
+  .wrap {
+    max-width: 1000px;
+    min-height: 70vh;
+    padding-block: calc(var(--header) + clamp(24px, 4vw, 56px)) 88px;
+  }
+
+  h1 {
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+  }
+
+  h1:focus {
+    outline: none;
+  }
+
+  h2 {
+    font-size: 1.0625rem;
+    letter-spacing: 0;
+  }
+
+  .lead {
+    max-width: 60ch;
+    margin-block: 12px 28px;
+    color: var(--muted);
+  }
+
+  /* The order comes first on phones and stands on the right on wide screens. */
+  .columns {
+    display: grid;
+    gap: 20px;
+  }
+
+  .order {
+    align-self: start;
+    padding: 20px;
+    border-radius: 8px;
+    background: var(--inset);
+  }
+
+  .line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin-block: 10px;
+    font-size: 1.25rem;
+  }
+
+  .order ul {
+    margin-bottom: 10px;
+  }
+
+  form,
+  #receipt {
+    padding: clamp(20px, 4vw, 36px);
+    border-radius: var(--round);
+  }
+
+  @media (min-width: 861px) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 32px;
+    }
+
+    .order {
+      grid-area: 1 / 2;
+    }
+
+    form {
+      grid-area: 1 / 1;
+    }
+  }
+
+  /* The same start as the labels and the typed text below. */
+  form h2,
+  form h2 + .hint {
+    padding-inline: 18px;
+  }
+
+  .cards {
+    margin-block: 12px 24px;
+    border-block: 1px solid var(--line);
+  }
+
+  .cards li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .cards button {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 16px;
+    width: 100%;
+    min-height: 52px;
+    padding: 8px 18px;
+    border: 0;
+    background: none;
+    text-align: left;
+  }
+
+  .cards button:hover {
+    background: var(--inset);
+  }
+
+  .cards button:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .cards b {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .cards span {
+    color: var(--muted);
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-top: 24px;
+  }
+
+  .pay {
+    min-width: 180px;
+    background: var(--strong);
+    color: var(--on-strong);
+  }
+
+  .pay:hover:enabled {
+    background: color-mix(in srgb, var(--strong) 80%, #ffffff);
+  }
+
+  #receipt {
+    width: min(520px, 100%);
+    margin-inline: auto;
+  }
+
+  #receipt svg {
+    margin-bottom: 16px;
+    border-radius: 50%;
+    background: var(--inset);
+    fill: none;
+    stroke: var(--action);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  dl {
+    border-top: 1px solid var(--line);
+  }
+
+  dl div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 16px;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  dt {
+    color: var(--muted);
+  }
+
+  dd {
+    font-weight: 600;
+  }
+</style>

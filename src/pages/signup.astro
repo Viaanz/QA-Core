@@ -11,7 +11,7 @@ const planOptions = plans.map((plan) => ({ value: plan.id, label: t.plans[plan.i
 
 <Layout title={t.signUp.title}>
   <AuthCard title={t.signUp.title} text={t.signUp.text}>
-    <form id="signup" action={link('/panel/')} novalidate data-testid="signup-form">
+    <form id="signup" action={link('/checkout/')} novalidate data-testid="signup-form">
       <Field id="signup-name" name="name" label={t.form.name} autocomplete="name" />
       <Field id="signup-email" name="email" label={t.form.email} type="email" autocomplete="username" />
       <Field id="signup-password" name="password" label={t.form.password} type="password" autocomplete="new-password" hint={t.form.passwordHint} />
@@ -114,7 +114,6 @@ const planOptions = plans.map((plan) => ({ value: plan.id, label: t.plans[plan.i
 
   ul {
     margin-bottom: 10px;
-    padding-left: 20px;
   }
 
   .button {

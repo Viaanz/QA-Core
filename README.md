@@ -13,7 +13,7 @@ Introduces: ...
 
 ## Website
 
-A fictional cloud platform to practise testing on: a public site with pricing, and a panel with servers, usage, invoices, users and settings. There is no server behind it. Accounts are kept in the browser's local storage, and the cookie choice in a cookie.
+A fictional cloud platform to practise testing on: a public site with pricing, a test payment and a panel with servers, usage, invoices, users and settings. There is no server behind it. Accounts are kept in the browser's local storage, and the cookie choice in a cookie.
 
 The site is built with [Astro](https://astro.build) and needs Node.js 22.23.4 or newer.
 
@@ -49,6 +49,7 @@ The components stay the same, because they only refer to texts by name. The site
 ### Testing it
 
 - Demo account: `demo@example.com`, password `demo1234`.
+- Test cards for the payment page: `4242 4242 4242 4242` pays, `4000 0000 0000 0002` is declined and `4000 0000 0000 9995` has too little money. Any other number is refused.
 - Controls, rows and messages have `data-testid` attributes, for example `login-submit` or `server-web-01`.
 - To start again with the original data, delete the account in settings or clear the site's local storage.
 - Usage and invoice dates follow today's date. Set the browser clock in a test to get the same numbers every time.

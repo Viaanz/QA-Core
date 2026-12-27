@@ -21,24 +21,14 @@ const statuses = [{ value: '', label: t.invoices.all }, ...options({ due, paid }
 </PanelLayout>
 
 <script>
-  import { currentAccount, update, type Invoice } from '../../lib/store';
-  import { $, cell, confirmAction, el, longDate, statusTag, toast } from '../../lib/ui';
+  import { link } from '../../lib/link';
+  import { currentAccount, type Invoice } from '../../lib/store';
+  import { $, cell, el, longDate, statusTag } from '../../lib/ui';
   import { t } from '../../locales';
 
   const { money } = t.format;
 
   const status = $<HTMLSelectElement>('#invoice-status');
-
-  async function pay(invoice: Invoice) {
-    const sure = await confirmAction(t.invoices.confirmTitle(money(invoice.amount)), t.invoices.confirmText(invoice.id), t.invoices.confirm);
-    if (!sure) return;
-    update((account) => {
-      const saved = account.invoices.find((i) => i.id === invoice.id);
-      if (saved) saved.paid = true;
-    });
-    toast(t.invoices.paid(invoice.id));
-    render();
-  }
 
   function row(invoice: Invoice) {
     return el('tr', { 'data-testid': `invoice-${invoice.id}` },
@@ -49,7 +39,7 @@ const statuses = [{ value: '', label: t.invoices.all }, ...options({ due, paid }
       cell(t.invoices.status, statusTag(invoice.paid ? 'paid' : 'due')),
       cell(t.panel.actions, invoice.paid
         ? t.panel.noActions
-        : el('button', { type: 'button', class: 'small', 'aria-label': t.invoices.payLabel(invoice.id), 'data-testid': 'pay', click: () => pay(invoice) }, t.invoices.pay)));
+        : el('a', { class: 'small', href: `${link('/checkout/')}?invoice=${invoice.id}`, 'aria-label': t.invoices.payLabel(invoice.id), 'data-testid': 'pay' }, t.invoices.pay)));
   }
 
   function render() {
@@ -63,5 +53,7 @@ const statuses = [{ value: '', label: t.invoices.all }, ...options({ due, paid }
   }
 
   status.addEventListener('change', render);
+  // The Back button can bring this page back as it was before a payment.
+  window.addEventListener('pageshow', (event) => event.persisted && render());
   render();
 </script>
