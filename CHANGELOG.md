@@ -1,5 +1,23 @@
 # Changelog
 
+## Merge pull request #41 from Viaanz/feature/checkout
+
+2026-12-27 18:32 · Vianz · [`b1cf27f`](https://github.com/Viaanz/QA-Core/commit/b1cf27f7b35d7e1948a212bea6c0ce7a1c0cc0d1)
+
+Add a test payment for a plan
+
+**Files:**
+
+- modified: `README.md`
+- modified: `src/components/forms/Field.astro`
+- modified: `src/data/catalog.ts`
+- modified: `src/lib/store.ts`
+- modified: `src/locales/en.ts`
+- added: `src/pages/checkout.astro`
+- modified: `src/pages/panel/invoices.astro`
+- modified: `src/pages/signup.astro`
+- modified: `src/styles/panel.css`
+
 ## Merge pull request #40 from Viaanz/feature/language-list
 
 2026-12-25 19:02 · Vianz · [`f41642e`](https://github.com/Viaanz/QA-Core/commit/f41642eb117a35d92600ed0f82d76759088cd0f0)
