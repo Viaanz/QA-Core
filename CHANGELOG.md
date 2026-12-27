@@ -1,5 +1,34 @@
 # Changelog
 
+## Merge pull request #42 from Viaanz/feature/panel-lists
+
+2026-12-27 19:02 · Vianz · [`335a197`](https://github.com/Viaanz/QA-Core/commit/335a19788a01bf12f93d9acbf6dd7aafa34b7627)
+
+Give the lists in the panel their own look
+
+**Files:**
+
+- modified: `src/lib/choice.ts`
+- modified: `src/lib/ui.ts`
+- modified: `src/pages/panel/index.astro`
+- modified: `src/pages/panel/invoices.astro`
+- modified: `src/pages/panel/settings.astro`
+- modified: `src/pages/panel/usage.astro`
+- modified: `src/pages/panel/users.astro`
+- modified: `src/styles/forms.css`
+- modified: `src/styles/panel.css`
+
+## Merge pull request #43 from Viaanz/feature/signup-lists
+
+2026-12-27 19:02 · Vianz · [`09a0e65`](https://github.com/Viaanz/QA-Core/commit/09a0e65cbc99256533fcb1d4e9c6c2b24d17a4e4)
+
+Give the lists in the sign-up form their own look
+
+**Files:**
+
+- modified: `README.md`
+- modified: `src/pages/signup.astro`
+
 ## Merge pull request #41 from Viaanz/feature/checkout
 
 2026-12-27 18:32 · Vianz · [`b1cf27f`](https://github.com/Viaanz/QA-Core/commit/b1cf27f7b35d7e1948a212bea6c0ce7a1c0cc0d1)
