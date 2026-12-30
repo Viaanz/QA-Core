@@ -1,50 +1,51 @@
 @import './forms.css';
 
 :root {
-  /* Light glass: milky sheets on a calm pale page, with dark green for everything that can be pressed. Peach is kept for the way to a plan, so it always means the same thing. */
-  color-scheme: light;
-  --bg: #ffffff;
-  --page: #f8faf6;
-  --ink: #10211a;
-  --muted: #3a4b43;
-  --hint: #51635a;
-  --line: #10211a30;
-  --field: #687a71;
-  --link: #0f4d38;
-  --action: #0f4d38;
-  --action-hover: #0a3627;
-  --on-action: #ffffff;
-  --inset: #e3efe4;
-  --focus: #10211a;
-  --error: #b3261e;
-  --error-hover: #8a1a14;
-  --on-error: #ffffff;
-  --ok: #1a7f4b;
-  --shade: #10211aa6;
-  /* A sheet of glass holds a group of things: a card, a table, a menu. */
-  --sheet: #ffffffc7;
-  --sheet-hover: #ffffff;
-  --sheet-edge: #0f4d3826;
-  --sheet-shadow: 0 12px 30px -18px #08261c66;
-  --glass: blur(18px) saturate(1.6);
-  --input: #ffffffb3;
-  --footer: #08261c;
+  /* A calm, almost black page with white text. White is for everything that can be pressed. Peach is kept for the way to a plan, so it always means the same thing. */
+  color-scheme: dark;
+  --bg: #101613;
+  --page: #101613;
+  --ink: #f5f8f5;
+  --muted: #b9c6bd;
+  --hint: #a2b3a8;
+  --line: #ffffff26;
+  --field: #82968a;
+  --link: #f5f8f5;
+  --action: #f5f8f5;
+  --action-hover: #d5dfd7;
+  --on-action: #101613;
+  --inset: #26312b;
+  --focus: #ffffff;
+  --error: #ffb4ab;
+  --error-hover: #ffd0ca;
+  --on-error: #3a0a06;
+  --ok: #6fd39b;
+  --shade: #000000b3;
+  /* A sheet holds a group of things: a card, a table, a menu. It is a little lighter than the page, so it needs no frame. Only what opens above the page has a thin edge. */
+  --sheet: #1b2420;
+  --sheet-hover: #26312b;
+  --sheet-edge: #ffffff1f;
+  --input: #101613;
+  --footer: #0a0e0c;
+  /* The one large green surface in a section. */
+  --brand: #135c43;
+  --on-brand: #ffffff;
   /* Pictures: the lights, the racks and the clouds. */
   --sun: #ffb185;
-  --far: #9cc4aa;
-  --far-slot: #78a98a;
+  --far: #4d705c;
+  --far-slot: #35523f;
   --near: #2a7055;
   --near-slot: #0c3f2e;
   --lamp: #ffdcc8;
-  --cloud: #d5e8d8;
+  --cloud: #35523f;
   --strong: #ffb185;
   --on-strong: #10211a;
   /* The bar and the gap above it. */
   --header: 76px;
   /* One typeface for everything. The logo keeps its own. */
   --type: 'IBM Plex Sans Variable', Arial, sans-serif;
-  --round: 12px;
-  --round-small: 8px;
+  --round: 20px;
+  --round-small: 10px;
 }
 
 * {
@@ -67,31 +68,8 @@ body {
   overflow-x: clip;
 }
 
-/* The page gets slightly darker towards the bottom of the window. It stays in place while the content moves over it. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(var(--page), #edf3ea);
-}
-
 .sheet {
-  border: 1px solid var(--sheet-edge);
   background: var(--sheet);
-  box-shadow: var(--sheet-shadow);
-  -webkit-backdrop-filter: var(--glass);
-  backdrop-filter: var(--glass);
-}
-
-/* Solid sheets for people who asked for less transparency. */
-@media (prefers-reduced-transparency: reduce) {
-  :root {
-    --sheet: #ffffff;
-    --sheet-hover: #f1f6ef;
-    --sheet-edge: #10211a2e;
-    --glass: none;
-  }
 }
 
 h1,
@@ -120,13 +98,14 @@ h3 {
 
 h1,
 h2 {
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
 h2 {
-  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-size: clamp(2.25rem, 5vw, 4rem);
 }
 
 h3 {
@@ -148,7 +127,7 @@ main:focus {
 }
 
 .band {
-  padding-block: clamp(48px, 5.5vw, 80px);
+  padding-block: clamp(56px, 7vw, 112px);
 }
 
 .wrap {
@@ -163,7 +142,7 @@ main:focus {
   min-height: 48px;
   padding: 10px 22px;
   border: 2px solid transparent;
-  border-radius: var(--round-small);
+  border-radius: 99px;
   font: inherit;
   font-weight: 650;
   text-align: center;

@@ -144,7 +144,8 @@ const initials = (name: string) => name.split(' ').map((part) => part[0]).join('
   }
 
   li:nth-child(2) i {
-    background: var(--near);
+    background: var(--brand);
+    color: var(--on-brand);
   }
 
   li:nth-child(3) i {
@@ -186,14 +187,17 @@ const initials = (name: string) => name.split(' ').map((part) => part[0]).join('
     font-weight: 700;
   }
 
-  /* A sheet of paper. It stays white in every palette. */
+  /* A sheet of paper. It is white, so it brings its own dark text. */
   .paper {
+    --ink: #10211a;
+    --muted: #3a4b43;
+    --line: #10211a30;
+    --ok: #1a7f4b;
     width: min(400px, 100%);
     margin-inline: auto;
     border-radius: var(--round-small);
     background: #ffffff;
     color: var(--ink);
-    box-shadow: 0 20px 40px -18px #10211a80;
     transform: rotate(-2deg);
   }
 
@@ -208,7 +212,7 @@ const initials = (name: string) => name.split(' ').map((part) => part[0]).join('
 
   .paper p:not(.caption) {
     padding-block: 10px;
-    border-top: 1px solid var(--sheet-edge);
+    border-top: 1px solid var(--line);
   }
 
   .total {
