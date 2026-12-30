@@ -1,6 +1,6 @@
 ---
 // Shared layout of a service or plan page. The picture and the buttons come from the page.
-import QuestionCards from '../sections/QuestionCards.astro';
+import QuestionList from '../sections/QuestionList.astro';
 import Layout from '../../layouts/Layout.astro';
 import { nav, others } from '../../data/site';
 import { link } from '../../lib/link';
@@ -82,8 +82,7 @@ const first = parent.href === link(`/${section}/${id}/`);
 
   <section class="band">
     <div class="wrap">
-      <h2>{t.topics.questions}</h2>
-      <QuestionCards items={questions} />
+      <QuestionList title={t.topics.questions} items={questions} />
     </div>
   </section>
 
