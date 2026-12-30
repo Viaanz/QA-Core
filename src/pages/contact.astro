@@ -1,0 +1,9 @@
+---
+import ContactForm from '../components/forms/ContactForm.astro';
+import Layout from '../layouts/Layout.astro';
+import { t } from '../locales';
+---
+
+<Layout title={t.contact.title} description={t.contact.text}>
+  <ContactForm />
+</Layout>

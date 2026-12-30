@@ -351,6 +351,8 @@ export default {
 
   contact: {
     title: 'Contact us',
+    /** Heading of the block on the home page. */
+    short: 'Need help?',
     text: 'Ask about plans, invoices or anything that does not work as you expect.',
     when: 'We answer within one working day.',
     topic: 'Topic',

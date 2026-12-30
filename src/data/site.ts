@@ -63,7 +63,7 @@ export const nav: NavItem[] = [
     href: link('/#questions'),
     sections: ['questions', 'contact'],
     menu: [
-      { id: 'contact', label: t.nav.contactUs, icon: icons.message, href: link('/#contact') },
+      { id: 'contact', label: t.nav.contactUs, icon: icons.message, href: link('/contact/') },
       { id: 'demo', label: t.nav.demo, icon: icons.users, href: link('/login/') },
       { id: 'issues', label: t.nav.issues, icon: icons.flag, href: `${repo}/issues` },
     ],
@@ -80,7 +80,7 @@ export const footer = [
     links: [
       ...nav.filter((item) => item.id !== 'help'),
       { label: t.nav.questions, href: link('/#questions') },
-      { label: t.nav.contact, href: link('/#contact') },
+      { label: t.nav.contact, href: link('/contact/') },
     ],
   },
   {
