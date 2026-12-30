@@ -296,10 +296,10 @@ export default {
   workflow: {
     title: 'From plan to running server',
     steps: [
-      { title: 'Pick a plan', text: 'Start small. You can change the plan later in settings.' },
-      { title: 'Sign up', text: 'An email address and a password are enough.' },
-      { title: 'Create a server', text: 'Give it a name, a region and a size.' },
-      { title: 'Keep watch', text: 'Follow usage and stop or delete what you no longer need.' },
+      { title: 'Pick a plan', text: 'Start small and change it later.' },
+      { title: 'Sign up', text: 'Fill in one short form.' },
+      { title: 'Create a server', text: 'Choose a region and a size.' },
+      { title: 'Keep watch', text: 'Follow the load day by day.' },
     ],
   },
 
