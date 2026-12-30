@@ -1,5 +1,97 @@
 # Changelog
 
+## Merge pull request #50 from Viaanz/feature/question-list
+
+2026-12-30 22:03 · Vianz · [`2cf2ff0`](https://github.com/Viaanz/QA-Core/commit/2cf2ff074a6db71c231c07820952641bf88328bb)
+
+Show questions as a list
+
+**Files:**
+
+- modified: `src/components/sections/Faq.astro`
+- deleted: `src/components/sections/QuestionCards.astro`
+- added: `src/components/sections/QuestionList.astro`
+- modified: `src/components/topics/Topic.astro`
+- modified: `src/locales/en.ts`
+
+## Merge pull request #49 from Viaanz/feature/simple-steps
+
+2026-12-30 22:03 · Vianz · [`dd4a32c`](https://github.com/Viaanz/QA-Core/commit/dd4a32c9560fe6e5271f1081e4c67a22ae0c28ab)
+
+Simplify the four steps on the home page
+
+**Files:**
+
+- modified: `src/components/sections/Workflow.astro`
+- modified: `src/locales/en.ts`
+
+## Merge pull request #48 from Viaanz/feature/simple-pricing
+
+2026-12-30 22:03 · Vianz · [`db278f3`](https://github.com/Viaanz/QA-Core/commit/db278f35cc632c5ce74559a5b538c2675d3e06b8)
+
+Simplify the pricing cards
+
+**Files:**
+
+- modified: `src/components/sections/Pricing.astro`
+- modified: `src/locales/en.ts`
+
+## Merge pull request #47 from Viaanz/feature/simple-hero
+
+2026-12-30 22:02 · Vianz · [`ffd7e92`](https://github.com/Viaanz/QA-Core/commit/ffd7e9234489e057489bf174de4e0e474a8ba9e0)
+
+Simplify the top of the home page
+
+**Files:**
+
+- modified: `src/components/sections/Hero.astro`
+- modified: `src/locales/en.ts`
+
+## Merge pull request #46 from Viaanz/feature/contact-page
+
+2026-12-30 22:02 · Vianz · [`235516a`](https://github.com/Viaanz/QA-Core/commit/235516a1a8ca03cb2830fe9049d3616e7cf3cc59)
+
+Move the contact form to its own page
+
+**Files:**
+
+- added: `src/components/forms/ContactForm.astro`
+- modified: `src/components/sections/Contact.astro`
+- modified: `src/data/site.ts`
+- modified: `src/locales/en.ts`
+- added: `src/pages/contact.astro`
+
+## Merge pull request #45 from Viaanz/feature/short-menu
+
+2026-12-30 22:02 · Vianz · [`3954e89`](https://github.com/Viaanz/QA-Core/commit/3954e890c4cbcc4626377531639344e03b6a94b6)
+
+Shorten the header menus
+
+**Files:**
+
+- modified: `src/components/layout/Header.astro`
+- modified: `src/components/layout/MenuBlock.astro`
+- modified: `src/data/site.ts`
+- modified: `src/locales/en.ts`
+
+## Merge pull request #44 from Viaanz/feature/dark-look
+
+2026-12-30 22:02 · Vianz · [`7ecc90c`](https://github.com/Viaanz/QA-Core/commit/7ecc90c416b38c58d5e16d247498e44ee474f64d)
+
+Give the whole site a dark look
+
+**Files:**
+
+- modified: `src/components/layout/Cookies.astro`
+- modified: `src/components/layout/Header.astro`
+- modified: `src/components/sections/Hero.astro`
+- modified: `src/components/sections/QuestionCards.astro`
+- modified: `src/components/topics/ServicePicture.astro`
+- modified: `src/layouts/Base.astro`
+- modified: `src/styles/forms.css`
+- modified: `src/styles/global.css`
+- modified: `src/styles/panel.css`
+
 ## Merge pull request #42 from Viaanz/feature/panel-lists
 
 2026-12-27 19:02 · Vianz · [`335a197`](https://github.com/Viaanz/QA-Core/commit/335a19788a01bf12f93d9acbf6dd7aafa34b7627)
