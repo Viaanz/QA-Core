@@ -26,7 +26,7 @@ export interface NavItem {
   /** Sections of the home page that belong to the item. */
   sections: string[];
   /** Links in the large block that opens under the item. */
-  menu: { id: string; label: string; hint: string; icon: string; href: string }[];
+  menu: { id: string; label: string; hint?: string; icon: string; href: string }[];
 }
 
 const { servers, usage, invoices, team } = t.services;
@@ -63,9 +63,9 @@ export const nav: NavItem[] = [
     href: link('/#questions'),
     sections: ['questions', 'contact'],
     menu: [
-      { id: 'contact', label: t.nav.contactUs, hint: t.nav.hints.contact, icon: icons.message, href: link('/#contact') },
-      { id: 'demo', label: t.nav.demo, hint: t.nav.hints.demo, icon: icons.users, href: link('/login/') },
-      { id: 'issues', label: t.nav.issues, hint: t.nav.hints.issues, icon: icons.flag, href: `${repo}/issues` },
+      { id: 'contact', label: t.nav.contactUs, icon: icons.message, href: link('/#contact') },
+      { id: 'demo', label: t.nav.demo, icon: icons.users, href: link('/login/') },
+      { id: 'issues', label: t.nav.issues, icon: icons.flag, href: `${repo}/issues` },
     ],
   },
 ];

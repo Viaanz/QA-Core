@@ -26,12 +26,14 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
             </div>
           </li>
         ))}
-        <li class="language">
-          <label for="header-language">{t.header.language}</label>
-          <select id="header-language" data-testid="header-language">
-            {languages.map((language) => <option value={language.id} selected={language.current}>{language.name}</option>)}
-          </select>
-        </li>
+        {languages.length > 1 && (
+          <li class="language">
+            <label for="header-language">{t.header.language}</label>
+            <select id="header-language" data-testid="header-language">
+              {languages.map((language) => <option value={language.id} selected={language.current}>{language.name}</option>)}
+            </select>
+          </li>
+        )}
         <li class="guest">
           <a class="button outline" href={link('/login/')} data-testid="nav-login">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d={icons.users}></path></svg>
@@ -51,7 +53,8 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
   import { currentAccount, signOut } from '../../lib/store';
 
   const header = document.querySelector('header')!;
-  setUpChoice(header.querySelector('select')!);
+  const language = header.querySelector('select');
+  if (language) setUpChoice(language);
   const toggle = header.querySelector<HTMLElement>('.toggle')!;
   const groups = [...header.querySelectorAll<HTMLElement>('.group > button')];
 
@@ -187,9 +190,11 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     gap: 4px;
   }
 
-  /* The links stand beside the logo, the language and the account buttons on the right. */
-  .language {
-    margin-left: auto;
+  /* The links stand beside the logo, the account buttons and the language on the right. */
+  @media (min-width: 1181px) {
+    .group:has(+ :not(.group)) {
+      margin-right: auto;
+    }
   }
 
   @media (min-width: 1181px) {
