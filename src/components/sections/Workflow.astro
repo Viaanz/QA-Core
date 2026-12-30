@@ -13,14 +13,10 @@ const icons = [
 <section class="band">
   <div class="wrap">
     <h2>{t.workflow.title}</h2>
-    <ol class="sheet">
+    <ol>
       {t.workflow.steps.map((step, i) => (
         <li>
-          <svg class="badge" viewBox="0 0 120 86" width="120" height="86" aria-hidden="true">
-            <path class="rim" d="M30 80a26 26 0 0 1-5-51.5A34 34 0 0 1 90 25a28 28 0 0 1 2 55Z"></path>
-            <path class="cloud" d="M30 82a25 25 0 0 1-5-49.5A33 33 0 0 1 87 29a26.5 26.5 0 0 1 2 53Z"></path>
-            <path class="icon" d={icons[i]} transform="translate(39 33) scale(1.65)"></path>
-          </svg>
+          <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d={icons[i]}></path></svg>
           <h3>{step.title}</h3>
           <p>{step.text}</p>
         </li>
@@ -33,98 +29,54 @@ const icons = [
   ol {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-top: clamp(28px, 4vw, 48px);
-    padding: clamp(24px, 3vw, 40px);
-    border-radius: var(--round);
+    gap: 32px;
+    margin-top: clamp(32px, 4vw, 56px);
   }
 
-  li {
-    position: relative;
-    padding-right: 28px;
-  }
-
-  /* Every second cloud floats lower. */
-  li:nth-child(even) {
-    padding-top: 44px;
-  }
-
-  /* Dotted flight path to the next cloud. */
-  li:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    top: 64px;
-    left: 132px;
-    width: calc(100% - 144px);
-    border-top: 4px dotted var(--field);
-    transform: rotate(8deg);
-  }
-
-  li:nth-child(even)::after {
-    transform: rotate(-8deg);
-  }
-
-  .badge {
+  svg {
     display: block;
-    margin-bottom: 16px;
-  }
-
-  .rim {
-    fill: var(--far-slot);
-  }
-
-  .cloud {
-    fill: var(--cloud);
-  }
-
-  .icon {
+    margin-bottom: 20px;
     fill: none;
-    stroke: var(--ink);
-    stroke-width: 1.8;
+    stroke: var(--action);
+    stroke-width: 1.7;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
   h3 {
-    font-size: 1.375rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
   }
 
   p {
-    margin-top: 8px;
+    max-width: 17em;
+    margin-top: 6px;
     color: var(--muted);
+    font-size: 1.0625rem;
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 860px) {
     ol {
       grid-template-columns: minmax(0, 1fr);
+      gap: 26px;
     }
 
-    li,
-    li:nth-child(even) {
-      min-height: 118px;
-      padding: 0 0 36px 116px;
+    li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: 20px;
     }
 
-    li:last-child {
-      min-height: 0;
-      padding-bottom: 0;
+    svg {
+      grid-row: span 2;
+      width: 40px;
+      height: 40px;
+      margin: 0;
     }
 
-    .badge {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 92px;
-      height: 66px;
-    }
-
-    li:not(:last-child)::after {
-      top: 74px;
-      bottom: 6px;
-      left: 44px;
-      width: 0;
-      border-top: 0;
-      border-left: 4px dotted var(--field);
-      transform: none;
+    p {
+      margin-top: 2px;
     }
   }
 </style>
