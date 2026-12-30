@@ -8,47 +8,33 @@ import { t } from '../../locales';
   <div class="wrap">
     <div class="top">
       <h2>{t.pricing.title}</h2>
-      <fieldset class="sheet">
+      <fieldset>
         <legend>{t.pricing.period}</legend>
         <label><input type="radio" name="billing" value="monthly" checked data-testid="billing-monthly" /><span>{t.pricing.monthly}</span></label>
         <label><input type="radio" name="billing" value="yearly" data-testid="billing-yearly" /><span>{t.pricing.yearly}</span></label>
       </fieldset>
     </div>
-    <div class="row">
-      <button type="button" class="previous" aria-label={t.pricing.previous} data-step="-1" data-testid="plans-previous">
-        <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="m14 6-6 6 6 6"></path></svg>
-      </button>
-      <ul class="plans" tabindex="0" aria-label={t.pricing.title} data-testid="plans">
-        {plans.map((plan) => (
-          <li class:list={['sheet', { recommended: plan.id === 'team' }]} id={`plan-${plan.id}`} data-testid={`plan-${plan.id}`}>
-            {plan.id === 'team' && <p class="badge">{t.pricing.recommended}</p>}
-            <h3>{t.plans[plan.id].name}</h3>
-            <p>{t.plans[plan.id].text}</p>
-            <p class="price">
-              <b data-monthly={plan.price.monthly} data-yearly={plan.price.yearly} data-testid={`price-${plan.id}`}>{t.format.price(plan.price.monthly)}</b>
-              <span class="period">{t.pricing.per.monthly}</span>
-            </p>
-            <p
-              class="saving"
-              data-monthly={t.pricing.saving.monthly(t.format.price(plan.price.yearly))}
-              data-yearly={t.pricing.saving.yearly(t.format.price(plan.price.monthly * 12 - plan.price.yearly))}
-              data-testid={`saving-${plan.id}`}>{t.pricing.saving.monthly(t.format.price(plan.price.yearly))}</p>
-            <ul>
-              <li>{t.pricing.servers(plan.servers)}</li>
-              <li>{t.pricing.users(plan.users)}</li>
-              <li>{t.plans[plan.id].support}</li>
-            </ul>
-            <a
-              class="button"
-              href={`${link('/signup/')}?plan=${plan.id}&billing=monthly`}
-              data-testid={`choose-${plan.id}`}>{t.pricing.choose(t.plans[plan.id].name)}</a>
-          </li>
-        ))}
-      </ul>
-      <button type="button" class="next" aria-label={t.pricing.next} data-step="1" data-testid="plans-next">
-        <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="m10 6 6 6-6 6"></path></svg>
-      </button>
-    </div>
+    <ul class="plans" data-testid="plans">
+      {plans.map((plan) => (
+        <li class:list={{ recommended: plan.id === 'team' }} id={`plan-${plan.id}`} data-testid={`plan-${plan.id}`}>
+          <h3>{t.plans[plan.id].name}</h3>
+          {plan.id === 'team' && <p class="badge">{t.pricing.recommended}</p>}
+          <p class="price">
+            <b data-monthly={plan.price.monthly} data-yearly={plan.price.yearly} data-testid={`price-${plan.id}`}>{t.format.price(plan.price.monthly)}</b>
+            <span class="period">{t.pricing.per.monthly}</span>
+          </p>
+          <ul>
+            <li>{t.pricing.servers(plan.servers)}</li>
+            <li>{t.pricing.users(plan.users)}</li>
+            <li>{t.plans[plan.id].support}</li>
+          </ul>
+          <a
+            class="button"
+            href={`${link('/signup/')}?plan=${plan.id}&billing=monthly`}
+            data-testid={`choose-${plan.id}`}>{t.pricing.choose(t.plans[plan.id].name)}</a>
+        </li>
+      ))}
+    </ul>
     <p class="note">{t.pricing.note}</p>
   </div>
 </section>
@@ -67,9 +53,6 @@ import { t } from '../../locales';
     for (const period of section.querySelectorAll('.period')) {
       period.textContent = t.pricing.per[billing];
     }
-    for (const saving of section.querySelectorAll<HTMLElement>('.saving')) {
-      saving.textContent = saving.dataset[billing]!;
-    }
     for (const button of section.querySelectorAll<HTMLAnchorElement>('a.button')) {
       const url = new URL(button.href);
       url.searchParams.set('billing', billing);
@@ -79,117 +62,24 @@ import { t } from '../../locales';
 
   section.addEventListener('change', render);
   render();
-
-  // The arrows move the row by one plan and switch off at its ends.
-  const plans = section.querySelector<HTMLElement>('.plans')!;
-  const arrows = section.querySelectorAll<HTMLButtonElement>('.row > button');
-
-  let pressed: HTMLButtonElement | undefined;
-
-  function updateArrows() {
-    const end = plans.scrollWidth - plans.clientWidth;
-    arrows[0].disabled = plans.scrollLeft < 2;
-    arrows[1].disabled = plans.scrollLeft > end - 2;
-    // An arrow that disappears hands the focus to the other one.
-    if (document.activeElement === pressed && pressed?.disabled) {
-      [...arrows].find((arrow) => !arrow.disabled)?.focus();
-    }
-  }
-
-  for (const arrow of arrows) {
-    arrow.addEventListener('click', () => {
-      pressed = arrow;
-      const [first, second] = plans.children as HTMLCollectionOf<HTMLElement>;
-      plans.scrollBy({ left: (second.offsetLeft - first.offsetLeft) * Number(arrow.dataset.step) });
-    });
-  }
-  plans.addEventListener('scroll', updateArrows, { passive: true });
-  new ResizeObserver(updateArrows).observe(plans);
 </script>
 
 <style>
-  /* With two plans in a row, the arrows stand in the margins on the two sides. */
-  @media (min-width: 761px) and (max-width: 1080px) {
-    .wrap {
-      width: min(1400px, 100% - 128px);
-    }
-  }
-
   .top {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: end;
     justify-content: space-between;
-    gap: 16px 40px;
-  }
-
-  /* Holds the row of plans and the arrows on its two sides. */
-  .row {
-    --room: 8px;
-    position: relative;
-    margin: clamp(8px, 2vw, 28px) calc(-1 * var(--room)) 0;
-  }
-
-  .row > button {
-    position: absolute;
-    top: 50%;
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 120px;
-    margin-top: -60px;
-    padding: 0;
-    border: 1px solid var(--sheet-edge);
-    border-radius: var(--round-small);
-    background: var(--sheet);
-    color: var(--ink);
-  }
-
-  .previous {
-    right: 100%;
-  }
-
-  .next {
-    left: 100%;
-  }
-
-  .row > button:enabled:hover {
-    border-color: var(--action);
-    background: var(--sheet-hover);
-  }
-
-  /* Nothing more on this side. */
-  .row > button:disabled {
-    opacity: 0.35;
-    cursor: default;
-  }
-
-  /* Three plans always fit here. Hidden arrows would still make the page wider than the window. */
-  @media (min-width: 1081px) {
-    .row > button {
-      display: none;
-    }
-  }
-
-  /* All the plans fit, so there is nothing to move. */
-  .row:not(:has(> button:enabled)) > button {
-    visibility: hidden;
-  }
-
-  .row > button path {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    gap: 20px 40px;
   }
 
   fieldset {
     display: flex;
-    gap: 4px;
     margin: 0;
-    padding: 5px;
-    border-radius: var(--round-small);
+    padding: 4px;
+    border: 0;
+    border-radius: 99px;
+    background: var(--inset);
   }
 
   legend {
@@ -219,14 +109,10 @@ import { t } from '../../locales';
     align-items: center;
     height: 100%;
     min-height: 44px;
-    padding: 6px 18px;
-    border-radius: var(--round-small);
-    font-weight: 600;
+    padding: 6px 20px;
+    border-radius: 99px;
+    font-weight: 650;
     line-height: 1.25;
-  }
-
-  label:hover span {
-    background: var(--sheet-hover);
   }
 
   input:checked + span {
@@ -240,30 +126,18 @@ import { t } from '../../locales';
   }
 
   .plans {
-    /* Three plans fill the row, two on a narrower screen. The padding leaves room for the one that grows under the pointer. */
     display: grid;
-    grid-auto-columns: calc((100% - 48px) / 3);
-    grid-auto-flow: column;
-    gap: 24px;
-    margin-bottom: -20px;
-    padding: 20px var(--room) 40px;
-    overflow-x: auto;
-    scroll-padding-inline: var(--room);
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-
-  .plans:focus-visible {
-    outline-offset: -4px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: clamp(28px, 3.4vw, 48px);
   }
 
   .plans > li {
-    position: relative;
     display: flex;
     flex-direction: column;
-    padding: clamp(24px, 3vw, 40px);
+    padding: clamp(24px, 2.8vw, 40px);
     border-radius: var(--round);
-    scroll-snap-align: start;
+    background: var(--sheet);
   }
 
   /* The plan a link points to. */
@@ -271,148 +145,125 @@ import { t } from '../../locales';
     outline: 3px solid var(--action);
   }
 
-  h3 {
-    font-size: 1.5rem;
+  .badge {
+    position: absolute;
+    top: clamp(24px, 2.8vw, 40px);
+    right: clamp(24px, 2.8vw, 40px);
+    padding: 4px 14px;
+    border-radius: 99px;
+    background: #ffffff24;
+    font-size: 0.9375rem;
+    font-weight: 650;
   }
 
-  h3 + p {
-    margin-top: 6px;
-    text-wrap: balance;
+  /* The plan we suggest is green and has the peach button. */
+  .plans > .recommended {
+    position: relative;
+    background: var(--brand);
+    color: var(--on-brand);
+  }
+
+  h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
 
   .price {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 4px 10px;
-    margin-block: 20px 0;
-  }
-
-  .saving {
-    margin-block: 8px 20px;
-    color: var(--muted);
-  }
-
-  .note {
-    margin-top: 8px;
-    color: var(--muted);
-  }
-
-  /* The plan we suggest has a label and the peach button. */
-  .badge {
-    position: absolute;
-    top: 0;
-    left: clamp(24px, 3vw, 40px);
-    padding: 4px 12px;
-    border-radius: 6px;
-    background: var(--action);
-    color: var(--on-action);
-    font-size: 0.95rem;
-    font-weight: 650;
-    transform: translateY(-50%);
+    gap: 0 10px;
+    margin-top: 12px;
   }
 
   .price b {
-    font-size: clamp(2.8rem, 4.6vw, 4rem);
-    font-family: var(--type);
-    font-weight: 600;
-    letter-spacing: -0.03em;
+    font-size: clamp(3.25rem, 5.6vw, 5rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
     line-height: 1;
   }
 
-  li li {
-    padding-block: 10px;
-    border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  li ul {
+    margin-block: 28px 36px;
+    font-size: 1.125rem;
   }
 
-  /* Keeps the buttons of the plans on one line. */
+  li li + li {
+    margin-top: 8px;
+  }
+
   a.button {
+    min-height: 56px;
+    /* Keeps the buttons of the plans on one line. */
     margin-top: auto;
-  }
-
-  li li:last-child {
-    margin-bottom: 28px;
-  }
-
-  a {
-    border-color: currentColor;
-    color: var(--action);
-  }
-
-  /* The plan under the pointer or with keyboard focus stands out. */
-  .plans > li:hover,
-  .plans > li:has(:focus-visible) {
-    border-color: var(--action);
-    background: var(--sheet-hover);
-    outline: 1px solid var(--action);
-  }
-
-  .plans > li:hover > a,
-  .plans > li:has(:focus-visible) > a {
-    border-color: transparent;
     background: var(--action);
     color: var(--on-action);
+    font-size: 1.0625rem;
+    font-weight: 700;
   }
 
-  .plans > li:hover,
-  .plans > li:has(:focus-visible) {
-    transform: scale(1.02);
-  }
-
-  /* The button itself turns darker. */
-  .plans > li:hover > a:hover {
-    background: var(--action-hover);
-  }
-
-  .plans > .recommended > a,
-  .plans > .recommended:hover > a,
-  .plans > .recommended:has(:focus-visible) > a {
-    border-color: transparent;
+  .recommended a.button {
     background: var(--sun);
     color: var(--on-strong);
   }
 
-  .plans > .recommended > a:hover {
+  a.button:hover {
+    background: var(--action-hover);
+  }
+
+  .recommended a.button:hover {
     background: color-mix(in srgb, var(--sun) 80%, #ffffff);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .plans {
-      scroll-behavior: smooth;
-    }
-
-    .plans > li,
-    .plans > li > a {
-      transition: background-color 0.18s, border-color 0.18s, color 0.18s, transform 0.18s;
-    }
+  .note {
+    margin-top: 24px;
+    color: var(--muted);
   }
 
-  /* A longer description takes two lines here. This keeps the prices level. */
-  @media (max-width: 1439px) {
-    h3 + p {
-      min-height: 3.2em;
-    }
-  }
-
-  @media (max-width: 1080px) {
+  @media (max-width: 860px) {
     .plans {
-      grid-auto-columns: calc(50% - 12px);
-    }
-  }
-
-  @media (max-width: 760px) {
-    /* One plan and the edge of the next one, up to the sides of the screen. */
-    .row {
-      --room: clamp(20px, 5vw, 64px);
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
     }
 
-    .plans {
-      grid-auto-columns: 86%;
+    /* The name and the price share the first line. */
+    .plans > li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      padding: 22px;
     }
 
-    /* A finger moves the row there. */
-    .row > button {
-      display: none;
+    .badge {
+      top: 76px;
+      right: 22px;
+    }
+
+    .price {
+      margin: 0;
+    }
+
+    .price b {
+      font-size: 2.5rem;
+    }
+
+    li ul,
+    a.button {
+      grid-column: 1 / -1;
+    }
+
+    li ul {
+      margin-block: 14px 20px;
+      font-size: 1.0625rem;
+    }
+
+    li li + li {
+      margin-top: 2px;
+    }
+
+    a.button {
+      min-height: 52px;
     }
   }
 </style>

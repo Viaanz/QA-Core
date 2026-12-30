@@ -323,8 +323,6 @@ export default {
 
   pricing: {
     title: 'Pricing',
-    previous: 'Previous plan',
-    next: 'Next plan',
     period: 'Billing period',
     monthly: 'Monthly',
     yearly: 'Yearly, two months free',
@@ -332,19 +330,14 @@ export default {
     servers: (n: number) => `Up to ${n} servers`,
     users: (n: number) => (n === 1 ? '1 user' : `Up to ${n} users`),
     choose: (plan: string) => `Choose ${plan}`,
-    recommended: 'Recommended for teams',
-    /** Line under the price, for each billing period. */
-    saving: {
-      monthly: (yearly: string) => `or ${yearly} for a whole year`,
-      yearly: (saved: string) => `${saved} less than paying monthly`,
-    },
-    note: 'Prices in US dollars. Traffic is included in every plan, and you can change the plan at any time in settings.',
+    recommended: 'Recommended',
+    note: 'Prices in US dollars. You can change the plan at any time in settings.',
   },
 
   plans: {
-    starter: { name: 'Starter', text: 'For a first project or a side project.', support: 'Email support' },
-    team: { name: 'Team', text: 'For a product with a few people behind it.', support: 'Email and chat support' },
-    business: { name: 'Business', text: 'For several products and larger teams.', support: 'Phone support, day and night' },
+    starter: { name: 'Starter', support: 'Email support' },
+    team: { name: 'Team', support: 'Email and chat support' },
+    business: { name: 'Business', support: 'Phone support, day and night' },
   },
 
   questions: {
