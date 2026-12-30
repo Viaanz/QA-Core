@@ -95,16 +95,9 @@ export default {
 
   hero: {
     title: (price: string) => `Cloud hosting from ${price} a month`,
-    text: 'Run your site or app on your own cloud servers. You pay one price for the whole plan, however many visits you get.',
+    text: 'One price for the whole plan. Traffic is included.',
     plans: 'Choose a plan',
     demo: 'Try the demo account',
-    /** Short facts under the buttons. Each one is true for every plan. */
-    facts: (regions: number) => [
-      { value: `${regions} regions`, text: 'from Warsaw to Singapore' },
-      { value: 'No traffic fees', text: 'the price depends only on the plan' },
-      { value: '2 months free', text: 'when you pay for a year' },
-      { value: 'Change plans', text: 'at any time in settings' },
-    ],
   },
 
   services: {
