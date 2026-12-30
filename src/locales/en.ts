@@ -324,7 +324,6 @@ export default {
 
   questions: {
     title: 'Questions',
-    show: 'Show answer',
     items: [
       { q: 'Do I pay extra for traffic?', a: 'No. The price depends only on the plan, so a busy month costs the same as a quiet one.' },
       { q: 'Is it cheaper to pay for a year?', a: 'Yes. A year costs as much as ten months, so you get two months free. This applies to every plan.' },
