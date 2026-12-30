@@ -43,8 +43,8 @@ const facts = t.hero.facts(Object.keys(t.regions).length);
     position: relative;
     isolation: isolate;
     padding-block: calc(var(--header) + clamp(40px, 5vw, 72px)) clamp(48px, 5vw, 72px);
-    background: var(--action);
-    color: var(--on-action);
+    background: var(--brand);
+    color: var(--on-brand);
     text-align: center;
     overflow: clip;
   }
@@ -56,7 +56,7 @@ const facts = t.hero.facts(Object.keys(t.regions).length);
     bottom: -17%;
     z-index: -1;
     width: min(66vw, 1120px);
-    fill: color-mix(in srgb, var(--action) 86%, #000000);
+    fill: color-mix(in srgb, var(--brand) 86%, #000000);
   }
 
   h1 {

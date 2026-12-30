@@ -43,7 +43,7 @@ textarea {
 select,
 .choice > button {
   padding-right: 44px;
-  background: var(--input) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%230f4d38' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 2 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 18px center;
+  background: var(--input) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23f5f8f5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 2 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 18px center;
   appearance: none;
 }
 
@@ -70,9 +70,9 @@ select,
   z-index: 6;
   max-height: 336px;
   padding: 6px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--sheet-edge);
   border-radius: var(--round);
-  background: var(--bg);
+  background: var(--sheet);
   box-shadow: 0 20px 44px -18px var(--shade);
   overflow-y: auto;
   scroll-margin-block: 16px;

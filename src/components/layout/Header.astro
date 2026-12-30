@@ -149,7 +149,7 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     right: 0;
     left: 0;
     z-index: 10;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid transparent;
     background: var(--bg);
   }
 
@@ -164,10 +164,10 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     padding-block: 5px;
   }
 
-  /* Down the page the bar is slimmer. */
+  /* Down the page the bar is slimmer and a thin line separates it from the content. */
   .slim {
     --tall: 60px;
-    box-shadow: 0 12px 28px -18px #10211a66;
+    border-color: var(--line);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -220,7 +220,7 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     border-color: transparent;
     border-radius: var(--round-small);
     background-color: transparent;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2310211a' stroke-width='2'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23f5f8f5' stroke-width='2'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");
     background-position: right 10px center;
     font-weight: 550;
   }
@@ -323,7 +323,7 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     transform: rotate(180deg);
   }
 
-  /* The bar and the open block are one white surface. The page behind it gets a little darker. */
+  /* The bar and the open block are one surface. The page behind it gets a little darker. */
   .menu {
     display: none;
     position: absolute;
@@ -332,7 +332,7 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
     width: 100%;
     max-height: calc(100dvh - 100%);
     background: var(--bg);
-    box-shadow: 0 0 0 100vmax #10211a59;
+    box-shadow: 0 0 0 100vmax #0000008c;
     clip-path: inset(0 0 -100vmax);
     overflow-y: auto;
   }
@@ -349,7 +349,7 @@ const inside = (id: string) => Astro.url.pathname.startsWith(link(`/${id}/`)) ? 
 
   @keyframes shade {
     from {
-      box-shadow: 0 0 0 100vmax #10211a00;
+      box-shadow: 0 0 0 100vmax #00000000;
     }
   }
 
