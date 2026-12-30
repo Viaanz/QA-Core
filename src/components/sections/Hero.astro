@@ -8,11 +8,9 @@ let turn = 0;
 const title = t.hero.title(t.format.price(plans[0].price.monthly));
 const words = title.split(' ').map((word) => [...word].map((letter) => ({ letter, turn: turn++ })));
 const count = turn;
-
-const facts = t.hero.facts(Object.keys(t.regions).length);
 ---
 
-<section style={`--letters: ${count}`}>
+<section>
   <div class="wrap">
     <h1 aria-label={title} data-testid="hero-title">
       <span aria-hidden="true">
@@ -22,16 +20,8 @@ const facts = t.hero.facts(Object.keys(t.regions).length);
     <p>{t.hero.text}</p>
     <div class="actions">
       <a class="button buy" href="#pricing" data-testid="hero-plans">{t.hero.plans}</a>
-      <a class="button demo" href={link('/login/')} data-testid="hero-demo">{t.hero.demo}</a>
+      <a class="demo" href={link('/login/')} data-testid="hero-demo">{t.hero.demo}</a>
     </div>
-    <dl data-testid="hero-facts">
-      {facts.map((fact) => (
-        <div>
-          <dt>{fact.value}</dt>
-          <dd>{fact.text}</dd>
-        </div>
-      ))}
-    </dl>
   </div>
   <svg viewBox="0 0 56 40" aria-hidden="true"><path d="M14 38a12 12 0 0 1-2.4-23.8A16 16 0 0 1 42 12.6 13 13 0 0 1 43 38Z"></path></svg>
 </section>
@@ -42,54 +32,53 @@ const facts = t.hero.facts(Object.keys(t.regions).length);
     --pace: 0.022s;
     position: relative;
     isolation: isolate;
-    padding-block: calc(var(--header) + clamp(40px, 5vw, 72px)) clamp(48px, 5vw, 72px);
-    background: var(--brand);
-    color: var(--on-brand);
-    text-align: center;
+    display: grid;
+    align-items: center;
+    min-height: min(82vh, 780px);
+    padding-block: calc(var(--header) + 40px) 56px;
     overflow: clip;
   }
 
   /* The cloud from the logo, large and cut by the edge. */
   svg {
     position: absolute;
-    right: -9vw;
-    bottom: -17%;
+    right: -12vw;
+    bottom: -16%;
     z-index: -1;
-    width: min(66vw, 1120px);
-    fill: color-mix(in srgb, var(--brand) 86%, #000000);
+    width: min(74vw, 1200px);
+    fill: var(--sheet);
   }
 
   h1 {
-    max-width: 14em;
-    margin-inline: auto;
-    font-size: clamp(2.6rem, 5.4vw, 4.75rem);
+    max-width: 8.2em;
+    font-size: clamp(2.6rem, 8.6vw, 7.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
   }
 
   p {
-    max-width: 27em;
-    margin: 24px auto 0;
-    font-size: 1.1875rem;
+    margin-top: 28px;
+    font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+    line-height: 1.4;
     text-wrap: balance;
   }
 
   .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px 16px;
-    justify-content: center;
-    margin-top: 32px;
-  }
-
-  .actions .button {
-    min-height: 56px;
-    padding-inline: 30px;
-    font-size: 1.125rem;
+    align-items: center;
+    gap: 12px 28px;
+    margin-top: 36px;
   }
 
   /* Peach shows the way to a purchase, so nothing else here has it. */
   .buy {
+    min-height: 60px;
+    padding-inline: 40px;
     background: var(--sun);
     color: var(--on-strong);
+    font-size: 1.1875rem;
+    font-weight: 700;
   }
 
   .buy:hover {
@@ -97,54 +86,36 @@ const facts = t.hero.facts(Object.keys(t.regions).length);
   }
 
   .demo {
-    border-color: color-mix(in srgb, currentColor 60%, transparent);
-    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    font-size: 1.125rem;
+    font-weight: 650;
+    text-underline-offset: 6px;
   }
 
   .demo:hover {
-    border-color: currentColor;
-    background: color-mix(in srgb, currentColor 12%, transparent);
-  }
-
-  .actions :focus-visible {
-    outline-color: #ffffff;
-  }
-
-  dl {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 22px 28px;
-    margin-top: clamp(40px, 4.5vw, 64px);
-    text-align: left;
-  }
-
-  dl div {
-    padding-top: 18px;
-    border-top: 2px solid color-mix(in srgb, currentColor 40%, transparent);
-  }
-
-  dt {
-    font: 600 clamp(1.7rem, 2.7vw, 2.4rem) / 1.1 var(--type);
-  }
-
-  dd {
-    margin-top: 6px;
+    text-decoration-thickness: 2px;
   }
 
   @media (max-width: 760px) {
+    section {
+      min-height: min(78svh, 640px);
+    }
+
     svg {
-      right: -34vw;
-      bottom: -4%;
-      width: 135vw;
+      right: -48vw;
+      bottom: -5%;
+      width: 150vw;
     }
 
-    .actions .button {
-      width: 100%;
+    .actions {
+      flex-direction: column;
+      align-items: stretch;
     }
 
-    dl {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px 18px;
+    .demo {
+      justify-content: center;
     }
   }
 
@@ -175,11 +146,6 @@ const facts = t.hero.facts(Object.keys(t.regions).length);
     .last::after {
       animation: blink 0.5s calc(var(--start) + var(--turn) * var(--pace)) 3;
     }
-
-    /* The text and the buttons do not wait for the title. */
-    p {
-      animation: rise 0.4s backwards;
-    }
   }
 
   @keyframes type {
@@ -204,13 +170,6 @@ const facts = t.hero.facts(Object.keys(t.regions).length);
     61%,
     100% {
       opacity: 0;
-    }
-  }
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
     }
   }
 </style>
