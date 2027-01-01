@@ -15,6 +15,8 @@ Introduces: ...
 
 A fictional cloud platform to practise testing on: a public site with pricing, a test payment and a panel with servers, usage, invoices, users and settings. There is no server behind it. Accounts are kept in the browser's local storage, and the cookie choice in a cookie.
 
+The website is at <https://viaanz.github.io/QA-Core/>.
+
 The site is built with [Astro](https://astro.build) and needs Node.js 22.23.4 or newer.
 
 ```
@@ -37,6 +39,10 @@ npm run build    # static files in dist/
 | Accounts and sample data | `src/lib/store.ts` |
 | Cookie choice and optional cookies | `src/lib/cookies.ts` |
 | Colours, type and shared styles | `src/styles/` |
+
+### Release
+
+Each merge to `main` releases the site to GitHub Pages. The `Website` workflow checks the types and builds the site first, and a failed step stops the release. To release again without a change, open the workflow in the Actions tab and choose **Run workflow**.
 
 ### Adding a language
 
