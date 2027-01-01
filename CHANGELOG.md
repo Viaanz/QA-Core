@@ -1,5 +1,16 @@
 # Changelog
 
+## Merge pull request #51 from Viaanz/feature/website-release
+
+2027-01-01 18:31 · Vianz · [`851d7cd`](https://github.com/Viaanz/QA-Core/commit/851d7cd135131dd740e293d349d20d49cd363bfa)
+
+Release the website to GitHub Pages
+
+**Files:**
+
+- added: `.github/workflows/pages.yml`
+- modified: `README.md`
+
 ## Merge pull request #50 from Viaanz/feature/question-list
 
 2026-12-30 22:03 · Vianz · [`2cf2ff0`](https://github.com/Viaanz/QA-Core/commit/2cf2ff074a6db71c231c07820952641bf88328bb)
